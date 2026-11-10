@@ -1029,6 +1029,141 @@ htmlParts.push(`
     </section>
 
   </main>
+
+  <!-- ==================== FOOTER: WEB PRO CHILE ==================== -->
+  <footer class="relative overflow-hidden bg-[#020817] border-t border-cyan-900/50 text-slate-300 mt-10 mb-16 lg:mb-0">
+    <!-- Cyber circuit glow background effect -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-950/40 via-slate-950 to-slate-950 pointer-events-none"></div>
+    <div class="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#0891b2_1px,transparent_1px),linear-gradient(to_bottom,#0891b2_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        
+        <!-- Column 1: WEB PRO CHILE -->
+        <div class="space-y-3">
+          <h3 class="text-base sm:text-lg font-black tracking-wider text-white uppercase flex items-center">
+            <span class="text-cyan-400 mr-2">///</span> WEB PRO CHILE
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-sm">
+            Somos web pro Chile soluciones informaticas a la vanguardia en el mundo digital.
+          </p>
+          <div class="pt-2 flex items-center space-x-2 text-[11px] text-cyan-400 font-mono">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Soluciones Cloud & Retail Chile Activas</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Enlaces Rápidos -->
+        <div class="space-y-3">
+          <h4 class="text-sm sm:text-base font-bold text-white tracking-wide">
+            Enlaces Rápidos
+          </h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li>
+              <a href="javascript:void(0)" onclick="switchTab('pos')" class="hover:text-cyan-400 transition-colors flex items-center space-x-1.5 group">
+                <span class="text-cyan-400 font-bold">&gt;</span>
+                <span class="group-hover:translate-x-1 transition-transform">Ir a Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="alert('Términos y Condiciones Web Pro Chile:\\n1. Servicio SaaS POS en la nube.\\n2. Cumplimiento de normativa tributaria SII y privacidad Ley 21.096.\\n3. Soporte y actualizaciones continuas.')" class="hover:text-cyan-400 transition-colors flex items-center space-x-1.5 group">
+                <span class="text-cyan-400 font-bold">&gt;</span>
+                <span class="group-hover:translate-x-1 transition-transform">Términos y Condiciones</span>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="alert('Política de Privacidad Web Pro Chile:\\nToda información es procesada con encriptación AES-256 y privacidad diferencial estricta.')" class="hover:text-cyan-400 transition-colors flex items-center space-x-1.5 group">
+                <span class="text-cyan-400 font-bold">&gt;</span>
+                <span class="group-hover:translate-x-1 transition-transform">Política de Privacidad</span>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="alert('Devoluciones y Reembolsos:\\nGarantía de satisfacción de 30 días para todos nuestros clientes de comercio minorista.')" class="hover:text-cyan-400 transition-colors flex items-center space-x-1.5 group">
+                <span class="text-cyan-400 font-bold">&gt;</span>
+                <span class="group-hover:translate-x-1 transition-transform">Devoluciones y Reembolsos</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contáctanos & Síguenos -->
+        <div class="space-y-3">
+          <h4 class="text-sm sm:text-base font-bold text-white tracking-wide">
+            Contáctanos
+          </h4>
+          <div class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <div class="flex items-start space-x-2">
+              <i data-lucide="clock" class="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5"></i>
+              <span>Horario de Atención: Lunes a Sábado 9:00 a 20:00 hrs</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i data-lucide="phone" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+              <a href="tel:+56989784973" class="hover:text-cyan-400 transition-colors">
+                Teléfono / WhatsApp: <span class="font-mono font-semibold text-white">+56 9 8978 4973</span>
+              </a>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i data-lucide="mail" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+              <a href="mailto:webprochile460@gmail.com" class="hover:text-cyan-400 transition-colors truncate">
+                Correo: <span class="text-cyan-300">webprochile460@gmail.com</span>
+              </a>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5"></i>
+              <span>Nuestras Direcciones: Americo Vespucio #2281</span>
+            </div>
+          </div>
+
+          <!-- Síguenos Social Icons -->
+          <div class="pt-3 border-t border-slate-800">
+            <h5 class="text-xs font-bold text-white mb-2">Síguenos</h5>
+            <div class="flex items-center space-x-3 text-slate-300">
+              <!-- Facebook -->
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-cyan-500 hover:text-white transition-colors" title="Facebook">
+                <i data-lucide="facebook" class="w-4 h-4"></i>
+              </a>
+              <!-- Instagram -->
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors" title="Instagram">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <!-- WhatsApp -->
+              <a href="https://api.whatsapp.com/send?phone=56989784973&text=Hola%20Web%20Pro%20Chile" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-colors" title="WhatsApp">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </a>
+              <!-- TikTok -->
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-slate-700 hover:text-cyan-400 transition-colors" title="TikTok">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.89 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.35 0 .68.07.99.19V9.43a6.34 6.34 0 0 0-.99-.08 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.21 8.21 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.14z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom copyright bar -->
+      <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 WEB PRO CHILE. Todos los derechos reservados.</p>
+        <p class="text-cyan-400/80 font-mono text-[11px]">WebPos AI • Cloud-Native POS & Data Lake LatAm</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a 
+    href="https://api.whatsapp.com/send?phone=56989784973&text=Hola%20Web%20Pro%20Chile%2C%20necesito%20informaci%C3%B3n%20sobre%20WebPos%20AI" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/50 flex items-center justify-center transition-transform hover:scale-110 active:scale-95 group"
+    title="Hablar por WhatsApp con Web Pro Chile"
+  >
+    <i data-lucide="message-circle" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+    <span class="absolute right-16 bg-slate-900 text-white border border-slate-700 text-xs px-2.5 py-1 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none hidden sm:block">
+      ¿Necesitas ayuda? Chatea con nosotros
+    </span>
+  </a>
+  </main>
 `);
 
 // Mobile Bottom Nav & Modals
