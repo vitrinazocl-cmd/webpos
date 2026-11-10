@@ -1,0 +1,3054 @@
+[
+  {
+    "row": 1,
+    "cells": {
+      "A": "CODIGO",
+      "B": "DESCRIPCION",
+      "C": "GRUPO",
+      "D": "IMPUESTO",
+      "E": "PRECIO",
+      "F": "stock"
+    }
+  },
+  {
+    "row": 2,
+    "cells": {
+      "A": "CATUNSG16-01",
+      "B": "CACHANTUN 1.6 LT DESECHABLE CON GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "5520",
+      "F": "100"
+    }
+  },
+  {
+    "row": 3,
+    "cells": {
+      "A": "CATUNSG16-02",
+      "B": "CACHANTUN 1.6 LT DESECHABLE SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "5520",
+      "F": "100"
+    }
+  },
+  {
+    "row": 4,
+    "cells": {
+      "A": "CATUNSG16-03",
+      "B": "CACHANTUN 1.6 LT DESECHABLE STRONG GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "5520",
+      "F": "100"
+    }
+  },
+  {
+    "row": 5,
+    "cells": {
+      "A": "CATUNSG16-04",
+      "B": "CACHANTUN 1.6 LT DESECHABLE LIGTH GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "5520",
+      "F": "100"
+    }
+  },
+  {
+    "row": 6,
+    "cells": {
+      "A": "CATUNSG25-01",
+      "B": "CACHANTUN 2.5LT DESECHABLE CON GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 7,
+    "cells": {
+      "A": "CATUNSG25-02",
+      "B": "CACHANTUN 2.5LT DESECHABLE SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 8,
+    "cells": {
+      "A": "CATUNSG5-01",
+      "B": "CACHANTUN 500ML CON GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 9,
+    "cells": {
+      "A": "CATUNSG5-02",
+      "B": "CACHANTUN 500ML SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 10,
+    "cells": {
+      "A": "CATUNSG5-03",
+      "B": "CACHANTUN 500ML STRONG GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 11,
+    "cells": {
+      "A": "CATUNSG5-04",
+      "B": "CACHANTUN 500ML LIGTH GAS",
+      "C": "CCU",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 12,
+    "cells": {
+      "A": "CCU600-01",
+      "B": "CCU 600ML DESECHABLE PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 13,
+    "cells": {
+      "A": "CCU600-02",
+      "B": "CCU 600ML DESECHABLE PESI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 14,
+    "cells": {
+      "A": "CCU600-03",
+      "B": "CCU 600ML DESECHABLE KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 15,
+    "cells": {
+      "A": "CCU600-04",
+      "B": "CCU 600ML DESECHABLE BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 16,
+    "cells": {
+      "A": "CCU600-05",
+      "B": "CCU 600ML DESECHABLE LIMON SODA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 17,
+    "cells": {
+      "A": "CCU600-06",
+      "B": "CCU 600ML DESECHABLE GINGER",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 18,
+    "cells": {
+      "A": "CCU600-07",
+      "B": "CCU 600ML DESECHABLE CRUSH",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 19,
+    "cells": {
+      "A": "CCU600-08",
+      "B": "CCU 600ML DESECHABLE PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 20,
+    "cells": {
+      "A": "EXPRB-01",
+      "B": "EXPRESS CCU PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 21,
+    "cells": {
+      "A": "EXPRB-02",
+      "B": "EXPRESS CCU PESI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 22,
+    "cells": {
+      "A": "EXPRB-03",
+      "B": "EXPRESS CCU KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 23,
+    "cells": {
+      "A": "EXPRB-04",
+      "B": "EXPRESS CCU BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 24,
+    "cells": {
+      "A": "EXPRB-05",
+      "B": "EXPRESS CCU LIMON SODA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 25,
+    "cells": {
+      "A": "EXPRB-06",
+      "B": "EXPRESS CCU PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 26,
+    "cells": {
+      "A": "GATO1A-01",
+      "B": "GATORADE 1LT DESECHABLE AZUL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7260",
+      "F": "100"
+    }
+  },
+  {
+    "row": 27,
+    "cells": {
+      "A": "GATO1A-02",
+      "B": "GATORADE 1LT DESECHABLE ROJO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7260",
+      "F": "100"
+    }
+  },
+  {
+    "row": 28,
+    "cells": {
+      "A": "GATO1A-03",
+      "B": "GATORADE 1LT DESECHABLE NARANJA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7260",
+      "F": "100"
+    }
+  },
+  {
+    "row": 29,
+    "cells": {
+      "A": "GATO750-01",
+      "B": "GATORADE 750ML AZUL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5280",
+      "F": "100"
+    }
+  },
+  {
+    "row": 30,
+    "cells": {
+      "A": "GATO750-02",
+      "B": "GATORADE 750ML ROJO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5280",
+      "F": "100"
+    }
+  },
+  {
+    "row": 31,
+    "cells": {
+      "A": "GATO750-03",
+      "B": "GATORADE 750ML NARANJA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5280",
+      "F": "100"
+    }
+  },
+  {
+    "row": 32,
+    "cells": {
+      "A": "L125-01",
+      "B": "CCU 1.25LT RETORNABLE ´PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12990",
+      "F": "100"
+    }
+  },
+  {
+    "row": 33,
+    "cells": {
+      "A": "L125-02",
+      "B": "CCU 1.25LT RETORNABLE BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12990",
+      "F": "100"
+    }
+  },
+  {
+    "row": 34,
+    "cells": {
+      "A": "L125-03",
+      "B": "CCU 1.25LT RETORNABLE KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12990",
+      "F": "100"
+    }
+  },
+  {
+    "row": 35,
+    "cells": {
+      "A": "L125-04",
+      "B": "CCU 1.25LT RETORNABLE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12990",
+      "F": "100"
+    }
+  },
+  {
+    "row": 36,
+    "cells": {
+      "A": "L125-05",
+      "B": "CCU 1.25LT RETORNABLE PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12990",
+      "F": "100"
+    }
+  },
+  {
+    "row": 37,
+    "cells": {
+      "A": "L125-06",
+      "B": "CCU 1.25LT RETORNABLE PEPSI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12990",
+      "F": "100"
+    }
+  },
+  {
+    "row": 38,
+    "cells": {
+      "A": "L2-01",
+      "B": "CCU 2LT RETORNABLE ´PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13545",
+      "F": "100"
+    }
+  },
+  {
+    "row": 39,
+    "cells": {
+      "A": "L2-02",
+      "B": "CCU 2LT RETORNABLE BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13545",
+      "F": "100"
+    }
+  },
+  {
+    "row": 40,
+    "cells": {
+      "A": "L2-03",
+      "B": "CCU 2LT RETORNABLE KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13545",
+      "F": "100"
+    }
+  },
+  {
+    "row": 41,
+    "cells": {
+      "A": "L2-04",
+      "B": "CCU 2LT RETORNABLE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13545",
+      "F": "100"
+    }
+  },
+  {
+    "row": 42,
+    "cells": {
+      "A": "L2-05",
+      "B": "CCU 2LT RETORNABLE PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13545",
+      "F": "100"
+    }
+  },
+  {
+    "row": 43,
+    "cells": {
+      "A": "L2-06",
+      "B": "CCU 2LT RETORNABLE PEPSI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13545",
+      "F": "100"
+    }
+  },
+  {
+    "row": 44,
+    "cells": {
+      "A": "L25-01",
+      "B": "CCU 2.5 LT RETORNABLE ´PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 45,
+    "cells": {
+      "A": "L25-02",
+      "B": "CCU 2.5 LT RETORNABLE BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 46,
+    "cells": {
+      "A": "L25-03",
+      "B": "CCU 2.5 LT RETORNABLE KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 47,
+    "cells": {
+      "A": "L25-04",
+      "B": "CCU 2.5 LT RETORNABLE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 48,
+    "cells": {
+      "A": "L25-05",
+      "B": "CCU 2.5 LT RETORNABLE PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 49,
+    "cells": {
+      "A": "L25-06",
+      "B": "CCU 2.5 LT RETORNABLE PEPSI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 50,
+    "cells": {
+      "A": "L25-07",
+      "B": "CCU 2.5 LT RETORNABLE GINGER",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 51,
+    "cells": {
+      "A": "L25-08",
+      "B": "CCU 2.5 LT RETORNABLE CRUSH",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9498",
+      "F": "100"
+    }
+  },
+  {
+    "row": 52,
+    "cells": {
+      "A": "L3-01",
+      "B": "CCU 3LT DESECHABLE ´PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 53,
+    "cells": {
+      "A": "L3-02",
+      "B": "CCU 3LT DESECHABLE BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 54,
+    "cells": {
+      "A": "L3-03",
+      "B": "CCU 3LT DESECHABLE KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 55,
+    "cells": {
+      "A": "L3-04",
+      "B": "CCU 3LT DESECHABLE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 56,
+    "cells": {
+      "A": "L3-05",
+      "B": "CCU 3LT DESECHABLE PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 57,
+    "cells": {
+      "A": "L3-06",
+      "B": "CCU 3LT DESECHABLE PEPSI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 58,
+    "cells": {
+      "A": "L3-07",
+      "B": "CCU 3LT DESECHABLE GINGER",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 59,
+    "cells": {
+      "A": "L3-08",
+      "B": "CCU 3LT DESECHABLE CRUSH",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 60,
+    "cells": {
+      "A": "L3-09",
+      "B": "CCU 3LT DESECHABLE SEVEN UP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12080",
+      "F": "100"
+    }
+  },
+  {
+    "row": 61,
+    "cells": {
+      "A": "LATAK6-01",
+      "B": "LATA CCU X 6 UNIDAD. ´PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 62,
+    "cells": {
+      "A": "LATAK6-02",
+      "B": "LATA CCU X 6 UNIDAD. BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 63,
+    "cells": {
+      "A": "LATAK6-03",
+      "B": "LATA CCU X 6 UNIDAD. KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 64,
+    "cells": {
+      "A": "LATAK6-04",
+      "B": "LATA CCU X 6 UNIDAD. LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 65,
+    "cells": {
+      "A": "LATAK6-05",
+      "B": "LATA CCU X 6 UNIDAD. PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 66,
+    "cells": {
+      "A": "LATAK6-06",
+      "B": "LATA CCU X 6 UNIDAD. PEPSI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 67,
+    "cells": {
+      "A": "LATAK6-07",
+      "B": "LATA CCU X 6 UNIDAD. GINGER",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 68,
+    "cells": {
+      "A": "LATAK6-08",
+      "B": "LATA CCU X 6 UNIDAD. CRUSH",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 69,
+    "cells": {
+      "A": "LATAK6-09",
+      "B": "LATA CCU X 6 UNIDAD. SEVEN UP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 70,
+    "cells": {
+      "A": "LATAK6-10",
+      "B": "LATA CCU X 6 UNIDAD. KEM EXTREME",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3780",
+      "F": "100"
+    }
+  },
+  {
+    "row": 71,
+    "cells": {
+      "A": "LIPT15-01",
+      "B": "TE LIPTON 1.5 LT DESECHABLE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11526",
+      "F": "100"
+    }
+  },
+  {
+    "row": 72,
+    "cells": {
+      "A": "LIPT15-02",
+      "B": "TE LIPTON 1.5 LT DESECHABLE DURAZNO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11526",
+      "F": "100"
+    }
+  },
+  {
+    "row": 73,
+    "cells": {
+      "A": "LIPT15-03",
+      "B": "TE LIPTON 1.5 LT DESECHABLE FRAMBUESA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11526",
+      "F": "100"
+    }
+  },
+  {
+    "row": 74,
+    "cells": {
+      "A": "LIPT15-04",
+      "B": "TE LIPTON 1.5 LT DESECHABLE TE VERDE MANGO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11526",
+      "F": "100"
+    }
+  },
+  {
+    "row": 75,
+    "cells": {
+      "A": "LIPT15-05",
+      "B": "TE LIPTON 1.5 LT DESECHABLE TE VERDE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11526",
+      "F": "100"
+    }
+  },
+  {
+    "row": 76,
+    "cells": {
+      "A": "MASC-01",
+      "B": "AGUA MAS 600ML X12 UNID UVA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 77,
+    "cells": {
+      "A": "MASC-02",
+      "B": "AGUA MAS 600ML X12 UNID MANZANASIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 78,
+    "cells": {
+      "A": "MASC-03",
+      "B": "AGUA MAS 600ML X12 UNID PERA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 79,
+    "cells": {
+      "A": "MASC-04",
+      "B": "AGUA MAS 600ML X12 UNID GRANADA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 80,
+    "cells": {
+      "A": "MASC-05",
+      "B": "AGUA MAS 600ML X12 UNID MANGO MARACUYA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 81,
+    "cells": {
+      "A": "MASC-06",
+      "B": "AGUA MAS 600ML X12 UNID CITRUS CON GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 82,
+    "cells": {
+      "A": "MASC-07",
+      "B": "AGUA MAS 600ML X12 UNID FRUTOS DEL BOSUQE CON GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 83,
+    "cells": {
+      "A": "MASC-08",
+      "B": "AGUA MAS 600ML X12 UNID LIMONADA FRAMBUESA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10516",
+      "F": "100"
+    }
+  },
+  {
+    "row": 84,
+    "cells": {
+      "A": "MASP-01",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE UVA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 85,
+    "cells": {
+      "A": "MASP-02",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE MANZANASIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 86,
+    "cells": {
+      "A": "MASP-03",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE PERA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 87,
+    "cells": {
+      "A": "MASP-04",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE GRANADA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 88,
+    "cells": {
+      "A": "MASP-05",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 89,
+    "cells": {
+      "A": "MASP-06",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE CITRUS CON GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 90,
+    "cells": {
+      "A": "MASP-07",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE FRUTOS DEL BOSUQE CON GAS",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 91,
+    "cells": {
+      "A": "MASP-08",
+      "B": "CACHANTUN MAS 1.6 LT DESECHABLE LIMONADA FRAMBUESA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7521",
+      "F": "100"
+    }
+  },
+  {
+    "row": 92,
+    "cells": {
+      "A": "RB250-01",
+      "B": "REDBULL 250ML x12 unid ORIGINAL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15200",
+      "F": "100"
+    }
+  },
+  {
+    "row": 93,
+    "cells": {
+      "A": "RB355-01",
+      "B": "RED BULL 355CC X 12 UNIDADES ORIGINAL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "20760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 94,
+    "cells": {
+      "A": "RB473-01",
+      "B": "RED BULL 473CC X 12 UNIDADES ORIGINAL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "25920",
+      "F": "100"
+    }
+  },
+  {
+    "row": 95,
+    "cells": {
+      "A": "RSTAR-01",
+      "B": "ROCKSTAR 500 ML ORIGINAL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11160",
+      "F": "100"
+    }
+  },
+  {
+    "row": 96,
+    "cells": {
+      "A": "RSTAR-02",
+      "B": "ROCKSTAR 500 ML MANGO POWER",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11160",
+      "F": "100"
+    }
+  },
+  {
+    "row": 97,
+    "cells": {
+      "A": "RSTAR-03",
+      "B": "ROCKSTAR 500 ML SANDIA PUNSH",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11160",
+      "F": "100"
+    }
+  },
+  {
+    "row": 98,
+    "cells": {
+      "A": "WATTSD-01",
+      "B": "WATTS 1.5LT DESECHABLE DURAZNO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 99,
+    "cells": {
+      "A": "WATTSD-02",
+      "B": "WATTS 1.5LT DESECHABLE NARANJA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 100,
+    "cells": {
+      "A": "WATTSD-03",
+      "B": "WATTS 1.5LT DESECHABLE PIÑA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 101,
+    "cells": {
+      "A": "WATTSD-04",
+      "B": "WATTS 1.5LT DESECHABLE DURAZNO CERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 102,
+    "cells": {
+      "A": "WATTSD-05",
+      "B": "WATTS 1.5LT DESECHABLE NARANJA ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 103,
+    "cells": {
+      "A": "WATTSD-06",
+      "B": "WATTS 1.5LT DESECHABLE PIÑA ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 104,
+    "cells": {
+      "A": "WATTSD-07",
+      "B": "WATTS 1.5LT DESECHABLE TUTIFRUTILLA ORIGINAL",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 105,
+    "cells": {
+      "A": "WATTSD-08",
+      "B": "WATTS 1.5LT DESECHABLE TUTIFRUTILLA ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 106,
+    "cells": {
+      "A": "WATTSD-09",
+      "B": "WATTS 1.5LT DESECHABLE NARANJA MANZANA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 107,
+    "cells": {
+      "A": "WATTSD-10",
+      "B": "WATTS 1.5LT DESECHABLE MANGO ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 108,
+    "cells": {
+      "A": "WATTSD-11",
+      "B": "WATTS 1.5LT DESECHABLE MARACUYA ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 109,
+    "cells": {
+      "A": "WATTSD-12",
+      "B": "WATTS 1.5LT DESECHABLE NARANJA PLATANO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 110,
+    "cells": {
+      "A": "WATTSD-13",
+      "B": "WATTS 1.5LT DESECHABLE TUTIKIWI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 111,
+    "cells": {
+      "A": "WATTSD-14",
+      "B": "WATTS 1.5LT DESECHABLE TUTIARANDANO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 112,
+    "cells": {
+      "A": "WATTSD-15",
+      "B": "WATTS 1.5LT DESECHABLE DAMASCO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 113,
+    "cells": {
+      "A": "WATTSD-16",
+      "B": "WATTS 1.5LT DESECHABLE MANZANA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9120",
+      "F": "100"
+    }
+  },
+  {
+    "row": 114,
+    "cells": {
+      "A": "WB300-01",
+      "B": "WATTS BOCA ANCHA 300 ML X 24 DURAZNO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19920",
+      "F": "100"
+    }
+  },
+  {
+    "row": 115,
+    "cells": {
+      "A": "WB300-02",
+      "B": "WATTS BOCA ANCHA 300 ML X 24 NARANJA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19920",
+      "F": "100"
+    }
+  },
+  {
+    "row": 116,
+    "cells": {
+      "A": "WB300-03",
+      "B": "WATTS BOCA ANCHA 300 ML X 24 PIÑA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19920",
+      "F": "100"
+    }
+  },
+  {
+    "row": 117,
+    "cells": {
+      "A": "WB300-04",
+      "B": "WATTS BOCA ANCHA 300 ML X 24 TUTIFRUTILLA",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19920",
+      "F": "100"
+    }
+  },
+  {
+    "row": 118,
+    "cells": {
+      "A": "AND125-01",
+      "B": "COCA COLA 125 RETORNABLE COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 119,
+    "cells": {
+      "A": "AND125-02",
+      "B": "COCA COLA 125 RETORNABLE COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 120,
+    "cells": {
+      "A": "AND125-03",
+      "B": "COCA COLA 125 RETORNABLE FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 121,
+    "cells": {
+      "A": "AND125-04",
+      "B": "COCA COLA 125 RETORNABLE SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 122,
+    "cells": {
+      "A": "AND125-05",
+      "B": "COCA COLA 125 RETORNABLE INCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "10250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 123,
+    "cells": {
+      "A": "AND15DES-01",
+      "B": "ANDINA 1.5LT DESECHABLE COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9888",
+      "F": "100"
+    }
+  },
+  {
+    "row": 124,
+    "cells": {
+      "A": "AND15DES-02",
+      "B": "ANDINA 1.5LT DESECHABLE COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9888",
+      "F": "100"
+    }
+  },
+  {
+    "row": 125,
+    "cells": {
+      "A": "AND15DES-03",
+      "B": "ANDINA 1.5LT DESECHABLE FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9888",
+      "F": "100"
+    }
+  },
+  {
+    "row": 126,
+    "cells": {
+      "A": "AND15DES-04",
+      "B": "ANDINA 1.5LT DESECHABLE SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9888",
+      "F": "100"
+    }
+  },
+  {
+    "row": 127,
+    "cells": {
+      "A": "AND15DES-05",
+      "B": "ANDINA 1.5LT DESECHABLE INCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9888",
+      "F": "100"
+    }
+  },
+  {
+    "row": 128,
+    "cells": {
+      "A": "AND2-01",
+      "B": "ANDINA 2LT RETORNABLE COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 129,
+    "cells": {
+      "A": "AND2-02",
+      "B": "ANDINA 2LT RETORNABLE COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 130,
+    "cells": {
+      "A": "AND2-03",
+      "B": "ANDINA 2LT RETORNABLE FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 131,
+    "cells": {
+      "A": "AND2-04",
+      "B": "ANDINA 2LT RETORNABLE SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 132,
+    "cells": {
+      "A": "AND2-05",
+      "B": "ANDINA 2LT RETORNABLE INCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 133,
+    "cells": {
+      "A": "AND2-06",
+      "B": "ANDINA 2LT RETORNABLE SPRITE ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "11880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 134,
+    "cells": {
+      "A": "AND3-01",
+      "B": "ANDINA 3LT RETORNABLE COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12642",
+      "F": "100"
+    }
+  },
+  {
+    "row": 135,
+    "cells": {
+      "A": "AND3-02",
+      "B": "ANDINA 3LT RETORNABLE COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12642",
+      "F": "100"
+    }
+  },
+  {
+    "row": 136,
+    "cells": {
+      "A": "AND3-03",
+      "B": "ANDINA 3LT RETORNABLE FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12642",
+      "F": "100"
+    }
+  },
+  {
+    "row": 137,
+    "cells": {
+      "A": "AND3-04",
+      "B": "ANDINA 3LT RETORNABLE SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "12642",
+      "F": "100"
+    }
+  },
+  {
+    "row": 138,
+    "cells": {
+      "A": "AND3DES-01",
+      "B": "ANDINA 3LT DESECHABLE COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "14850",
+      "F": "100"
+    }
+  },
+  {
+    "row": 139,
+    "cells": {
+      "A": "AND3DES-02",
+      "B": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "14850",
+      "F": "100"
+    }
+  },
+  {
+    "row": 140,
+    "cells": {
+      "A": "AND3DES-03",
+      "B": "ANDINA 3LT DESECHABLE FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "14850",
+      "F": "100"
+    }
+  },
+  {
+    "row": 141,
+    "cells": {
+      "A": "AND3DES-04",
+      "B": "ANDINA 3LT DESECHABLE SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "14850",
+      "F": "100"
+    }
+  },
+  {
+    "row": 142,
+    "cells": {
+      "A": "AND3DES-05",
+      "B": "ANDINA 3LT DESECHABLE INCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "14850",
+      "F": "100"
+    }
+  },
+  {
+    "row": 143,
+    "cells": {
+      "A": "AND400-01",
+      "B": "ANDINA DEL VALLE 400ML DURAZNO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5040",
+      "F": "100"
+    }
+  },
+  {
+    "row": 144,
+    "cells": {
+      "A": "AND400-02",
+      "B": "ANDINA DEL VALLE 400ML NARANJA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5040",
+      "F": "100"
+    }
+  },
+  {
+    "row": 145,
+    "cells": {
+      "A": "AND400-03",
+      "B": "ANDINA DEL VALLE 400ML PIÑA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5040",
+      "F": "100"
+    }
+  },
+  {
+    "row": 146,
+    "cells": {
+      "A": "AND400-04",
+      "B": "ANDINA DEL VALLE 400ML TUTIFRUTILLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5040",
+      "F": "100"
+    }
+  },
+  {
+    "row": 147,
+    "cells": {
+      "A": "AND591-01",
+      "B": "ANDINA 591ML DESECHABLE COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 148,
+    "cells": {
+      "A": "AND591-02",
+      "B": "ANDINA 591ML DESECHABLE COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 149,
+    "cells": {
+      "A": "AND591-03",
+      "B": "ANDINA 591ML DESECHABLE FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 150,
+    "cells": {
+      "A": "AND591-04",
+      "B": "ANDINA 591ML DESECHABLE SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 151,
+    "cells": {
+      "A": "ANDVA15-01",
+      "B": "ANDINA DEL VALLE DESECHABLE 1.5 DURAZNO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 152,
+    "cells": {
+      "A": "ANDVA15-02",
+      "B": "ANDINA DEL VALLE DESECHABLE 1.5 TUTIFRUTILLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 153,
+    "cells": {
+      "A": "ANDVA15-03",
+      "B": "ANDINA DEL VALLE DESECHABLE 1.5 NARANJA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 154,
+    "cells": {
+      "A": "ANDVA15-04",
+      "B": "ANDINA DEL VALLE DESECHABLE 1.5 PIÑA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 155,
+    "cells": {
+      "A": "ANDVA15-05",
+      "B": "ANDINA DEL VALLE DESECHABLE 1.5 DAMASCO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6540",
+      "F": "100"
+    }
+  },
+  {
+    "row": 156,
+    "cells": {
+      "A": "BEN5-01",
+      "B": "BENECDITINO 500ML CON GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 157,
+    "cells": {
+      "A": "BEN5-02",
+      "B": "BENECDITINO 500ML SIN GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 158,
+    "cells": {
+      "A": "BEN3-01",
+      "B": "BENECDITINO 3LT CON GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "6900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 159,
+    "cells": {
+      "A": "BEN3-02",
+      "B": "BENECDITINO 3LT SIN GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "6900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 160,
+    "cells": {
+      "A": "BOMB200-01",
+      "B": "BOMBILLIN 200CC X24 DURAZNO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6480",
+      "F": "100"
+    }
+  },
+  {
+    "row": 161,
+    "cells": {
+      "A": "BOMB200-02",
+      "B": "BOMBILLIN 200CC X24 PIÑA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6480",
+      "F": "100"
+    }
+  },
+  {
+    "row": 162,
+    "cells": {
+      "A": "BOMB200-03",
+      "B": "BOMBILLIN 200CC X24 NARANJA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6480",
+      "F": "100"
+    }
+  },
+  {
+    "row": 163,
+    "cells": {
+      "A": "BOMB200-04",
+      "B": "BOMBILLIN 200CC X24 MULTIFRUTILLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6480",
+      "F": "100"
+    }
+  },
+  {
+    "row": 164,
+    "cells": {
+      "A": "BOMB200-05",
+      "B": "BOMBILLIN 200CC X24 MANZANA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "6480",
+      "F": "100"
+    }
+  },
+  {
+    "row": 165,
+    "cells": {
+      "A": "JAL-01",
+      "B": "JUGO ANDINA 340ML X 6UNID DURAZNO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 166,
+    "cells": {
+      "A": "JAL-02",
+      "B": "JUGO ANDINA 340ML X 6UNID PERA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 167,
+    "cells": {
+      "A": "LATAC-01",
+      "B": "ANDINA LATA 350ML 6 UNID. COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4428",
+      "F": "100"
+    }
+  },
+  {
+    "row": 168,
+    "cells": {
+      "A": "LATAC-02",
+      "B": "ANDINA LATA 350ML 6 UNID. COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4428",
+      "F": "100"
+    }
+  },
+  {
+    "row": 169,
+    "cells": {
+      "A": "LATAC-03",
+      "B": "ANDINA LATA 350ML 6 UNID. FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4428",
+      "F": "100"
+    }
+  },
+  {
+    "row": 170,
+    "cells": {
+      "A": "LATAC-04",
+      "B": "ANDINA LATA 350ML 6 UNID. SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4428",
+      "F": "100"
+    }
+  },
+  {
+    "row": 171,
+    "cells": {
+      "A": "LATAC-05",
+      "B": "ANDINA LATA 350ML 6 UNID. INCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4428",
+      "F": "100"
+    }
+  },
+  {
+    "row": 172,
+    "cells": {
+      "A": "MINIC-01",
+      "B": "LATA MINI 200ML 6 UNIDAD COCA COLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3330",
+      "F": "100"
+    }
+  },
+  {
+    "row": 173,
+    "cells": {
+      "A": "MINIC-02",
+      "B": "LATA MINI 200ML 6 UNIDAD COCA COLA ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3330",
+      "F": "100"
+    }
+  },
+  {
+    "row": 174,
+    "cells": {
+      "A": "MINIC-03",
+      "B": "LATA MINI 200ML 6 UNIDAD FANTA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3330",
+      "F": "100"
+    }
+  },
+  {
+    "row": 175,
+    "cells": {
+      "A": "MINIC-04",
+      "B": "LATA MINI 200ML 6 UNIDAD SPRITE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3330",
+      "F": "100"
+    }
+  },
+  {
+    "row": 176,
+    "cells": {
+      "A": "MONSO6-01",
+      "B": "MONSTER 473ML X6 UNID. MANGO LOCO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 177,
+    "cells": {
+      "A": "MONSO6-02",
+      "B": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 178,
+    "cells": {
+      "A": "MONSO6-03",
+      "B": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 179,
+    "cells": {
+      "A": "MONSO6-04",
+      "B": "MONSTER 473ML X6 UNID. ULTRA PARADISE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 180,
+    "cells": {
+      "A": "MONSO6-05",
+      "B": "MONSTER 473ML X6 UNID. ORIGINAL",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 181,
+    "cells": {
+      "A": "MONSO6-06",
+      "B": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 182,
+    "cells": {
+      "A": "MONSO6-07",
+      "B": "MONSTER 473ML X6 UNID. RIPPER",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "8238",
+      "F": "100"
+    }
+  },
+  {
+    "row": 183,
+    "cells": {
+      "A": "POWA1-01",
+      "B": "POWERADE 1.1LT AZUL",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7550",
+      "F": "100"
+    }
+  },
+  {
+    "row": 184,
+    "cells": {
+      "A": "POWA1-02",
+      "B": "POWERADE 1.1LT ROJO",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7550",
+      "F": "100"
+    }
+  },
+  {
+    "row": 185,
+    "cells": {
+      "A": "POWA1-03",
+      "B": "POWERADE 1.1LT NARANJA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7550",
+      "F": "100"
+    }
+  },
+  {
+    "row": 186,
+    "cells": {
+      "A": "VIT330-01",
+      "B": "VITAL 330 ML VIDRIO X 12UNID. CON GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "8280",
+      "F": "100"
+    }
+  },
+  {
+    "row": 187,
+    "cells": {
+      "A": "VIT330-02",
+      "B": "VITAL 330 ML VIDRIO X 12UNID. SIN GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "8280",
+      "F": "100"
+    }
+  },
+  {
+    "row": 188,
+    "cells": {
+      "A": "VITP-01",
+      "B": "VITAL 1LT SIN GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4750",
+      "F": "100"
+    }
+  },
+  {
+    "row": 189,
+    "cells": {
+      "A": "VITSG16-01",
+      "B": "VITAL 1.6LT CON GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4866",
+      "F": "100"
+    }
+  },
+  {
+    "row": 190,
+    "cells": {
+      "A": "VITSG16-02",
+      "B": "VITAL 1.6LT SIN GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "4866",
+      "F": "100"
+    }
+  },
+  {
+    "row": 191,
+    "cells": {
+      "A": "VITSG600-01",
+      "B": "VITAL 600ML CON GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "5940",
+      "F": "100"
+    }
+  },
+  {
+    "row": 192,
+    "cells": {
+      "A": "VITSG600-02",
+      "B": "VITAL 600ML SIN GAS",
+      "C": "COCA COLA",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "5940",
+      "F": "100"
+    }
+  },
+  {
+    "row": 193,
+    "cells": {
+      "A": "nan-01",
+      "B": "ALOE VERA 1.5ML X CAJA 12 OYE ORIGINAL",
+      "C": "SCORE Y MAS",
+      "D": "nan",
+      "E": "100"
+    }
+  },
+  {
+    "row": 194,
+    "cells": {
+      "A": "nan-02",
+      "B": "ALOE VERA 1.5ML X CAJA 12 OYE PIÑA",
+      "C": "SCORE Y MAS",
+      "D": "nan",
+      "E": "100"
+    }
+  },
+  {
+    "row": 195,
+    "cells": {
+      "A": "nan-03",
+      "B": "ALOE VERA 1.5ML X CAJA 12 OYE FRUTILLA",
+      "C": "SCORE Y MAS",
+      "D": "nan",
+      "E": "100"
+    }
+  },
+  {
+    "row": 196,
+    "cells": {
+      "A": "ALOEO-01",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE ORIGINAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 197,
+    "cells": {
+      "A": "ALOEO-02",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE PIÑA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 198,
+    "cells": {
+      "A": "ALOEO-03",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE FRUTILLA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 199,
+    "cells": {
+      "A": "ALOEO-04",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE MANGO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 200,
+    "cells": {
+      "A": "ALOEO-05",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE DURAZNO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 201,
+    "cells": {
+      "A": "ALOEO-06",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE GRANADA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 202,
+    "cells": {
+      "A": "ALOEO-07",
+      "B": "ALOE VERA 500ML X CAJA 24 OYE COCO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17952",
+      "F": "100"
+    }
+  },
+  {
+    "row": 203,
+    "cells": {
+      "A": "ENER250-01",
+      "B": "ENERGY DRINK 250ML ORIGINAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 204,
+    "cells": {
+      "A": "ENER250-02",
+      "B": "ENERGY DRINK 250ML SANDIA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 205,
+    "cells": {
+      "A": "ENER250-03",
+      "B": "ENERGY DRINK 250ML FRUTOS TROPICALES",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "13000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 206,
+    "cells": {
+      "A": "ENERGY-01",
+      "B": "ENERGY DRYNK 500ML ORIGINAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "18000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 207,
+    "cells": {
+      "A": "ENERGY-02",
+      "B": "ENERGY DRYNK 500ML SANDIA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "18000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 208,
+    "cells": {
+      "A": "ENERGY-03",
+      "B": "ENERGY DRYNK 500ML FRUTOS TROPICALES",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "18000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 209,
+    "cells": {
+      "A": "FR2-01",
+      "B": "Fruna 2.0 LT COLA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 210,
+    "cells": {
+      "A": "FR2-02",
+      "B": "Fruna 2.0 LT PIÑA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 211,
+    "cells": {
+      "A": "FR2-03",
+      "B": "Fruna 2.0 LT PAPAYA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 212,
+    "cells": {
+      "A": "FR2-04",
+      "B": "Fruna 2.0 LT NARANJA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 213,
+    "cells": {
+      "A": "FR2-05",
+      "B": "Fruna 2.0 LT LIMON SODA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 214,
+    "cells": {
+      "A": "FR2-06",
+      "B": "Fruna 2.0 LT FRUTAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 215,
+    "cells": {
+      "A": "FR2-07",
+      "B": "Fruna 2.0 LT GINGER ALE",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3490",
+      "F": "100"
+    }
+  },
+  {
+    "row": 216,
+    "cells": {
+      "A": "FR500-01",
+      "B": "Fruna 500ml COLA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 217,
+    "cells": {
+      "A": "FR500-02",
+      "B": "Fruna 500ml PIÑA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 218,
+    "cells": {
+      "A": "FR500-03",
+      "B": "Fruna 500ml PAPAYA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 219,
+    "cells": {
+      "A": "FR500-04",
+      "B": "Fruna 500ml NARANJA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 220,
+    "cells": {
+      "A": "FR500-05",
+      "B": "Fruna 500ml LIMON SODA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 221,
+    "cells": {
+      "A": "FR500-06",
+      "B": "Fruna 500ml FRUTAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 222,
+    "cells": {
+      "A": "FR500-07",
+      "B": "Fruna 500ml GINGER ALE",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 223,
+    "cells": {
+      "A": "nan-01",
+      "B": "SCORE WATER  CON GAS",
+      "C": "nan",
+      "D": "nan",
+      "E": "100"
+    }
+  },
+  {
+    "row": 224,
+    "cells": {
+      "A": "nan-02",
+      "B": "SCORE WATER  SIN GAS",
+      "C": "nan",
+      "D": "nan",
+      "E": "100"
+    }
+  },
+  {
+    "row": 225,
+    "cells": {
+      "A": "nan-03",
+      "B": "SCORE WATER  ALOE VERA",
+      "C": "nan",
+      "D": "nan",
+      "E": "100"
+    }
+  },
+  {
+    "row": 226,
+    "cells": {
+      "A": "SCOREG-01",
+      "B": "SCORE 473ML GORILLA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 227,
+    "cells": {
+      "A": "SCOREG-02",
+      "B": "SCORE 473ML FRUIT PUNSH",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 228,
+    "cells": {
+      "A": "SCOREG-03",
+      "B": "SCORE 473ML MANGO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 229,
+    "cells": {
+      "A": "SCOREG-04",
+      "B": "SCORE 473ML MOJITO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 230,
+    "cells": {
+      "A": "SCOREG-05",
+      "B": "SCORE 473ML BUBLE GUM",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 231,
+    "cells": {
+      "A": "SCOREG-06",
+      "B": "SCORE 473ML ORIGINAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 232,
+    "cells": {
+      "A": "SCOREG-07",
+      "B": "SCORE 473ML WATER MELON",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 233,
+    "cells": {
+      "A": "SCOREG-08",
+      "B": "SCORE 473ML RADICAL WHILE",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "19680",
+      "F": "100"
+    }
+  },
+  {
+    "row": 234,
+    "cells": {
+      "A": "SOPA-01",
+      "B": "SOPA MOLINOVA 94G X CAJA 12 POLLO",
+      "C": "SCORE Y MAS",
+      "D": " IVA 19%",
+      "E": "9000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 235,
+    "cells": {
+      "A": "SOPA-02",
+      "B": "SOPA MOLINOVA 94G X CAJA 12 CARNE",
+      "C": "SCORE Y MAS",
+      "D": " IVA 19%",
+      "E": "9000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 236,
+    "cells": {
+      "A": "SOPA-03",
+      "B": "SOPA MOLINOVA 94G X CAJA 12 CARNE PICANTE",
+      "C": "SCORE Y MAS",
+      "D": " IVA 19%",
+      "E": "9000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 237,
+    "cells": {
+      "A": "SOPA-04",
+      "B": "SOPA MOLINOVA 94G X CAJA 12 CAMARON",
+      "C": "SCORE Y MAS",
+      "D": " IVA 19%",
+      "E": "9000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 238,
+    "cells": {
+      "A": "KFE-01",
+      "B": "CAFE HELADO NESCAFE X 6 UNID. LATE",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9300",
+      "F": "100"
+    }
+  },
+  {
+    "row": 239,
+    "cells": {
+      "A": "KFE-02",
+      "B": "CAFE HELADO NESCAFE X 6 UNID. MOCKA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9300",
+      "F": "100"
+    }
+  },
+  {
+    "row": 240,
+    "cells": {
+      "A": "KFE-03",
+      "B": "CAFE HELADO NESCAFE X 6 UNID. ORIGINAL",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "9300",
+      "F": "100"
+    }
+  },
+  {
+    "row": 241,
+    "cells": {
+      "A": "CCU125DES-01",
+      "B": "CCU 1.25 DESECHABLE KEM",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 242,
+    "cells": {
+      "A": "CCU125DES-02",
+      "B": "CCU 1.25 DESECHABLE LIMON",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 243,
+    "cells": {
+      "A": "CCU125DES-03",
+      "B": "CCU 1.25 DESECHABLE BILZ",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 244,
+    "cells": {
+      "A": "CCU125DES-04",
+      "B": "CCU 1.25 DESECHABLE PAP",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 245,
+    "cells": {
+      "A": "CCU125DES-05",
+      "B": "CCU 1.25 DESECHABLE PEPSI",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 246,
+    "cells": {
+      "A": "CCU125DES-06",
+      "B": "CCU 1.25 DESECHABLE PEPSI ZERO",
+      "C": "CCU",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5760",
+      "F": "100"
+    }
+  },
+  {
+    "row": 247,
+    "cells": {
+      "A": "ICE275-01",
+      "B": "COCTEL CAPEL ICE 275 ML X 24 SANDIA",
+      "C": "ALCOHOL",
+      "D": "Licores, piscos, whisky - 31.5 %",
+      "E": "19000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 248,
+    "cells": {
+      "A": "ICE275-02",
+      "B": "COCTEL CAPEL ICE 275 ML X 24 MOJITO",
+      "C": "ALCOHOL",
+      "D": "Licores, piscos, whisky - 31.5 %",
+      "E": "19000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 249,
+    "cells": {
+      "A": "ICE275-03",
+      "B": "COCTEL CAPEL ICE 275 ML X 24 BERRIE",
+      "C": "ALCOHOL",
+      "D": "Licores, piscos, whisky - 31.5 %",
+      "E": "19000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 250,
+    "cells": {
+      "A": "ICE275-04",
+      "B": "COCTEL CAPEL ICE 275 ML X 24 MANZANA",
+      "C": "ALCOHOL",
+      "D": "Licores, piscos, whisky - 31.5 %",
+      "E": "19000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 251,
+    "cells": {
+      "A": "IRON-01",
+      "B": "ISOTONICA IRONADE 1LT ROJO",
+      "C": "ALCOHOL",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4500",
+      "F": "100"
+    }
+  },
+  {
+    "row": 252,
+    "cells": {
+      "A": "IRON-02",
+      "B": "ISOTONICA IRONADE 1LT AZUL",
+      "C": "ALCOHOL",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4500",
+      "F": "100"
+    }
+  },
+  {
+    "row": 253,
+    "cells": {
+      "A": "IRON-03",
+      "B": "ISOTONICA IRONADE 1LT NARANJA",
+      "C": "ALCOHOL",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4500",
+      "F": "100"
+    }
+  },
+  {
+    "row": 254,
+    "cells": {
+      "A": "JC2-01",
+      "B": "JUGO CYRO 2LT PIÑA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 255,
+    "cells": {
+      "A": "JC2-02",
+      "B": "JUGO CYRO 2LT NARANJA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 256,
+    "cells": {
+      "A": "JC2-03",
+      "B": "JUGO CYRO 2LT FRUTILLA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 257,
+    "cells": {
+      "A": "JC2-04",
+      "B": "JUGO CYRO 2LT DURAZNO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "4250",
+      "F": "100"
+    }
+  },
+  {
+    "row": 258,
+    "cells": {
+      "A": "JUMEXM-01",
+      "B": "JUMEX 355 X BANDEJA PIÑA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15650",
+      "F": "100"
+    }
+  },
+  {
+    "row": 259,
+    "cells": {
+      "A": "JUMEXM-02",
+      "B": "JUMEX 355 X BANDEJA PIÑA COCO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15650",
+      "F": "100"
+    }
+  },
+  {
+    "row": 260,
+    "cells": {
+      "A": "JUMEXM-03",
+      "B": "JUMEX 355 X BANDEJA MANGO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15650",
+      "F": "100"
+    }
+  },
+  {
+    "row": 261,
+    "cells": {
+      "A": "JUMEXM-04",
+      "B": "JUMEX 355 X BANDEJA DURAZNO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15650",
+      "F": "100"
+    }
+  },
+  {
+    "row": 262,
+    "cells": {
+      "A": "JUMEXM-05",
+      "B": "JUMEX 355 X BANDEJA PERA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15650",
+      "F": "100"
+    }
+  },
+  {
+    "row": 263,
+    "cells": {
+      "A": "JUMEXM-06",
+      "B": "JUMEX 355 X BANDEJA MANZANA",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15650",
+      "F": "100"
+    }
+  },
+  {
+    "row": 264,
+    "cells": {
+      "A": "KAPOF-01",
+      "B": "KAPO X24 UNID PIÑA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5800",
+      "F": "100"
+    }
+  },
+  {
+    "row": 265,
+    "cells": {
+      "A": "KAPOF-02",
+      "B": "KAPO X24 UNID MANZANA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5800",
+      "F": "100"
+    }
+  },
+  {
+    "row": 266,
+    "cells": {
+      "A": "KAPOF-03",
+      "B": "KAPO X24 UNID FRAMBUESA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5800",
+      "F": "100"
+    }
+  },
+  {
+    "row": 267,
+    "cells": {
+      "A": "KAPOF-04",
+      "B": "KAPO X24 UNID NARANJA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "5800",
+      "F": "100"
+    }
+  },
+  {
+    "row": 268,
+    "cells": {
+      "A": "LIFE3-01",
+      "B": "AGUA LIFE 3 LT CON GAS",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 269,
+    "cells": {
+      "A": "LIFE3-02",
+      "B": "AGUA LIFE 3 LT SIN GAS",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas analcohólicas y minerales - 10 %",
+      "E": "3590",
+      "F": "100"
+    }
+  },
+  {
+    "row": 270,
+    "cells": {
+      "A": "SX-01",
+      "B": "SUEROX 630ML SURTIDO SURTIDO",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "17880",
+      "F": "100"
+    }
+  },
+  {
+    "row": 271,
+    "cells": {
+      "A": "SXF-01",
+      "B": "FASTYLE 630ML X 6UNID TROPICAL BLUE",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 272,
+    "cells": {
+      "A": "SXF-02",
+      "B": "FASTYLE 630ML X 6UNID FRUTILLA",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 273,
+    "cells": {
+      "A": "SXF-03",
+      "B": "FASTYLE 630ML X 6UNID FRUTILLA KIWI",
+      "C": "COCA COLA",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "7900",
+      "F": "100"
+    }
+  },
+  {
+    "row": 274,
+    "cells": {
+      "A": "ZO-01",
+      "B": "ENERGY ZOOM 473 ML ZOOM PURPLE",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15600",
+      "F": "100"
+    }
+  },
+  {
+    "row": 275,
+    "cells": {
+      "A": "ZO-02",
+      "B": "ENERGY ZOOM 473 ML ZOOM WHITE",
+      "C": "SCORE Y MAS",
+      "D": "Bebidas azucaradas - 18 %",
+      "E": "15600",
+      "F": "100"
+    }
+  },
+  {
+    "row": 276,
+    "cells": {
+      "A": "ARROZ-01",
+      "B": "ARROZ MANGA 10 UNID 2GRADO",
+      "C": "ELGRANDE",
+      "D": "IVA 19 %",
+      "E": "6950",
+      "F": "100"
+    }
+  },
+  {
+    "row": 277,
+    "cells": {
+      "A": "HEX-01",
+      "B": "HUEVO EXTRA 6 BANDEJAS(180 UN) SOLO DESPACHO",
+      "C": "ABARROTE",
+      "D": "IVA 19 %",
+      "E": "36000",
+      "F": "100"
+    }
+  },
+  {
+    "row": 278,
+    "cells": {
+      "A": "H1-01",
+      "B": "HUEVO 1ERA 6 BANDEJAS (180 UN) SOLO DESPACHO",
+      "C": "ABARROTE",
+      "D": "IVA 19 %",
+      "E": "32000",
+      "F": "100"
+    }
+  }
+]

@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # 1. Operational Multi-Tenant PostgreSQL (RLS, Auditing, ACID Core)
+  postgres:
+    image: postgres:16-alpine
+    container_name: webpos-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: webpos_admin
+      POSTGRES_PASSWORD: enterprise_secure_password_2026
+      POSTGRES_DB: webpos_operational
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/01_operational_schema.sql:/docker-entrypoint-initdb.d/01_operational_schema.sql
+      - ./database/02_audit_and_triggers.sql:/docker-entrypoint-initdb.d/02_audit_and_triggers.sql
+      - ./database/04_seed_real_inventory_2026.sql:/docker-entrypoint-initdb.d/04_seed_real_inventory_2026.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webpos_admin -d webpos_operational"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. Redis Enterprise Cache & Fast Session / Rate Limiting
+  redis:
+    image: redis:7-alpine
+    container_name: webpos-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass enterprise_redis_password_2026
+    volumes:
+      - redis_data:/data
+
+  # 3. ClickHouse Analytical Data Lake (National Consumption Engine)
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3-alpine
+    container_name: webpos-clickhouse-lake
+    restart: always
+    ports:
+      - "8123:8123" # HTTP API
+      - "9000:9000" # Native TCP client
+    environment:
+      CLICKHOUSE_DB: national_consumption_lake
+      CLICKHOUSE_USER: datalake_admin
+      CLICKHOUSE_PASSWORD: lake_telemetry_secure_pwd
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./database/03_datalake_analytics.sql:/docker-entrypoint-initdb.d/03_datalake_analytics.sql
+      - ./database/05_datalake_real_barcodes_2026.sql:/docker-entrypoint-initdb.d/05_datalake_real_barcodes_2026.sql
+
+  # 4. WebPos Backend Engine (NestJS Microservices)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: webpos-backend
+    restart: always
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://webpos_admin:enterprise_secure_password_2026@postgres:5432/webpos_operational
+      REDIS_URL: redis://:enterprise_redis_password_2026@redis:6379
+      LAKE_CLICKHOUSE_HOST: clickhouse
+      JWT_SECRET: webpos_jwt_secret_key_unicorn_tier_latam
+      LAKE_PEPPER_SALT: webpos-chile-lake-pepper-secret-key-2026
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # 5. WebPos Frontend PWA (Next.js 15, React 19)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: webpos-frontend
+    restart: always
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  clickhouse_data:
