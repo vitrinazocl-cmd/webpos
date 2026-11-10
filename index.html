@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebPos AI — Sistema POS & Data Lake Nacional de Consumo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              500: '#0284c7',
+              600: '#0369a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- SheetJS (Excel Parser) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Thermal Slip simulation */
+    .thermal-receipt {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      background-color: #fff;
+      color: #000;
+      border: 1px dashed #cbd5e1;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-50 bg-slate-900 border-b border-slate-800 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Store Switcher -->
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center space-x-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+              <i data-lucide="store" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <span class="text-xl font-black tracking-tight text-white">
+                WebPos <span class="text-cyan-400">AI</span>
+              </span>
+              <span class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] uppercase font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800 rounded">
+                SaaS Chile $20k/mes
+              </span>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span class="font-medium text-slate-200">Botillería El Trébol (Providencia)</span>
+            <span class="text-[10px] text-cyan-400 font-mono">RUT: 76.192.834-5</span>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center space-x-1">
+          <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 bg-slate-800 text-cyan-400 border border-slate-700">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Dashboard</span>
+          </button>
+          <button onclick="switchTab('pos')" id="tab-btn-pos" class="nav-tab px-3 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20 hover:brightness-110">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span>Caja POS</span>
+          </button>
+          <button onclick="switchTab('inventory')" id="tab-btn-inventory" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium flex items-center space-x-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+            <i data-lucide="package" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Inventario IA</span>
+          </button>
+          <button onclick="switchTab('datalake')" id="tab-btn-datalake" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium flex items-center space-x-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Data Lake</span>
+            <span class="px-1.5 py-0.2 text-[9px] rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">B2B</span>
+          </button>
+          <button onclick="switchTab('customers')" id="tab-btn-customers" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium flex items-center space-x-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span class="hidden lg:inline">Clientes</span>
+          </button>
+          <button onclick="switchTab('copilot')" id="tab-btn-copilot" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium flex items-center space-x-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+            <span class="hidden sm:inline">Copilot</span>
+            <span class="px-1.5 py-0.2 text-[9px] rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">IA</span>
+          </button>
+        </nav>
+
+        
+          <button onclick="openExcelModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs font-bold shadow-md shadow-amber-500/20 flex items-center space-x-1.5 transition-all hover:scale-105 active:scale-95">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Cargar Excel (Auto-Configurar)</span>
+            <span class="sm:hidden">Excel</span>
+          </button>
+
+        <!-- Right Status Badge -->
+        <div class="hidden lg:flex items-center space-x-2 pl-3 border-l border-slate-800">
+          <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-800 text-[11px] text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Data Lake: 1.4M scans/d</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== 1. DASHBOARD TAB ==================== -->
+    <section id="view-dashboard" class="tab-view space-y-6">
+      
+      <!-- Welcome Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl">
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-2xl font-black text-white">Dashboard Ejecutivo</h1>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-950 text-cyan-400 border border-cyan-800">
+              Botillería / Minimarket
+            </span>
+          </div>
+          <p class="text-sm text-slate-400 mt-1">
+            Resumen en tiempo real conectado al Data Lake Nacional de Consumo.
+          </p>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <button onclick="switchTab('pos')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 flex items-center space-x-2">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span>Abrir Caja POS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-medium uppercase tracking-wider">Ventas del Día</span>
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-white">$489.500 CLP</div>
+          <div class="text-xs text-emerald-400 font-semibold mt-1">+14.2% vs ayer</div>
+        </div>
+
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-medium uppercase tracking-wider">Boletas Emitidas (SII)</span>
+            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-white">68 Boletas</div>
+          <div class="text-[11px] text-slate-400 mt-1">100% transmitidas al SII</div>
+        </div>
+
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-medium uppercase tracking-wider">Ticket Promedio</span>
+            <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
+              <i data-lucide="credit-card" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-white">$7.198 CLP</div>
+          <div class="text-xs text-purple-400 font-semibold mt-1">2.8 ítems por venta</div>
+        </div>
+
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-medium uppercase tracking-wider">Utilidad Neta Est.</span>
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-cyan-400">$171.325 CLP</div>
+          <div class="text-[11px] text-slate-400 mt-1">Margen promedio: 35.0%</div>
+        </div>
+
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-medium uppercase tracking-wider">Clientes Atendidos</span>
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-white">64 Personas</div>
+          <div class="text-[11px] text-amber-400 font-semibold mt-1">18% Clientes VIP</div>
+        </div>
+
+      </div>
+
+      <!-- Hourly Sales Chart + AI Alert -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-2 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-white flex items-center">
+                <i data-lucide="clock" class="w-4 h-4 mr-2 text-cyan-400"></i>
+                Ventas por Hora (Curva de Demanda en Tiempo Real)
+              </h3>
+              <p class="text-xs text-slate-400">Pico de venta detectado entre 19:00 y 22:00 hrs</p>
+            </div>
+            <span class="text-xs font-semibold px-2 py-1 bg-slate-800 rounded text-slate-300">Hoy</span>
+          </div>
+
+          <div class="h-44 flex items-end justify-between gap-3 pt-4 border-b border-slate-800 pb-2">
+            <div class="flex-1 flex flex-col items-center"><div style="height: 25%" class="w-full max-w-[40px] bg-slate-800 rounded-t"></div><span class="text-[10px] text-slate-400 mt-1 font-mono">11h</span></div>
+            <div class="flex-1 flex flex-col items-center"><div style="height: 45%" class="w-full max-w-[40px] bg-slate-800 rounded-t"></div><span class="text-[10px] text-slate-400 mt-1 font-mono">13h</span></div>
+            <div class="flex-1 flex flex-col items-center"><div style="height: 35%" class="w-full max-w-[40px] bg-slate-800 rounded-t"></div><span class="text-[10px] text-slate-400 mt-1 font-mono">15h</span></div>
+            <div class="flex-1 flex flex-col items-center"><div style="height: 60%" class="w-full max-w-[40px] bg-slate-800 rounded-t"></div><span class="text-[10px] text-slate-400 mt-1 font-mono">17h</span></div>
+            <div class="flex-1 flex flex-col items-center"><div style="height: 100%" class="w-full max-w-[40px] bg-gradient-to-t from-cyan-600 to-cyan-400 shadow-lg shadow-cyan-500/30 rounded-t"></div><span class="text-[10px] text-cyan-400 font-bold mt-1 font-mono">19h</span></div>
+            <div class="flex-1 flex flex-col items-center"><div style="height: 85%" class="w-full max-w-[40px] bg-cyan-600 rounded-t"></div><span class="text-[10px] text-slate-400 mt-1 font-mono">21h</span></div>
+            <div class="flex-1 flex flex-col items-center"><div style="height: 40%" class="w-full max-w-[40px] bg-slate-800 rounded-t"></div><span class="text-[10px] text-slate-400 mt-1 font-mono">23h</span></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400 mt-3">
+            <span>Apertura: 09:00</span>
+            <span class="text-cyan-400 font-bold">Peak: 19:00 ($112.000 CLP)</span>
+            <span>Cierre: 00:00</span>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900 to-cyan-950/40 p-6 rounded-2xl border border-cyan-900/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center space-x-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400"></i>
+                <h3 class="text-sm font-bold text-white">IA Predictiva de Stock</h3>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">3 Alertas</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs">
+                <div class="flex justify-between font-bold text-slate-200">
+                  <span>Papas Fritas Lays 250g</span>
+                  <span class="text-red-400">¡0 Días (Agotado)!</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Pérdida est. de $6.180/día. Pedir 48 un. a Evercrisp.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs">
+                <div class="flex justify-between font-bold text-slate-200">
+                  <span>Cerveza Corona Pack 6</span>
+                  <span class="text-amber-300">Quedan 2 días (4 un.)</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Riesgo de quiebre este viernes. Reordenar hoy.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs">
+                <div class="flex justify-between font-bold text-slate-200">
+                  <span>Coca Cola 1.5L Original</span>
+                  <span class="text-amber-300">Quedan 8 días (16 un.)</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Sugerido pedir reposición antes del jueves.</p>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="switchTab('inventory')" class="w-full mt-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold transition-colors">
+            Gestionar Stock Completo →
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. POS CASHIER TAB ==================== -->
+    <section id="view-pos" class="tab-view hidden space-y-4">
+      <div class="h-[calc(100vh-10rem)] flex flex-col lg:flex-row gap-4">
+        
+        <!-- Left: Scanner & Product Catalog -->
+        <div class="flex-1 flex flex-col bg-slate-900 rounded-2xl border border-slate-800 p-4 overflow-hidden">
+          
+          <div class="flex gap-2 mb-3">
+            <div class="relative flex-1">
+              <i data-lucide="barcode" class="w-5 h-5 text-cyan-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="barcode-scan-input" oninput="searchPos(this.value)" onkeydown="handleBarcodeKey(event)" type="text" placeholder="Escanear código de barra (EAN-13) o buscar por nombre/SKU (ej: Cachantún, CCU, Score)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-mono">
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          
+  <div class="flex space-x-2 overflow-x-auto pb-2 scrollbar-none mb-3">
+    <button onclick="filterPosCat('ALL')" class="pos-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-white shadow whitespace-nowrap">Todos (277)</button>
+    <button onclick="filterPosCat('Gaseosas & Refrescos')" class="pos-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap">Gaseosas & CCU</button>
+    <button onclick="filterPosCat('Aguas & Minerales')" class="pos-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap">Aguas Cachantún</button>
+    <button onclick="filterPosCat('Bebidas Energéticas')" class="pos-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap">Energéticas Score</button>
+    <button onclick="filterPosCat('Licores y Destilados')" class="pos-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap">Licores & Destilados</button>
+    <button onclick="filterPosCat('Abarrotes y Alimentos')" class="pos-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap">Abarrotes</button>
+  </div>
+
+          <div id="pos-product-grid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Fast Shopping Cart -->
+        <div class="w-full lg:w-96 flex flex-col bg-slate-900 rounded-2xl border border-slate-800 p-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <h3 class="text-sm font-bold text-white flex items-center">
+                <i data-lucide="receipt" class="w-4 h-4 mr-1.5 text-cyan-400"></i>
+                Ticket de Venta (Caja 01)
+              </h3>
+              <span id="cart-item-count" class="text-[11px] text-slate-400">0 ítems</span>
+            </div>
+            <button onclick="clearCart()" class="text-[11px] text-red-400 hover:text-red-300 font-semibold">Vaciar</button>
+          </div>
+
+          <div id="cart-items-container" class="flex-1 overflow-y-auto divide-y divide-slate-800/80 my-2 pr-1">
+            <div class="h-full flex flex-col items-center justify-center text-slate-500 text-center py-12">
+              <i data-lucide="barcode" class="w-10 h-10 mb-2 stroke-1 text-slate-600"></i>
+              <p class="text-xs">Haz clic en un producto o escanea su código de barra para iniciar la venta.</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>Subtotal Neto</span>
+              <span id="cart-subtotal-neto" class="font-mono">$0</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>IVA (19% SII)</span>
+              <span id="cart-iva" class="font-mono">$0</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-2 border-t border-slate-800 text-white">
+              <span class="text-sm font-bold">TOTAL</span>
+              <span id="cart-total" class="text-2xl font-black text-cyan-400 font-mono">$0</span>
+            </div>
+          </div>
+
+          <button onclick="openPaymentModal()" id="btn-cobrar" disabled class="w-full mt-4 py-3 rounded-xl font-black text-sm flex items-center justify-center space-x-2 bg-slate-800 text-slate-500 cursor-not-allowed transition-all">
+            <span>Cobrar Venta</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. INVENTORY TAB ==================== -->
+    <section id="view-inventory" class="tab-view hidden space-y-6">
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-black text-white flex items-center">
+              <i data-lucide="package" class="w-5 h-5 mr-2 text-cyan-400"></i>
+              Inventario Inteligente & Autonomía IA
+            </h2>
+            <p class="text-xs text-slate-400">Predicción de días de stock basados en el tiempo de entrega de tus proveedores.</p>
+          </div>
+          <button onclick="alert('Orden de compra automática enviada a Coca-Cola Andina y CCU.')" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-bold shadow">
+            Reabastecer con 1 Clic
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
+                <th class="py-3 font-semibold">SKU / Barcode</th>
+                <th class="py-3 font-semibold">Producto</th>
+                <th class="py-3 font-semibold">Proveedor</th>
+                <th class="py-3 font-semibold text-center">Stock Actual</th>
+                <th class="py-3 font-semibold text-center">Autonomía IA</th>
+                <th class="py-3 font-semibold text-right">Precio Venta</th>
+                <th class="py-3 font-semibold text-right">Margen</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="divide-y divide-slate-800/60">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DATA LAKE B2B TAB ==================== -->
+    <section id="view-datalake" class="tab-view hidden space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 p-6 rounded-2xl border border-indigo-900/50 shadow-2xl">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="database" class="w-6 h-6 text-indigo-400"></i>
+          <h2 class="text-2xl font-black text-white">Data Lake Nacional de Consumo</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            Nielsen-Killer B2B
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+          Monetización de telemetría de retail independiente en tiempo real. Análisis sell-out para marcas de consumo masivo (CCU, Andina, Nestlé, CPG).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+          <h3 class="text-sm font-bold text-white mb-4 flex items-center">
+            <i data-lucide="bar-chart-4" class="w-4 h-4 mr-2 text-cyan-400"></i>
+            Radar de Cuota de Mercado Nacional (Market Share Sell-Out)
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between font-bold text-xs mb-1">
+                <span class="text-white">Coca-Cola Company (Andina / Embonor)</span>
+                <span class="text-cyan-400">54.2% Share (+3.4% MoM)</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div style="width: 54.2%" class="bg-cyan-400 h-full"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between font-bold text-xs mb-1">
+                <span class="text-white">CCU Chile (Cristal, Heineken, Mistral)</span>
+                <span class="text-cyan-400">46.8% Share (-0.8% MoM)</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div style="width: 46.8%" class="bg-blue-500 h-full"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between font-bold text-xs mb-1">
+                <span class="text-white">Cervecería Chile (Corona, Budweiser, Becker)</span>
+                <span class="text-cyan-400">32.1% Share (+5.2% MoM)</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div style="width: 32.1%" class="bg-indigo-400 h-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-2 flex items-center">
+              <i data-lucide="shield-check" class="w-4 h-4 mr-2 text-emerald-400"></i>
+              Privacidad y Monetización
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Cumplimiento estricto con la Ley 21.096 de Chile. Los datos fluyen sin RUTs ni identidades de comercios individuales.
+            </p>
+            <div class="mt-4 p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs">
+              <div class="text-slate-400">API B2B Streaming:</div>
+              <div class="text-cyan-400 font-mono font-bold mt-1">kafka.datalake.webpos.ai</div>
+            </div>
+          </div>
+          <button onclick="alert('Solicitud enviada para suscripción Enterprise B2B.')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs mt-4">
+            Contratar Acceso API ($5,000 USD/mes)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CUSTOMERS CRM TAB ==================== -->
+    <section id="view-customers" class="tab-view hidden space-y-6">
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <h2 class="text-xl font-black text-white mb-4 flex items-center">
+          <i data-lucide="users" class="w-5 h-5 mr-2 text-cyan-400"></i>
+          Clientes & Matriz RFM (VIP / Frecuentes / Inactivos)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center text-xs">
+            <div>
+              <div class="font-bold text-white text-sm">Gonzalo Vergara Tapia</div>
+              <div class="text-cyan-400 font-mono">14.821.934-2 • Providencia</div>
+              <div class="text-slate-400 mt-1">Gasto: $840.500 CLP (42 compras)</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">VIP</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center text-xs">
+            <div>
+              <div class="font-bold text-white text-sm">Valentina Silva Castro</div>
+              <div class="text-cyan-400 font-mono">16.345.112-K • Ñuñoa</div>
+              <div class="text-slate-400 mt-1">Gasto: $420.800 CLP (26 compras)</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Frecuente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. COPILOT AI TAB ==================== -->
+    <section id="view-copilot" class="tab-view hidden space-y-4">
+      <div class="h-[calc(100vh-10rem)] flex flex-col bg-slate-900 rounded-2xl border border-slate-800 p-6">
+        <div class="flex items-center space-x-3 pb-4 border-b border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-white">Copiloto WebPos AI</h2>
+            <p class="text-xs text-slate-400">Pregúntale en lenguaje natural sobre ventas, clientes o predicciones de compras.</p>
+          </div>
+        </div>
+
+        <div id="copilot-chat-box" class="flex-1 overflow-y-auto py-4 space-y-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-slate-200 max-w-xl">
+            ¡Hola! Soy tu Copiloto WebPos AI. Puedes hacerme preguntas como:
+            <ul class="list-disc pl-5 mt-2 space-y-1 text-cyan-300">
+              <li>¿Cuál fue mi producto más vendido esta semana?</li>
+              <li>¿Qué productos debería comprar para el próximo mes?</li>
+              <li>¿Qué clientes han disminuido sus compras?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex gap-2">
+          <input id="copilot-input" onkeydown="if(event.key === 'Enter') sendCopilotQuery()" type="text" placeholder="Escribe tu consulta de negocio..." class="flex-1 px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+          <button onclick="sendCopilotQuery()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-xs flex items-center space-x-1">
+            <span>Enviar</span>
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: PAYMENT -->
+  <div id="payment-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative text-xs">
+      <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
+      <h3 class="text-base font-black text-white mb-2">Finalizar Venta & Boleta SII</h3>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center mb-4">
+        <span class="text-slate-400">Total a Pagar</span>
+        <div id="modal-pay-total" class="text-2xl font-black text-emerald-400 font-mono mt-1">$0</div>
+      </div>
+      <div class="space-y-3 mb-4">
+        <label class="block text-slate-400">Monto Entregado (Efectivo):</label>
+        <input id="modal-tendered-input" oninput="calculateChange()" type="number" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white font-mono font-bold text-sm">
+        <div class="flex justify-between text-slate-300">
+          <span>Vuelto al Cliente:</span>
+          <span id="modal-change-display" class="font-bold text-emerald-400 font-mono text-sm">$0</span>
+        </div>
+      </div>
+      <button onclick="confirmSale()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black text-xs shadow-lg">
+        Emitir Boleta Electrónica (39)
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: THERMAL RECEIPT SLIP -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl relative text-center">
+      <h3 class="text-sm font-bold text-white mb-2">¡Boleta Emitida Exitosamente!</h3>
+      <div id="thermal-slip-content" class="thermal-receipt p-4 text-left rounded mb-4 max-h-72 overflow-y-auto">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.print()" class="flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Imprimir</button>
+        <button onclick="closeReceiptModal()" class="flex-1 py-2 rounded-xl bg-cyan-500 text-white text-xs font-bold">Nueva Venta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // Product catalog data
+    const PRODUCTS = [{"id":"prod-real-1","sku":"CATUNSG16-01","barcode":"7800000010015","name":"CACHANTUN 1.6 LT DESECHABLE CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":3754,"price":5520,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-2","sku":"CATUNSG16-02","barcode":"7800000010022","name":"CACHANTUN 1.6 LT DESECHABLE SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":3754,"price":5520,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-3","sku":"CATUNSG16-03","barcode":"7800000010039","name":"CACHANTUN 1.6 LT DESECHABLE STRONG GAS","brand":"Licores","supplier":"CCU Licores & Cervezas","category":"Licores y Destilados","cost":3754,"price":5520,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-4","sku":"CATUNSG16-04","barcode":"7800000010046","name":"CACHANTUN 1.6 LT DESECHABLE LIGTH GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":3754,"price":5520,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-5","sku":"CATUNSG25-01","barcode":"7800000010053","name":"CACHANTUN 2.5LT DESECHABLE CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-6","sku":"CATUNSG25-02","barcode":"7800000010060","name":"CACHANTUN 2.5LT DESECHABLE SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-7","sku":"CATUNSG5-01","barcode":"7800000010077","name":"CACHANTUN 500ML CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":2720,"price":4000,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-8","sku":"CATUNSG5-02","barcode":"7800000010084","name":"CACHANTUN 500ML SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":2720,"price":4000,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-9","sku":"CATUNSG5-03","barcode":"7800000010091","name":"CACHANTUN 500ML STRONG GAS","brand":"Licores","supplier":"CCU Licores & Cervezas","category":"Licores y Destilados","cost":2720,"price":4000,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-10","sku":"CATUNSG5-04","barcode":"7800000010107","name":"CACHANTUN 500ML LIGTH GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":2720,"price":4000,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-11","sku":"CCU600-01","barcode":"7800000010114","name":"CCU 600ML DESECHABLE PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-12","sku":"CCU600-02","barcode":"7800000010121","name":"CCU 600ML DESECHABLE PESI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-13","sku":"CCU600-03","barcode":"7800000010138","name":"CCU 600ML DESECHABLE KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-14","sku":"CCU600-04","barcode":"7800000010145","name":"CCU 600ML DESECHABLE BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-15","sku":"CCU600-05","barcode":"7800000010152","name":"CCU 600ML DESECHABLE LIMON SODA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-16","sku":"CCU600-06","barcode":"7800000010169","name":"CCU 600ML DESECHABLE GINGER","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-17","sku":"CCU600-07","barcode":"7800000010176","name":"CCU 600ML DESECHABLE CRUSH","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-18","sku":"CCU600-08","barcode":"7800000010183","name":"CCU 600ML DESECHABLE PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6936,"price":10200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-19","sku":"EXPRB-01","barcode":"7800000010190","name":"EXPRESS CCU PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7616,"price":11200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-20","sku":"EXPRB-02","barcode":"7800000010206","name":"EXPRESS CCU PESI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7616,"price":11200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-21","sku":"EXPRB-03","barcode":"7800000010213","name":"EXPRESS CCU KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7616,"price":11200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-22","sku":"EXPRB-04","barcode":"7800000010220","name":"EXPRESS CCU BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7616,"price":11200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-23","sku":"EXPRB-05","barcode":"7800000010237","name":"EXPRESS CCU LIMON SODA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7616,"price":11200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-24","sku":"EXPRB-06","barcode":"7800000010244","name":"EXPRESS CCU PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7616,"price":11200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-25","sku":"GATO1A-01","barcode":"7800000010251","name":"GATORADE 1LT DESECHABLE AZUL","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":4937,"price":7260,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-26","sku":"GATO1A-02","barcode":"7800000010268","name":"GATORADE 1LT DESECHABLE ROJO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":4937,"price":7260,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-27","sku":"GATO1A-03","barcode":"7800000010275","name":"GATORADE 1LT DESECHABLE NARANJA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":4937,"price":7260,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-28","sku":"GATO750-01","barcode":"7800000010282","name":"GATORADE 750ML AZUL","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3590,"price":5280,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-29","sku":"GATO750-02","barcode":"7800000010299","name":"GATORADE 750ML ROJO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3590,"price":5280,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-30","sku":"GATO750-03","barcode":"7800000010305","name":"GATORADE 750ML NARANJA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3590,"price":5280,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-31","sku":"L125-01","barcode":"7800000010312","name":"CCU 1.25LT RETORNABLE ´PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8833,"price":12990,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-32","sku":"L125-02","barcode":"7800000010329","name":"CCU 1.25LT RETORNABLE BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8833,"price":12990,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-33","sku":"L125-03","barcode":"7800000010336","name":"CCU 1.25LT RETORNABLE KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8833,"price":12990,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-34","sku":"L125-04","barcode":"7800000010343","name":"CCU 1.25LT RETORNABLE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8833,"price":12990,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-35","sku":"L125-05","barcode":"7800000010350","name":"CCU 1.25LT RETORNABLE PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8833,"price":12990,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-36","sku":"L125-06","barcode":"7800000010367","name":"CCU 1.25LT RETORNABLE PEPSI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8833,"price":12990,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-37","sku":"L2-01","barcode":"7800000010374","name":"CCU 2LT RETORNABLE ´PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":9211,"price":13545,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-38","sku":"L2-02","barcode":"7800000010381","name":"CCU 2LT RETORNABLE BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":9211,"price":13545,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-39","sku":"L2-03","barcode":"7800000010398","name":"CCU 2LT RETORNABLE KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":9211,"price":13545,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-40","sku":"L2-04","barcode":"7800000010404","name":"CCU 2LT RETORNABLE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":9211,"price":13545,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-41","sku":"L2-05","barcode":"7800000010411","name":"CCU 2LT RETORNABLE PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":9211,"price":13545,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-42","sku":"L2-06","barcode":"7800000010428","name":"CCU 2LT RETORNABLE PEPSI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":9211,"price":13545,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-43","sku":"L25-01","barcode":"7800000010435","name":"CCU 2.5 LT RETORNABLE ´PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-44","sku":"L25-02","barcode":"7800000010442","name":"CCU 2.5 LT RETORNABLE BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-45","sku":"L25-03","barcode":"7800000010459","name":"CCU 2.5 LT RETORNABLE KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-46","sku":"L25-04","barcode":"7800000010466","name":"CCU 2.5 LT RETORNABLE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-47","sku":"L25-05","barcode":"7800000010473","name":"CCU 2.5 LT RETORNABLE PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-48","sku":"L25-06","barcode":"7800000010480","name":"CCU 2.5 LT RETORNABLE PEPSI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-49","sku":"L25-07","barcode":"7800000010497","name":"CCU 2.5 LT RETORNABLE GINGER","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-50","sku":"L25-08","barcode":"7800000010503","name":"CCU 2.5 LT RETORNABLE CRUSH","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6459,"price":9498,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-51","sku":"L3-01","barcode":"7800000010510","name":"CCU 3LT DESECHABLE ´PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-52","sku":"L3-02","barcode":"7800000010527","name":"CCU 3LT DESECHABLE BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-53","sku":"L3-03","barcode":"7800000010534","name":"CCU 3LT DESECHABLE KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-54","sku":"L3-04","barcode":"7800000010541","name":"CCU 3LT DESECHABLE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-55","sku":"L3-05","barcode":"7800000010558","name":"CCU 3LT DESECHABLE PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-56","sku":"L3-06","barcode":"7800000010565","name":"CCU 3LT DESECHABLE PEPSI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-57","sku":"L3-07","barcode":"7800000010572","name":"CCU 3LT DESECHABLE GINGER","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-58","sku":"L3-08","barcode":"7800000010589","name":"CCU 3LT DESECHABLE CRUSH","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-59","sku":"L3-09","barcode":"7800000010596","name":"CCU 3LT DESECHABLE SEVEN UP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":8214,"price":12080,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-60","sku":"LATAK6-01","barcode":"7800000010602","name":"LATA CCU X 6 UNIDAD. ´PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-61","sku":"LATAK6-02","barcode":"7800000010619","name":"LATA CCU X 6 UNIDAD. BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-62","sku":"LATAK6-03","barcode":"7800000010626","name":"LATA CCU X 6 UNIDAD. KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-63","sku":"LATAK6-04","barcode":"7800000010633","name":"LATA CCU X 6 UNIDAD. LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-64","sku":"LATAK6-05","barcode":"7800000010640","name":"LATA CCU X 6 UNIDAD. PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-65","sku":"LATAK6-06","barcode":"7800000010657","name":"LATA CCU X 6 UNIDAD. PEPSI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-66","sku":"LATAK6-07","barcode":"7800000010664","name":"LATA CCU X 6 UNIDAD. GINGER","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-67","sku":"LATAK6-08","barcode":"7800000010671","name":"LATA CCU X 6 UNIDAD. CRUSH","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-68","sku":"LATAK6-09","barcode":"7800000010688","name":"LATA CCU X 6 UNIDAD. SEVEN UP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-69","sku":"LATAK6-10","barcode":"7800000010695","name":"LATA CCU X 6 UNIDAD. KEM EXTREME","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":2570,"price":3780,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-70","sku":"LIPT15-01","barcode":"7800000010701","name":"TE LIPTON 1.5 LT DESECHABLE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7838,"price":11526,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-71","sku":"LIPT15-02","barcode":"7800000010718","name":"TE LIPTON 1.5 LT DESECHABLE DURAZNO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7838,"price":11526,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-72","sku":"LIPT15-03","barcode":"7800000010725","name":"TE LIPTON 1.5 LT DESECHABLE FRAMBUESA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7838,"price":11526,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-73","sku":"LIPT15-04","barcode":"7800000010732","name":"TE LIPTON 1.5 LT DESECHABLE TE VERDE MANGO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7838,"price":11526,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-74","sku":"LIPT15-05","barcode":"7800000010749","name":"TE LIPTON 1.5 LT DESECHABLE TE VERDE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7838,"price":11526,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-75","sku":"MASC-01","barcode":"7800000010756","name":"AGUA MAS 600ML X12 UNID UVA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-76","sku":"MASC-02","barcode":"7800000010763","name":"AGUA MAS 600ML X12 UNID MANZANASIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-77","sku":"MASC-03","barcode":"7800000010770","name":"AGUA MAS 600ML X12 UNID PERA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-78","sku":"MASC-04","barcode":"7800000010787","name":"AGUA MAS 600ML X12 UNID GRANADA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-79","sku":"MASC-05","barcode":"7800000010794","name":"AGUA MAS 600ML X12 UNID MANGO MARACUYA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-80","sku":"MASC-06","barcode":"7800000010800","name":"AGUA MAS 600ML X12 UNID CITRUS CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-81","sku":"MASC-07","barcode":"7800000010817","name":"AGUA MAS 600ML X12 UNID FRUTOS DEL BOSUQE CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-82","sku":"MASC-08","barcode":"7800000010824","name":"AGUA MAS 600ML X12 UNID LIMONADA FRAMBUESA","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":7151,"price":10516,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-83","sku":"MASP-01","barcode":"7800000010831","name":"CACHANTUN MAS 1.6 LT DESECHABLE UVA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-84","sku":"MASP-02","barcode":"7800000010848","name":"CACHANTUN MAS 1.6 LT DESECHABLE MANZANASIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-85","sku":"MASP-03","barcode":"7800000010855","name":"CACHANTUN MAS 1.6 LT DESECHABLE PERA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-86","sku":"MASP-04","barcode":"7800000010862","name":"CACHANTUN MAS 1.6 LT DESECHABLE GRANADA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-87","sku":"MASP-05","barcode":"7800000010879","name":"CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-88","sku":"MASP-06","barcode":"7800000010886","name":"CACHANTUN MAS 1.6 LT DESECHABLE CITRUS CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-89","sku":"MASP-07","barcode":"7800000010893","name":"CACHANTUN MAS 1.6 LT DESECHABLE FRUTOS DEL BOSUQE CON GAS","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-90","sku":"MASP-08","barcode":"7800000010909","name":"CACHANTUN MAS 1.6 LT DESECHABLE LIMONADA FRAMBUESA","brand":"Cachantún","supplier":"CCU Aguas Minerales","category":"Aguas & Minerales","cost":5114,"price":7521,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-91","sku":"RB250-01","barcode":"7800000010916","name":"REDBULL 250ML x12 unid ORIGINAL","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":10336,"price":15200,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-92","sku":"RB355-01","barcode":"7800000010923","name":"RED BULL 355CC X 12 UNIDADES ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":14117,"price":20760,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-93","sku":"RB473-01","barcode":"7800000010930","name":"RED BULL 473CC X 12 UNIDADES ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":17626,"price":25920,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-94","sku":"RSTAR-01","barcode":"7800000010947","name":"ROCKSTAR 500 ML ORIGINAL","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7589,"price":11160,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-95","sku":"RSTAR-02","barcode":"7800000010954","name":"ROCKSTAR 500 ML MANGO POWER","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7589,"price":11160,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-96","sku":"RSTAR-03","barcode":"7800000010961","name":"ROCKSTAR 500 ML SANDIA PUNSH","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":7589,"price":11160,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-97","sku":"WATTSD-01","barcode":"7800000010978","name":"WATTS 1.5LT DESECHABLE DURAZNO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-98","sku":"WATTSD-02","barcode":"7800000010985","name":"WATTS 1.5LT DESECHABLE NARANJA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-99","sku":"WATTSD-03","barcode":"7800000010992","name":"WATTS 1.5LT DESECHABLE PIÑA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-100","sku":"WATTSD-04","barcode":"7800000011005","name":"WATTS 1.5LT DESECHABLE DURAZNO CERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-101","sku":"WATTSD-05","barcode":"7800000011012","name":"WATTS 1.5LT DESECHABLE NARANJA ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-102","sku":"WATTSD-06","barcode":"7800000011029","name":"WATTS 1.5LT DESECHABLE PIÑA ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-103","sku":"WATTSD-07","barcode":"7800000011036","name":"WATTS 1.5LT DESECHABLE TUTIFRUTILLA ORIGINAL","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-104","sku":"WATTSD-08","barcode":"7800000011043","name":"WATTS 1.5LT DESECHABLE TUTIFRUTILLA ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-105","sku":"WATTSD-09","barcode":"7800000011050","name":"WATTS 1.5LT DESECHABLE NARANJA MANZANA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-106","sku":"WATTSD-10","barcode":"7800000011067","name":"WATTS 1.5LT DESECHABLE MANGO ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-107","sku":"WATTSD-11","barcode":"7800000011074","name":"WATTS 1.5LT DESECHABLE MARACUYA ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-108","sku":"WATTSD-12","barcode":"7800000011081","name":"WATTS 1.5LT DESECHABLE NARANJA PLATANO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-109","sku":"WATTSD-13","barcode":"7800000011098","name":"WATTS 1.5LT DESECHABLE TUTIKIWI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-110","sku":"WATTSD-14","barcode":"7800000011104","name":"WATTS 1.5LT DESECHABLE TUTIARANDANO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-111","sku":"WATTSD-15","barcode":"7800000011111","name":"WATTS 1.5LT DESECHABLE DAMASCO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-112","sku":"WATTSD-16","barcode":"7800000011128","name":"WATTS 1.5LT DESECHABLE MANZANA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":6202,"price":9120,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-113","sku":"WB300-01","barcode":"7800000011135","name":"WATTS BOCA ANCHA 300 ML X 24 DURAZNO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":13546,"price":19920,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-114","sku":"WB300-02","barcode":"7800000011142","name":"WATTS BOCA ANCHA 300 ML X 24 NARANJA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":13546,"price":19920,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-115","sku":"WB300-03","barcode":"7800000011159","name":"WATTS BOCA ANCHA 300 ML X 24 PIÑA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":13546,"price":19920,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-116","sku":"WB300-04","barcode":"7800000011166","name":"WATTS BOCA ANCHA 300 ML X 24 TUTIFRUTILLA","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":13546,"price":19920,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-117","sku":"AND125-01","barcode":"7800000011173","name":"COCA COLA 125 RETORNABLE COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6970,"price":10250,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-118","sku":"AND125-02","barcode":"7800000011180","name":"COCA COLA 125 RETORNABLE COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6970,"price":10250,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-119","sku":"AND125-03","barcode":"7800000011197","name":"COCA COLA 125 RETORNABLE FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6970,"price":10250,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-120","sku":"AND125-04","barcode":"7800000011203","name":"COCA COLA 125 RETORNABLE SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6970,"price":10250,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-121","sku":"AND125-05","barcode":"7800000011210","name":"COCA COLA 125 RETORNABLE INCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6970,"price":10250,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-122","sku":"AND15DES-01","barcode":"7800000011227","name":"ANDINA 1.5LT DESECHABLE COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6724,"price":9888,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-123","sku":"AND15DES-02","barcode":"7800000011234","name":"ANDINA 1.5LT DESECHABLE COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6724,"price":9888,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-124","sku":"AND15DES-03","barcode":"7800000011241","name":"ANDINA 1.5LT DESECHABLE FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6724,"price":9888,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-125","sku":"AND15DES-04","barcode":"7800000011258","name":"ANDINA 1.5LT DESECHABLE SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6724,"price":9888,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-126","sku":"AND15DES-05","barcode":"7800000011265","name":"ANDINA 1.5LT DESECHABLE INCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":6724,"price":9888,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-127","sku":"AND2-01","barcode":"7800000011272","name":"ANDINA 2LT RETORNABLE COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8078,"price":11880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-128","sku":"AND2-02","barcode":"7800000011289","name":"ANDINA 2LT RETORNABLE COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8078,"price":11880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-129","sku":"AND2-03","barcode":"7800000011296","name":"ANDINA 2LT RETORNABLE FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8078,"price":11880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-130","sku":"AND2-04","barcode":"7800000011302","name":"ANDINA 2LT RETORNABLE SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8078,"price":11880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-131","sku":"AND2-05","barcode":"7800000011319","name":"ANDINA 2LT RETORNABLE INCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8078,"price":11880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-132","sku":"AND2-06","barcode":"7800000011326","name":"ANDINA 2LT RETORNABLE SPRITE ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8078,"price":11880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-133","sku":"AND3-01","barcode":"7800000011333","name":"ANDINA 3LT RETORNABLE COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8597,"price":12642,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-134","sku":"AND3-02","barcode":"7800000011340","name":"ANDINA 3LT RETORNABLE COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8597,"price":12642,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-135","sku":"AND3-03","barcode":"7800000011357","name":"ANDINA 3LT RETORNABLE FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8597,"price":12642,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-136","sku":"AND3-04","barcode":"7800000011364","name":"ANDINA 3LT RETORNABLE SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":8597,"price":12642,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-137","sku":"AND3DES-01","barcode":"7800000011371","name":"ANDINA 3LT DESECHABLE COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":10098,"price":14850,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-138","sku":"AND3DES-02","barcode":"7800000011388","name":"ANDINA 3LT DESECHABLE COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":10098,"price":14850,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-139","sku":"AND3DES-03","barcode":"7800000011395","name":"ANDINA 3LT DESECHABLE FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":10098,"price":14850,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-140","sku":"AND3DES-04","barcode":"7800000011401","name":"ANDINA 3LT DESECHABLE SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":10098,"price":14850,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-141","sku":"AND3DES-05","barcode":"7800000011418","name":"ANDINA 3LT DESECHABLE INCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":10098,"price":14850,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-142","sku":"AND400-01","barcode":"7800000011425","name":"ANDINA DEL VALLE 400ML DURAZNO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3427,"price":5040,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-143","sku":"AND400-02","barcode":"7800000011432","name":"ANDINA DEL VALLE 400ML NARANJA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3427,"price":5040,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-144","sku":"AND400-03","barcode":"7800000011449","name":"ANDINA DEL VALLE 400ML PIÑA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3427,"price":5040,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-145","sku":"AND400-04","barcode":"7800000011456","name":"ANDINA DEL VALLE 400ML TUTIFRUTILLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3427,"price":5040,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-146","sku":"AND591-01","barcode":"7800000011463","name":"ANDINA 591ML DESECHABLE COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-147","sku":"AND591-02","barcode":"7800000011470","name":"ANDINA 591ML DESECHABLE COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-148","sku":"AND591-03","barcode":"7800000011487","name":"ANDINA 591ML DESECHABLE FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-149","sku":"AND591-04","barcode":"7800000011494","name":"ANDINA 591ML DESECHABLE SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-150","sku":"ANDVA15-01","barcode":"7800000011500","name":"ANDINA DEL VALLE DESECHABLE 1.5 DURAZNO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-151","sku":"ANDVA15-02","barcode":"7800000011517","name":"ANDINA DEL VALLE DESECHABLE 1.5 TUTIFRUTILLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-152","sku":"ANDVA15-03","barcode":"7800000011524","name":"ANDINA DEL VALLE DESECHABLE 1.5 NARANJA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-153","sku":"ANDVA15-04","barcode":"7800000011531","name":"ANDINA DEL VALLE DESECHABLE 1.5 PIÑA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-154","sku":"ANDVA15-05","barcode":"7800000011548","name":"ANDINA DEL VALLE DESECHABLE 1.5 DAMASCO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4447,"price":6540,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-155","sku":"BEN5-01","barcode":"7800000011555","name":"BENECDITINO 500ML CON GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3182,"price":4680,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-156","sku":"BEN5-02","barcode":"7800000011562","name":"BENECDITINO 500ML SIN GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3182,"price":4680,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-157","sku":"BEN3-01","barcode":"7800000011579","name":"BENECDITINO 3LT CON GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4692,"price":6900,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-158","sku":"BEN3-02","barcode":"7800000011586","name":"BENECDITINO 3LT SIN GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4692,"price":6900,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-159","sku":"BOMB200-01","barcode":"7800000011593","name":"BOMBILLIN 200CC X24 DURAZNO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4406,"price":6480,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-160","sku":"BOMB200-02","barcode":"7800000011609","name":"BOMBILLIN 200CC X24 PIÑA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4406,"price":6480,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-161","sku":"BOMB200-03","barcode":"7800000011616","name":"BOMBILLIN 200CC X24 NARANJA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4406,"price":6480,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-162","sku":"BOMB200-04","barcode":"7800000011623","name":"BOMBILLIN 200CC X24 MULTIFRUTILLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4406,"price":6480,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-163","sku":"BOMB200-05","barcode":"7800000011630","name":"BOMBILLIN 200CC X24 MANZANA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4406,"price":6480,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-164","sku":"JAL-01","barcode":"7800000011647","name":"JUGO ANDINA 340ML X 6UNID DURAZNO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":2652,"price":3900,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-165","sku":"JAL-02","barcode":"7800000011654","name":"JUGO ANDINA 340ML X 6UNID PERA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":2652,"price":3900,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-166","sku":"LATAC-01","barcode":"7800000011661","name":"ANDINA LATA 350ML 6 UNID. COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3011,"price":4428,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-167","sku":"LATAC-02","barcode":"7800000011678","name":"ANDINA LATA 350ML 6 UNID. COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3011,"price":4428,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-168","sku":"LATAC-03","barcode":"7800000011685","name":"ANDINA LATA 350ML 6 UNID. FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3011,"price":4428,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-169","sku":"LATAC-04","barcode":"7800000011692","name":"ANDINA LATA 350ML 6 UNID. SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3011,"price":4428,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-170","sku":"LATAC-05","barcode":"7800000011708","name":"ANDINA LATA 350ML 6 UNID. INCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3011,"price":4428,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-171","sku":"MINIC-01","barcode":"7800000011715","name":"LATA MINI 200ML 6 UNIDAD COCA COLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":2264,"price":3330,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-172","sku":"MINIC-02","barcode":"7800000011722","name":"LATA MINI 200ML 6 UNIDAD COCA COLA ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":2264,"price":3330,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-173","sku":"MINIC-03","barcode":"7800000011739","name":"LATA MINI 200ML 6 UNIDAD FANTA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":2264,"price":3330,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-174","sku":"MINIC-04","barcode":"7800000011746","name":"LATA MINI 200ML 6 UNIDAD SPRITE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":2264,"price":3330,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-175","sku":"MONSO6-01","barcode":"7800000011753","name":"MONSTER 473ML X6 UNID. MANGO LOCO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-176","sku":"MONSO6-02","barcode":"7800000011760","name":"MONSTER 473ML X6 UNID. PIPERLINE PUNSH","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-177","sku":"MONSO6-03","barcode":"7800000011777","name":"MONSTER 473ML X6 UNID. ZERO ULTRA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-178","sku":"MONSO6-04","barcode":"7800000011784","name":"MONSTER 473ML X6 UNID. ULTRA PARADISE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-179","sku":"MONSO6-05","barcode":"7800000011791","name":"MONSTER 473ML X6 UNID. ORIGINAL","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-180","sku":"MONSO6-06","barcode":"7800000011807","name":"MONSTER 473ML X6 UNID. ORIGINAL ZERO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-181","sku":"MONSO6-07","barcode":"7800000011814","name":"MONSTER 473ML X6 UNID. RIPPER","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5602,"price":8238,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-182","sku":"POWA1-01","barcode":"7800000011821","name":"POWERADE 1.1LT AZUL","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5134,"price":7550,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-183","sku":"POWA1-02","barcode":"7800000011838","name":"POWERADE 1.1LT ROJO","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5134,"price":7550,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-184","sku":"POWA1-03","barcode":"7800000011845","name":"POWERADE 1.1LT NARANJA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5134,"price":7550,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-185","sku":"VIT330-01","barcode":"7800000011852","name":"VITAL 330 ML VIDRIO X 12UNID. CON GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5630,"price":8280,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-186","sku":"VIT330-02","barcode":"7800000011869","name":"VITAL 330 ML VIDRIO X 12UNID. SIN GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5630,"price":8280,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-187","sku":"VITP-01","barcode":"7800000011876","name":"VITAL 1LT SIN GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3230,"price":4750,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-188","sku":"VITSG16-01","barcode":"7800000011883","name":"VITAL 1.6LT CON GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3309,"price":4866,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-189","sku":"VITSG16-02","barcode":"7800000011890","name":"VITAL 1.6LT SIN GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3309,"price":4866,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-190","sku":"VITSG600-01","barcode":"7800000011906","name":"VITAL 600ML CON GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4039,"price":5940,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-191","sku":"VITSG600-02","barcode":"7800000011913","name":"VITAL 600ML SIN GAS","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":4039,"price":5940,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-192","sku":"nan-01","barcode":"7800000011920","name":"ALOE VERA 1.5ML X CAJA 12 OYE ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":68,"price":100,"stock":100,"days":26,"tax":"nan"},{"id":"prod-real-193","sku":"nan-02","barcode":"7800000011937","name":"ALOE VERA 1.5ML X CAJA 12 OYE PIÑA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":68,"price":100,"stock":100,"days":26,"tax":"nan"},{"id":"prod-real-194","sku":"nan-03","barcode":"7800000011944","name":"ALOE VERA 1.5ML X CAJA 12 OYE FRUTILLA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":68,"price":100,"stock":100,"days":26,"tax":"nan"},{"id":"prod-real-195","sku":"ALOEO-01","barcode":"7800000011951","name":"ALOE VERA 500ML X CAJA 24 OYE ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-196","sku":"ALOEO-02","barcode":"7800000011968","name":"ALOE VERA 500ML X CAJA 24 OYE PIÑA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-197","sku":"ALOEO-03","barcode":"7800000011975","name":"ALOE VERA 500ML X CAJA 24 OYE FRUTILLA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-198","sku":"ALOEO-04","barcode":"7800000011982","name":"ALOE VERA 500ML X CAJA 24 OYE MANGO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-199","sku":"ALOEO-05","barcode":"7800000011999","name":"ALOE VERA 500ML X CAJA 24 OYE DURAZNO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-200","sku":"ALOEO-06","barcode":"7800000012002","name":"ALOE VERA 500ML X CAJA 24 OYE GRANADA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-201","sku":"ALOEO-07","barcode":"7800000012019","name":"ALOE VERA 500ML X CAJA 24 OYE COCO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12207,"price":17952,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-202","sku":"ENER250-01","barcode":"7800000012026","name":"ENERGY DRINK 250ML ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":8840,"price":13000,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-203","sku":"ENER250-02","barcode":"7800000012033","name":"ENERGY DRINK 250ML SANDIA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":8840,"price":13000,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-204","sku":"ENER250-03","barcode":"7800000012040","name":"ENERGY DRINK 250ML FRUTOS TROPICALES","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":8840,"price":13000,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-205","sku":"ENERGY-01","barcode":"7800000012057","name":"ENERGY DRYNK 500ML ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12240,"price":18000,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-206","sku":"ENERGY-02","barcode":"7800000012064","name":"ENERGY DRYNK 500ML SANDIA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12240,"price":18000,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-207","sku":"ENERGY-03","barcode":"7800000012071","name":"ENERGY DRYNK 500ML FRUTOS TROPICALES","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12240,"price":18000,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-208","sku":"FR2-01","barcode":"7800000012088","name":"Fruna 2.0 LT COLA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-209","sku":"FR2-02","barcode":"7800000012095","name":"Fruna 2.0 LT PIÑA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-210","sku":"FR2-03","barcode":"7800000012101","name":"Fruna 2.0 LT PAPAYA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-211","sku":"FR2-04","barcode":"7800000012118","name":"Fruna 2.0 LT NARANJA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-212","sku":"FR2-05","barcode":"7800000012125","name":"Fruna 2.0 LT LIMON SODA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-213","sku":"FR2-06","barcode":"7800000012132","name":"Fruna 2.0 LT FRUTAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-214","sku":"FR2-07","barcode":"7800000012149","name":"Fruna 2.0 LT GINGER ALE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2373,"price":3490,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-215","sku":"FR500-01","barcode":"7800000012156","name":"Fruna 500ml COLA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-216","sku":"FR500-02","barcode":"7800000012163","name":"Fruna 500ml PIÑA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-217","sku":"FR500-03","barcode":"7800000012170","name":"Fruna 500ml PAPAYA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-218","sku":"FR500-04","barcode":"7800000012187","name":"Fruna 500ml NARANJA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-219","sku":"FR500-05","barcode":"7800000012194","name":"Fruna 500ml LIMON SODA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-220","sku":"FR500-06","barcode":"7800000012200","name":"Fruna 500ml FRUTAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-221","sku":"FR500-07","barcode":"7800000012217","name":"Fruna 500ml GINGER ALE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-222","sku":"nan-01","barcode":"7800000012224","name":"SCORE WATER  CON GAS","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":68,"price":100,"stock":100,"days":26,"tax":"nan"},{"id":"prod-real-223","sku":"nan-02","barcode":"7800000012231","name":"SCORE WATER  SIN GAS","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":68,"price":100,"stock":100,"days":26,"tax":"nan"},{"id":"prod-real-224","sku":"nan-03","barcode":"7800000012248","name":"SCORE WATER  ALOE VERA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":68,"price":100,"stock":100,"days":26,"tax":"nan"},{"id":"prod-real-225","sku":"SCOREG-01","barcode":"7800000012255","name":"SCORE 473ML GORILLA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-226","sku":"SCOREG-02","barcode":"7800000012262","name":"SCORE 473ML FRUIT PUNSH","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-227","sku":"SCOREG-03","barcode":"7800000012279","name":"SCORE 473ML MANGO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-228","sku":"SCOREG-04","barcode":"7800000012286","name":"SCORE 473ML MOJITO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-229","sku":"SCOREG-05","barcode":"7800000012293","name":"SCORE 473ML BUBLE GUM","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-230","sku":"SCOREG-06","barcode":"7800000012309","name":"SCORE 473ML ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-231","sku":"SCOREG-07","barcode":"7800000012316","name":"SCORE 473ML WATER MELON","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-232","sku":"SCOREG-08","barcode":"7800000012323","name":"SCORE 473ML RADICAL WHILE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":13382,"price":19680,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-233","sku":"SOPA-01","barcode":"7800000012330","name":"SOPA MOLINOVA 94G X CAJA 12 POLLO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6120,"price":9000,"stock":100,"days":26,"tax":"IVA 19%"},{"id":"prod-real-234","sku":"SOPA-02","barcode":"7800000012347","name":"SOPA MOLINOVA 94G X CAJA 12 CARNE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6120,"price":9000,"stock":100,"days":26,"tax":"IVA 19%"},{"id":"prod-real-235","sku":"SOPA-03","barcode":"7800000012354","name":"SOPA MOLINOVA 94G X CAJA 12 CARNE PICANTE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6120,"price":9000,"stock":100,"days":26,"tax":"IVA 19%"},{"id":"prod-real-236","sku":"SOPA-04","barcode":"7800000012361","name":"SOPA MOLINOVA 94G X CAJA 12 CAMARON","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6120,"price":9000,"stock":100,"days":26,"tax":"IVA 19%"},{"id":"prod-real-237","sku":"KFE-01","barcode":"7800000012378","name":"CAFE HELADO NESCAFE X 6 UNID. LATE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6324,"price":9300,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-238","sku":"KFE-02","barcode":"7800000012385","name":"CAFE HELADO NESCAFE X 6 UNID. MOCKA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6324,"price":9300,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-239","sku":"KFE-03","barcode":"7800000012392","name":"CAFE HELADO NESCAFE X 6 UNID. ORIGINAL","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":6324,"price":9300,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-240","sku":"CCU125DES-01","barcode":"7800000012408","name":"CCU 1.25 DESECHABLE KEM","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-241","sku":"CCU125DES-02","barcode":"7800000012415","name":"CCU 1.25 DESECHABLE LIMON","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-242","sku":"CCU125DES-03","barcode":"7800000012422","name":"CCU 1.25 DESECHABLE BILZ","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-243","sku":"CCU125DES-04","barcode":"7800000012439","name":"CCU 1.25 DESECHABLE PAP","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-244","sku":"CCU125DES-05","barcode":"7800000012446","name":"CCU 1.25 DESECHABLE PEPSI","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-245","sku":"CCU125DES-06","barcode":"7800000012453","name":"CCU 1.25 DESECHABLE PEPSI ZERO","brand":"CCU","supplier":"CCU Gaseosas Chile","category":"Gaseosas & Refrescos","cost":3917,"price":5760,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-246","sku":"ICE275-01","barcode":"7800000012460","name":"COCTEL CAPEL ICE 275 ML X 24 SANDIA","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":12920,"price":19000,"stock":100,"days":66,"tax":"Licores, piscos, whisky - 31.5 %"},{"id":"prod-real-247","sku":"ICE275-02","barcode":"7800000012477","name":"COCTEL CAPEL ICE 275 ML X 24 MOJITO","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":12920,"price":19000,"stock":100,"days":66,"tax":"Licores, piscos, whisky - 31.5 %"},{"id":"prod-real-248","sku":"ICE275-03","barcode":"7800000012484","name":"COCTEL CAPEL ICE 275 ML X 24 BERRIE","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":12920,"price":19000,"stock":100,"days":66,"tax":"Licores, piscos, whisky - 31.5 %"},{"id":"prod-real-249","sku":"ICE275-04","barcode":"7800000012491","name":"COCTEL CAPEL ICE 275 ML X 24 MANZANA","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":12920,"price":19000,"stock":100,"days":66,"tax":"Licores, piscos, whisky - 31.5 %"},{"id":"prod-real-250","sku":"IRON-01","barcode":"7800000012507","name":"ISOTONICA IRONADE 1LT ROJO","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":3060,"price":4500,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-251","sku":"IRON-02","barcode":"7800000012514","name":"ISOTONICA IRONADE 1LT AZUL","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":3060,"price":4500,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-252","sku":"IRON-03","barcode":"7800000012521","name":"ISOTONICA IRONADE 1LT NARANJA","brand":"Licores","supplier":"Distribuidora Licores Chile","category":"Licores y Destilados","cost":3060,"price":4500,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-253","sku":"JC2-01","barcode":"7800000012538","name":"JUGO CYRO 2LT PIÑA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2890,"price":4250,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-254","sku":"JC2-02","barcode":"7800000012545","name":"JUGO CYRO 2LT NARANJA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2890,"price":4250,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-255","sku":"JC2-03","barcode":"7800000012552","name":"JUGO CYRO 2LT FRUTILLA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2890,"price":4250,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-256","sku":"JC2-04","barcode":"7800000012569","name":"JUGO CYRO 2LT DURAZNO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2890,"price":4250,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-257","sku":"JUMEXM-01","barcode":"7800000012576","name":"JUMEX 355 X BANDEJA PIÑA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10642,"price":15650,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-258","sku":"JUMEXM-02","barcode":"7800000012583","name":"JUMEX 355 X BANDEJA PIÑA COCO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10642,"price":15650,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-259","sku":"JUMEXM-03","barcode":"7800000012590","name":"JUMEX 355 X BANDEJA MANGO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10642,"price":15650,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-260","sku":"JUMEXM-04","barcode":"7800000012606","name":"JUMEX 355 X BANDEJA DURAZNO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10642,"price":15650,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-261","sku":"JUMEXM-05","barcode":"7800000012613","name":"JUMEX 355 X BANDEJA PERA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10642,"price":15650,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-262","sku":"JUMEXM-06","barcode":"7800000012620","name":"JUMEX 355 X BANDEJA MANZANA","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10642,"price":15650,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-263","sku":"KAPOF-01","barcode":"7800000012637","name":"KAPO X24 UNID PIÑA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3944,"price":5800,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-264","sku":"KAPOF-02","barcode":"7800000012644","name":"KAPO X24 UNID MANZANA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3944,"price":5800,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-265","sku":"KAPOF-03","barcode":"7800000012651","name":"KAPO X24 UNID FRAMBUESA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3944,"price":5800,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-266","sku":"KAPOF-04","barcode":"7800000012668","name":"KAPO X24 UNID NARANJA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":3944,"price":5800,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-267","sku":"LIFE3-01","barcode":"7800000012675","name":"AGUA LIFE 3 LT CON GAS","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-268","sku":"LIFE3-02","barcode":"7800000012682","name":"AGUA LIFE 3 LT SIN GAS","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":2441,"price":3590,"stock":100,"days":26,"tax":"Bebidas analcohólicas y minerales - 10 %"},{"id":"prod-real-269","sku":"SX-01","barcode":"7800000012699","name":"SUEROX 630ML SURTIDO SURTIDO","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":12158,"price":17880,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-270","sku":"SXF-01","barcode":"7800000012705","name":"FASTYLE 630ML X 6UNID TROPICAL BLUE","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5372,"price":7900,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-271","sku":"SXF-02","barcode":"7800000012712","name":"FASTYLE 630ML X 6UNID FRUTILLA","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5372,"price":7900,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-272","sku":"SXF-03","barcode":"7800000012729","name":"FASTYLE 630ML X 6UNID FRUTILLA KIWI","brand":"Coca-Cola","supplier":"Coca-Cola Andina / Embonor","category":"Gaseosas & Refrescos","cost":5372,"price":7900,"stock":100,"days":26,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-273","sku":"ZO-01","barcode":"7800000012736","name":"ENERGY ZOOM 473 ML ZOOM PURPLE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10608,"price":15600,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-274","sku":"ZO-02","barcode":"7800000012743","name":"ENERGY ZOOM 473 ML ZOOM WHITE","brand":"Score Energy","supplier":"Distribuidora Score & Energéticas","category":"Bebidas Energéticas","cost":10608,"price":15600,"stock":100,"days":66,"tax":"Bebidas azucaradas - 18 %"},{"id":"prod-real-275","sku":"ARROZ-01","barcode":"7800000012750","name":"ARROZ MANGA 10 UNID 2GRADO","brand":"Abarrotes","supplier":"Distribuidora Abarrotes Mayorista","category":"Abarrotes y Alimentos","cost":4726,"price":6950,"stock":100,"days":26,"tax":"IVA 19 %"},{"id":"prod-real-276","sku":"HEX-01","barcode":"7800000012767","name":"HUEVO EXTRA 6 BANDEJAS(180 UN) SOLO DESPACHO","brand":"Abarrotes","supplier":"Distribuidora Abarrotes Mayorista","category":"Abarrotes y Alimentos","cost":24480,"price":36000,"stock":100,"days":66,"tax":"IVA 19 %"},{"id":"prod-real-277","sku":"H1-01","barcode":"7800000012774","name":"HUEVO 1ERA 6 BANDEJAS (180 UN) SOLO DESPACHO","brand":"Abarrotes","supplier":"Distribuidora Abarrotes Mayorista","category":"Abarrotes y Alimentos","cost":21760,"price":32000,"stock":100,"days":66,"tax":"IVA 19 %"}];
+
+    let cart = [];
+
+    let currentCategory = 'ALL';
+    let searchQuery = '';
+
+    function filterPosCat(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.pos-cat-btn').forEach(btn => {
+        btn.classList.remove('bg-cyan-500', 'text-white', 'shadow');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+        if (btn.textContent.includes(cat) || (cat === 'ALL' && btn.textContent.includes('Todos'))) {
+          btn.classList.add('bg-cyan-500', 'text-white', 'shadow');
+          btn.classList.remove('bg-slate-800', 'text-slate-300');
+        }
+      });
+      renderPosGrid();
+    }
+
+    function searchPos(val) {
+      searchQuery = val.toLowerCase().trim();
+      renderPosGrid();
+    }
+
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.classList.remove('bg-slate-800', 'text-cyan-400', 'border', 'border-slate-700');
+        if (!el.id.includes('pos')) {
+          el.classList.add('text-slate-300');
+        }
+      });
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      if (activeBtn && !tabId.includes('pos')) {
+        activeBtn.classList.add('bg-slate-800', 'text-cyan-400', 'border', 'border-slate-700');
+      }
+      lucide.createIcons();
+    }
+
+    
+    function renderPosGrid() {
+      const grid = document.getElementById('pos-product-grid');
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = currentCategory === 'ALL' || p.category === currentCategory;
+        const matchesSearch = !searchQuery || 
+          p.name.toLowerCase().includes(searchQuery) || 
+          p.sku.toLowerCase().includes(searchQuery) || 
+          p.barcode.includes(searchQuery) ||
+          p.brand.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-4 text-center py-12 text-slate-500 text-xs">No se encontraron productos para esta búsqueda o categoría.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <button onclick="addToCart('${p.id}')" class="p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500 text-left transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+              <span class="font-mono">${p.sku}</span>
+              <span class="font-bold ${p.stock <= 10 ? 'text-amber-400' : 'text-emerald-400'}">${p.stock} un.</span>
+            </div>
+            <div class="text-xs font-bold text-white line-clamp-2 leading-tight">${p.name}</div>
+            <div class="text-[10px] text-cyan-400 mt-0.5">${p.brand} • ${p.category}</div>
+          </div>
+          <div class="mt-3 flex justify-between items-center pt-2 border-t border-slate-800/80">
+            <span class="text-sm font-black text-cyan-400">${p.price.toLocaleString('es-CL')}</span>
+            <span class="w-6 h-6 rounded bg-slate-800 text-slate-200 flex items-center justify-center text-xs hover:bg-cyan-500 hover:text-white transition-colors">+</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+
+    function renderInventoryTable() {
+      const tbody = document.getElementById('inventory-table-body');
+      tbody.innerHTML = PRODUCTS.map(p => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-3 font-mono text-slate-400">${p.sku}<div class="text-[10px]">${p.barcode}</div></td>
+          <td class="py-3 font-bold text-white">${p.name}<div class="text-[10px] text-cyan-400">${p.brand}</div></td>
+          <td class="py-3 text-slate-300">${p.supplier}</td>
+          <td class="py-3 text-center font-bold text-slate-100">${p.stock} un.</td>
+          <td class="py-3 text-center">
+            <span class="px-2 py-0.5 rounded-full font-bold ${p.days <= 3 ? 'bg-red-500/20 text-red-400' : p.days <= 10 ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">
+              ${p.days === 0 ? 'Sin Stock' : p.days + ' días'}
+            </span>
+          </td>
+          <td class="py-3 text-right font-mono font-bold text-cyan-400">$${p.price.toLocaleString('es-CL')}</td>
+          <td class="py-3 text-right text-emerald-400 font-bold">${Math.round(((p.price - p.cost) / p.price) * 100)}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(i => i.product.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ product: prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items-container');
+      const countEl = document.getElementById('cart-item-count');
+      const subtotalNetoEl = document.getElementById('cart-subtotal-neto');
+      const ivaEl = document.getElementById('cart-iva');
+      const totalEl = document.getElementById('cart-total');
+      const btnCobrar = document.getElementById('btn-cobrar');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-slate-500 text-center py-12">
+            <i data-lucide="barcode" class="w-10 h-10 mb-2 stroke-1 text-slate-600"></i>
+            <p class="text-xs">Haz clic en un producto para agregarlo al carrito.</p>
+          </div>
+        `;
+        countEl.textContent = '0 ítems';
+        subtotalNetoEl.textContent = '$0';
+        ivaEl.textContent = '$0';
+        totalEl.textContent = '$0';
+        btnCobrar.disabled = true;
+        btnCobrar.classList.remove('bg-emerald-500', 'text-white');
+        btnCobrar.classList.add('bg-slate-800', 'text-slate-500', 'cursor-not-allowed');
+        lucide.createIcons();
+        return;
+      }
+
+      let total = 0;
+      let totalQty = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        const itemTotal = item.product.price * item.qty;
+        total += itemTotal;
+        totalQty += item.qty;
+        return `
+          <div class="py-2 flex items-center justify-between text-xs">
+            <div class="flex-1 pr-2">
+              <div class="font-semibold text-slate-200 line-clamp-1">${item.product.name}</div>
+              <div class="text-[10px] text-slate-400">$${item.product.price.toLocaleString('es-CL')} c/u</div>
+            </div>
+            <div class="flex items-center space-x-1 bg-slate-950 px-2 py-1 rounded border border-slate-800">
+              <button onclick="changeQty(${idx}, -1)" class="text-slate-400 hover:text-white">-</button>
+              <span class="w-5 text-center font-bold text-white">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="text-slate-400 hover:text-white">+</button>
+            </div>
+            <div class="w-16 text-right font-bold text-cyan-400 pl-2">$${itemTotal.toLocaleString('es-CL')}</div>
+          </div>
+        `;
+      }).join('');
+
+      const neto = Math.round(total / 1.19);
+      const iva = total - neto;
+
+      countEl.textContent = totalQty + ' ítems';
+      subtotalNetoEl.textContent = '$' + neto.toLocaleString('es-CL');
+      ivaEl.textContent = '$' + iva.toLocaleString('es-CL');
+      totalEl.textContent = '$' + total.toLocaleString('es-CL');
+
+      btnCobrar.disabled = false;
+      btnCobrar.classList.remove('bg-slate-800', 'text-slate-500', 'cursor-not-allowed');
+      btnCobrar.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-teal-500', 'text-white', 'shadow-lg');
+      lucide.createIcons();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+    }
+
+    function handleBarcodeKey(e) {
+      if (e.key === 'Enter') {
+        const val = e.target.value.trim();
+        const found = PRODUCTS.find(p => p.barcode === val || p.sku.toLowerCase() === val.toLowerCase());
+        if (found) {
+          addToCart(found.id);
+          e.target.value = '';
+        } else {
+          alert('Código no encontrado: ' + val);
+        }
+      }
+    }
+
+    function openPaymentModal() {
+      const total = cart.reduce((acc, i) => acc + i.product.price * i.qty, 0);
+      document.getElementById('modal-pay-total').textContent = '$' + total.toLocaleString('es-CL');
+      document.getElementById('modal-tendered-input').value = total;
+      calculateChange();
+      document.getElementById('payment-modal').classList.remove('hidden');
+      document.getElementById('payment-modal').classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+      document.getElementById('payment-modal').classList.remove('flex');
+    }
+
+    function calculateChange() {
+      const total = cart.reduce((acc, i) => acc + i.product.price * i.qty, 0);
+      const tendered = Number(document.getElementById('modal-tendered-input').value) || total;
+      const change = Math.max(0, tendered - total);
+      document.getElementById('modal-change-display').textContent = '$' + change.toLocaleString('es-CL');
+    }
+
+    function confirmSale() {
+      const total = cart.reduce((acc, i) => acc + i.product.price * i.qty, 0);
+      const tendered = Number(document.getElementById('modal-tendered-input').value) || total;
+      const change = Math.max(0, tendered - total);
+      const folio = Math.floor(40000 + Math.random() * 20000);
+
+      const slip = `
+        <div class="text-center font-bold">
+          WEBPOS AI - CHILE<br>
+          RUT: 76.192.834-5<br>
+          BOTILLERIA EL TREBOL<br>
+          Av. Providencia 1420<br>
+          ------------------------------<br>
+          BOLETA ELECTRONICA N: ${folio}<br>
+          ------------------------------
+        </div>
+        <div class="my-2">
+          Fecha: ${new Date().toLocaleTimeString('es-CL')}<br>
+          Cajero: Diego Vergara<br>
+        </div>
+        <div class="border-t border-b border-black py-1 my-1">
+          ${cart.map(i => `<div class="flex justify-between"><span>${i.product.name.substring(0, 16)} x${i.qty}</span><span>$${(i.product.price * i.qty).toLocaleString('es-CL')}</span></div>`).join('')}
+        </div>
+        <div class="flex justify-between font-bold pt-1">
+          <span>TOTAL:</span>
+          <span>$${total.toLocaleString('es-CL')}</span>
+        </div>
+        <div class="flex justify-between">
+          <span>PAGADO:</span>
+          <span>$${tendered.toLocaleString('es-CL')}</span>
+        </div>
+        <div class="flex justify-between">
+          <span>VUELTO:</span>
+          <span>$${change.toLocaleString('es-CL')}</span>
+        </div>
+        <div class="mt-2 pt-2 border-t border-dashed border-black text-center text-[10px]">
+          [ TIMBRE ELECTRONICO SII ]<br>
+          Res. 80 de 2014 - Verifique en www.sii.cl
+        </div>
+      `;
+
+      document.getElementById('thermal-slip-content').innerHTML = slip;
+      closePaymentModal();
+      document.getElementById('receipt-modal').classList.remove('hidden');
+      document.getElementById('receipt-modal').classList.add('flex');
+      clearCart();
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+      document.getElementById('receipt-modal').classList.remove('flex');
+    }
+
+    function sendCopilotQuery() {
+      const input = document.getElementById('copilot-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const box = document.getElementById('copilot-chat-box');
+
+      box.innerHTML += `
+        <div class="p-3 rounded-2xl bg-cyan-600 text-white font-medium max-w-md ml-auto text-right">
+          ${text}
+        </div>
+      `;
+      input.value = '';
+
+      setTimeout(() => {
+        let answer = `Analizando tu base de datos PostgreSQL RLS: Tu producto estrella durante los últimos 7 días ha sido <b>Coca Cola 1.5L Original</b> con <b>142 unidades vendidas</b> ($282.580 CLP). Representa el 18.4% de tu facturación total.`;
+        if (text.toLowerCase().includes('comprar') || text.toLowerCase().includes('stock')) {
+          answer = `Sugerencia de compra: Te quedan <b>2 días de stock de Cerveza Corona Pack 6</b> y <b>Papas Lays está agotado</b>. Debes emitir pedidos hoy a Evercrisp y Cervecería Chile para no quebrar stock este fin de semana.`;
+        }
+        box.innerHTML += `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-slate-200 max-w-xl">
+            ${answer}
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+      }, 500);
+    }
+
+    
+    // =========================================================================
+    // MAGIC EXCEL AUTO-CONFIGURATOR LOGIC
+    // =========================================================================
+    let parsedExcelData = [];
+
+    function openExcelModal() {
+      const modal = document.getElementById('excel-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeExcelModal() {
+      const modal = document.getElementById('excel-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleExcelDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('excel-drop-zone').classList.add('border-amber-400', 'bg-slate-950');
+    }
+
+    function handleExcelDragLeave(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('excel-drop-zone').classList.remove('border-amber-400');
+    }
+
+    function handleExcelDrop(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('excel-drop-zone').classList.remove('border-amber-400');
+      const files = e.dataTransfer.files;
+      if (files && files.length > 0) {
+        processUploadedExcelFile(files[0]);
+      }
+    }
+
+    function handleExcelFileSelect(e) {
+      const files = e.target.files;
+      if (files && files.length > 0) {
+        processUploadedExcelFile(files[0]);
+      }
+    }
+
+    function processUploadedExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          const jsonRows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+          if (!jsonRows || jsonRows.length < 2) {
+            alert('El archivo no contiene suficientes filas de productos.');
+            return;
+          }
+
+          autoDetectAndMapExcel(jsonRows);
+        } catch (err) {
+          console.error(err);
+          alert('Error al leer el archivo Excel: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Heuristic column auto-detection
+    function autoDetectAndMapExcel(rows) {
+      const headerRow = rows[0].map(h => String(h || '').toUpperCase().trim());
+      
+      let colSku = headerRow.findIndex(h => h.includes('COD') || h.includes('SKU') || h.includes('ID') || h.includes('BARRA'));
+      let colName = headerRow.findIndex(h => h.includes('DESC') || h.includes('NOMBRE') || h.includes('PROD') || h.includes('DETALLE'));
+      let colGroup = headerRow.findIndex(h => h.includes('GRUPO') || h.includes('CAT') || h.includes('MARCA') || h.includes('FAMILIA') || h.includes('LINEA'));
+      let colTax = headerRow.findIndex(h => h.includes('IMP') || h.includes('TAX') || h.includes('IVA') || h.includes('ILA'));
+      let colPrice = headerRow.findIndex(h => h.includes('PREC') || h.includes('VENTA') || h.includes('PVP') || h.includes('VALOR'));
+      let colStock = headerRow.findIndex(h => h.includes('STOCK') || h.includes('CANT') || h.includes('EXIST') || h.includes('UNID'));
+
+      if (colSku === -1) colSku = 0;
+      if (colName === -1) colName = 1;
+      if (colPrice === -1) colPrice = Math.min(4, headerRow.length - 1);
+      if (colStock === -1) colStock = Math.min(5, headerRow.length - 1);
+
+      parsedExcelData = [];
+      let totalInventoryValue = 0;
+      const categoriesFound = new Set();
+
+      for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        if (!row || row.length === 0) continue;
+
+        const sku = String(row[colSku] || 'SKU-' + i).trim();
+        const name = String(row[colName] || '').trim();
+        if (!name || name === 'nan') continue;
+
+        const group = colGroup !== -1 && row[colGroup] ? String(row[colGroup]).trim() : 'General';
+        const tax = colTax !== -1 && row[colTax] ? String(row[colTax]).trim() : 'IVA 19%';
+        const price = Math.round(Number(String(row[colPrice] || '1990').replace(/[^0-9.]/g, ''))) || 1990;
+        const stock = Math.round(Number(String(row[colStock] || '50').replace(/[^0-9.]/g, ''))) || 50;
+        
+        categoriesFound.add(group);
+        totalInventoryValue += (price * stock);
+
+        // Auto-detect brand & category
+        let brand = group;
+        let category = group;
+        if (name.toUpperCase().includes('CACHANTUN') || group.toUpperCase().includes('CCU')) {
+          brand = 'CCU / Cachantún';
+          category = 'Aguas & Gaseosas';
+        } else if (name.toUpperCase().includes('COCA') || group.toUpperCase().includes('COCA')) {
+          brand = 'Coca-Cola';
+          category = 'Gaseosas';
+        } else if (name.toUpperCase().includes('SCORE')) {
+          brand = 'Score';
+          category = 'Energéticas';
+        } else if (group.toUpperCase().includes('ALCOHOL') || tax.includes('31.5')) {
+          brand = 'Licores';
+          category = 'Licores y Destilados';
+        }
+
+        const cost = Math.round(price * 0.68);
+        const daysRemaining = Math.max(0, Math.floor(stock / 3));
+
+        parsedExcelData.push({
+          id: 'imported-' + i,
+          sku: sku,
+          barcode: '780' + String(100000000 + i),
+          name: name,
+          brand: brand,
+          supplier: group,
+          category: category,
+          cost: cost,
+          price: price,
+          stock: stock,
+          days: daysRemaining,
+          tax: tax
+        });
+      }
+
+      // Display Preview Card
+      const previewCard = document.getElementById('excel-preview-card');
+      document.getElementById('preview-total-count').textContent = parsedExcelData.length + ' productos';
+      document.getElementById('preview-cats-count').textContent = categoriesFound.size + ' familias';
+      document.getElementById('preview-total-value').textContent = '
+    window.onload = function() {
+      renderPosGrid();
+      renderInventoryTable();
+      lucide.createIcons();
+    };
+  </script>
+
+  <!-- ==================== MODAL: MAGIC EXCEL AUTO-CONFIGURATOR ==================== -->
+  <div id="excel-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl relative text-xs">
+      
+      <button onclick="closeExcelModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-2">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-black text-white">Auto-Configuración Mágica de Negocio</h2>
+          <span class="text-amber-400 font-semibold text-xs">Sube tu Excel y el software se configura automáticamente</span>
+        </div>
+      </div>
+      
+      <p class="text-slate-300 text-xs mb-5 leading-relaxed">
+        No necesitas conocimientos técnicos. Sube cualquier archivo Excel (<span class="font-mono text-cyan-400">.xlsx, .xls</span>) o <span class="font-mono text-cyan-400">.csv</span> de tu almacén o botillería: nuestro motor detecta automáticamente tus productos, precios, impuestos chilenos y stock para crear tu base de datos y tu caja POS.
+      </p>
+
+      <!-- Drag & Drop Zone -->
+      <div 
+        id="excel-drop-zone"
+        onclick="document.getElementById('excel-file-input').click()"
+        ondragover="handleExcelDragOver(event)"
+        ondragleave="handleExcelDragLeave(event)"
+        ondrop="handleExcelDrop(event)"
+        class="border-2 border-dashed border-slate-700 hover:border-amber-400 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-950/70 hover:bg-slate-950 flex flex-col items-center justify-center space-y-3 group"
+      >
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 group-hover:scale-110 group-hover:bg-amber-500/20 flex items-center justify-center transition-transform">
+          <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white group-hover:text-amber-300">
+            Arrastra tu archivo Excel aquí o haz clic para seleccionarlo
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">
+            Compatible con formatos de cualquier sistema anterior, planillas de proveedores o inventarios manuales
+          </div>
+        </div>
+        <input 
+          id="excel-file-input" 
+          type="file" 
+          accept=".xlsx, .xls, .csv" 
+          onchange="handleExcelFileSelect(event)" 
+          class="hidden"
+        />
+      </div>
+
+      <!-- Quick sample loader button -->
+      <div class="flex items-center justify-between mt-3 text-slate-400 text-[11px]">
+        <span>¿No tienes un archivo a mano?</span>
+        <button 
+          onclick="loadDefaultRealInventory()"
+          class="text-cyan-400 hover:text-cyan-300 font-semibold underline flex items-center space-x-1"
+        >
+          <i data-lucide="refresh-cw" class="w-3 h-3 inline"></i>
+          <span>Cargar "INVENTARIOREAL2026.xlsx" (277 productos de ejemplo)</span>
+        </button>
+      </div>
+
+      <!-- Preview summary card (hidden until file parsed) -->
+      <div id="excel-preview-card" class="hidden mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between text-xs font-bold text-white">
+          <span class="flex items-center text-emerald-400">
+            <i data-lucide="check-circle-2" class="w-4 h-4 mr-1.5"></i>
+            Excel Analizado con Éxito
+          </span>
+          <span id="preview-total-count" class="font-mono text-cyan-400">0 productos</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Columnas Detectadas:</div>
+            <div id="preview-cols-detected" class="font-bold text-slate-200 mt-0.5 truncate">Código, Nombre, Precio...</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Categorías:</div>
+            <div id="preview-cats-count" class="font-bold text-slate-200 mt-0.5">5 familias</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Valor Inventario:</div>
+            <div id="preview-total-value" class="font-bold text-emerald-400 mt-0.5 font-mono">$0 CLP</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Impuestos Chilenos:</div>
+            <div class="font-bold text-cyan-400 mt-0.5">IVA 19% + ILA</div>
+          </div>
+        </div>
+
+        <!-- Sample rows list -->
+        <div class="text-[10px] text-slate-400 font-semibold uppercase">Primeros productos detectados:</div>
+        <div id="preview-sample-rows" class="space-y-1 max-h-24 overflow-y-auto pr-1"></div>
+
+        <!-- Action button -->
+        <button 
+          onclick="applyAutoConfiguration()"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm shadow-xl shadow-emerald-500/25 flex items-center justify-center space-x-2 transition-transform active:scale-98"
+        >
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Auto-Configurar Todo Mi Negocio Ahora</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+ + totalInventoryValue.toLocaleString('es-CL') + ' CLP';
+      
+      const sampleContainer = document.getElementById('preview-sample-rows');
+      sampleContainer.innerHTML = parsedExcelData.slice(0, 3).map(p => `
+        <div class="flex justify-between p-1.5 rounded bg-slate-900 border border-slate-800 text-[11px]">
+          <span class="font-semibold text-slate-200 truncate max-w-[200px]">${p.name}</span>
+          <span class="font-mono text-cyan-400">${p.price.toLocaleString('es-CL')} (Stock: ${p.stock})</span>
+        </div>
+      `).join('');
+
+      previewCard.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function loadDefaultRealInventory() {
+      // Direct load of the real 277 products
+      parsedExcelData = [...PRODUCTS];
+      const previewCard = document.getElementById('excel-preview-card');
+      document.getElementById('preview-total-count').textContent = parsedExcelData.length + ' productos (INVENTARIOREAL2026)';
+      document.getElementById('preview-cats-count').textContent = '5 familias (CCU, Coca-Cola, Score, Alcoholes, Abarrotes)';
+      
+      const totalVal = parsedExcelData.reduce((acc, p) => acc + p.price * p.stock, 0);
+      document.getElementById('preview-total-value').textContent = '
+    window.onload = function() {
+      renderPosGrid();
+      renderInventoryTable();
+      lucide.createIcons();
+    };
+  </script>
+
+  <!-- ==================== MODAL: MAGIC EXCEL AUTO-CONFIGURATOR ==================== -->
+  <div id="excel-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl relative text-xs">
+      
+      <button onclick="closeExcelModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-2">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-black text-white">Auto-Configuración Mágica de Negocio</h2>
+          <span class="text-amber-400 font-semibold text-xs">Sube tu Excel y el software se configura automáticamente</span>
+        </div>
+      </div>
+      
+      <p class="text-slate-300 text-xs mb-5 leading-relaxed">
+        No necesitas conocimientos técnicos. Sube cualquier archivo Excel (<span class="font-mono text-cyan-400">.xlsx, .xls</span>) o <span class="font-mono text-cyan-400">.csv</span> de tu almacén o botillería: nuestro motor detecta automáticamente tus productos, precios, impuestos chilenos y stock para crear tu base de datos y tu caja POS.
+      </p>
+
+      <!-- Drag & Drop Zone -->
+      <div 
+        id="excel-drop-zone"
+        onclick="document.getElementById('excel-file-input').click()"
+        ondragover="handleExcelDragOver(event)"
+        ondragleave="handleExcelDragLeave(event)"
+        ondrop="handleExcelDrop(event)"
+        class="border-2 border-dashed border-slate-700 hover:border-amber-400 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-950/70 hover:bg-slate-950 flex flex-col items-center justify-center space-y-3 group"
+      >
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 group-hover:scale-110 group-hover:bg-amber-500/20 flex items-center justify-center transition-transform">
+          <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white group-hover:text-amber-300">
+            Arrastra tu archivo Excel aquí o haz clic para seleccionarlo
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">
+            Compatible con formatos de cualquier sistema anterior, planillas de proveedores o inventarios manuales
+          </div>
+        </div>
+        <input 
+          id="excel-file-input" 
+          type="file" 
+          accept=".xlsx, .xls, .csv" 
+          onchange="handleExcelFileSelect(event)" 
+          class="hidden"
+        />
+      </div>
+
+      <!-- Quick sample loader button -->
+      <div class="flex items-center justify-between mt-3 text-slate-400 text-[11px]">
+        <span>¿No tienes un archivo a mano?</span>
+        <button 
+          onclick="loadDefaultRealInventory()"
+          class="text-cyan-400 hover:text-cyan-300 font-semibold underline flex items-center space-x-1"
+        >
+          <i data-lucide="refresh-cw" class="w-3 h-3 inline"></i>
+          <span>Cargar "INVENTARIOREAL2026.xlsx" (277 productos de ejemplo)</span>
+        </button>
+      </div>
+
+      <!-- Preview summary card (hidden until file parsed) -->
+      <div id="excel-preview-card" class="hidden mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between text-xs font-bold text-white">
+          <span class="flex items-center text-emerald-400">
+            <i data-lucide="check-circle-2" class="w-4 h-4 mr-1.5"></i>
+            Excel Analizado con Éxito
+          </span>
+          <span id="preview-total-count" class="font-mono text-cyan-400">0 productos</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Columnas Detectadas:</div>
+            <div id="preview-cols-detected" class="font-bold text-slate-200 mt-0.5 truncate">Código, Nombre, Precio...</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Categorías:</div>
+            <div id="preview-cats-count" class="font-bold text-slate-200 mt-0.5">5 familias</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Valor Inventario:</div>
+            <div id="preview-total-value" class="font-bold text-emerald-400 mt-0.5 font-mono">$0 CLP</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Impuestos Chilenos:</div>
+            <div class="font-bold text-cyan-400 mt-0.5">IVA 19% + ILA</div>
+          </div>
+        </div>
+
+        <!-- Sample rows list -->
+        <div class="text-[10px] text-slate-400 font-semibold uppercase">Primeros productos detectados:</div>
+        <div id="preview-sample-rows" class="space-y-1 max-h-24 overflow-y-auto pr-1"></div>
+
+        <!-- Action button -->
+        <button 
+          onclick="applyAutoConfiguration()"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm shadow-xl shadow-emerald-500/25 flex items-center justify-center space-x-2 transition-transform active:scale-98"
+        >
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Auto-Configurar Todo Mi Negocio Ahora</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+ + totalVal.toLocaleString('es-CL') + ' CLP';
+
+      const sampleContainer = document.getElementById('preview-sample-rows');
+      sampleContainer.innerHTML = parsedExcelData.slice(0, 3).map(p => `
+        <div class="flex justify-between p-1.5 rounded bg-slate-900 border border-slate-800 text-[11px]">
+          <span class="font-semibold text-slate-200 truncate max-w-[200px]">${p.name}</span>
+          <span class="font-mono text-cyan-400">${p.price.toLocaleString('es-CL')} (Stock: ${p.stock})</span>
+        </div>
+      `).join('');
+
+      previewCard.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function applyAutoConfiguration() {
+      if (!parsedExcelData || parsedExcelData.length === 0) return;
+
+      // 1. Replace live PRODUCTS array
+      PRODUCTS.length = 0;
+      parsedExcelData.forEach(p => PRODUCTS.push(p));
+
+      // 2. Re-render POS Grid & Inventory Table
+      renderPosGrid();
+      renderInventoryTable();
+
+      // 3. Close modal & switch to POS
+      closeExcelModal();
+      switchTab('pos');
+
+      // 4. Show Celebration Toast
+      alert('¡CONFIGURACIÓN EXITOSA!\n\nSe cargaron ' + PRODUCTS.length + ' productos en tu Base de Datos Centralizada y en tu Caja POS.\n\nYa puedes escanear códigos de barra o buscar productos para empezar a vender inmediatamente.');
+    }
+
+
+    // Initialize
+    window.onload = function() {
+      renderPosGrid();
+      renderInventoryTable();
+      lucide.createIcons();
+    };
+  </script>
+
+  <!-- ==================== MODAL: MAGIC EXCEL AUTO-CONFIGURATOR ==================== -->
+  <div id="excel-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl relative text-xs">
+      
+      <button onclick="closeExcelModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-2">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-black text-white">Auto-Configuración Mágica de Negocio</h2>
+          <span class="text-amber-400 font-semibold text-xs">Sube tu Excel y el software se configura automáticamente</span>
+        </div>
+      </div>
+      
+      <p class="text-slate-300 text-xs mb-5 leading-relaxed">
+        No necesitas conocimientos técnicos. Sube cualquier archivo Excel (<span class="font-mono text-cyan-400">.xlsx, .xls</span>) o <span class="font-mono text-cyan-400">.csv</span> de tu almacén o botillería: nuestro motor detecta automáticamente tus productos, precios, impuestos chilenos y stock para crear tu base de datos y tu caja POS.
+      </p>
+
+      <!-- Drag & Drop Zone -->
+      <div 
+        id="excel-drop-zone"
+        onclick="document.getElementById('excel-file-input').click()"
+        ondragover="handleExcelDragOver(event)"
+        ondragleave="handleExcelDragLeave(event)"
+        ondrop="handleExcelDrop(event)"
+        class="border-2 border-dashed border-slate-700 hover:border-amber-400 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-950/70 hover:bg-slate-950 flex flex-col items-center justify-center space-y-3 group"
+      >
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 group-hover:scale-110 group-hover:bg-amber-500/20 flex items-center justify-center transition-transform">
+          <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white group-hover:text-amber-300">
+            Arrastra tu archivo Excel aquí o haz clic para seleccionarlo
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">
+            Compatible con formatos de cualquier sistema anterior, planillas de proveedores o inventarios manuales
+          </div>
+        </div>
+        <input 
+          id="excel-file-input" 
+          type="file" 
+          accept=".xlsx, .xls, .csv" 
+          onchange="handleExcelFileSelect(event)" 
+          class="hidden"
+        />
+      </div>
+
+      <!-- Quick sample loader button -->
+      <div class="flex items-center justify-between mt-3 text-slate-400 text-[11px]">
+        <span>¿No tienes un archivo a mano?</span>
+        <button 
+          onclick="loadDefaultRealInventory()"
+          class="text-cyan-400 hover:text-cyan-300 font-semibold underline flex items-center space-x-1"
+        >
+          <i data-lucide="refresh-cw" class="w-3 h-3 inline"></i>
+          <span>Cargar "INVENTARIOREAL2026.xlsx" (277 productos de ejemplo)</span>
+        </button>
+      </div>
+
+      <!-- Preview summary card (hidden until file parsed) -->
+      <div id="excel-preview-card" class="hidden mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between text-xs font-bold text-white">
+          <span class="flex items-center text-emerald-400">
+            <i data-lucide="check-circle-2" class="w-4 h-4 mr-1.5"></i>
+            Excel Analizado con Éxito
+          </span>
+          <span id="preview-total-count" class="font-mono text-cyan-400">0 productos</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Columnas Detectadas:</div>
+            <div id="preview-cols-detected" class="font-bold text-slate-200 mt-0.5 truncate">Código, Nombre, Precio...</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Categorías:</div>
+            <div id="preview-cats-count" class="font-bold text-slate-200 mt-0.5">5 familias</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Valor Inventario:</div>
+            <div id="preview-total-value" class="font-bold text-emerald-400 mt-0.5 font-mono">$0 CLP</div>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">
+            <div class="text-slate-400">Impuestos Chilenos:</div>
+            <div class="font-bold text-cyan-400 mt-0.5">IVA 19% + ILA</div>
+          </div>
+        </div>
+
+        <!-- Sample rows list -->
+        <div class="text-[10px] text-slate-400 font-semibold uppercase">Primeros productos detectados:</div>
+        <div id="preview-sample-rows" class="space-y-1 max-h-24 overflow-y-auto pr-1"></div>
+
+        <!-- Action button -->
+        <button 
+          onclick="applyAutoConfiguration()"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm shadow-xl shadow-emerald-500/25 flex items-center justify-center space-x-2 transition-transform active:scale-98"
+        >
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Auto-Configurar Todo Mi Negocio Ahora</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
