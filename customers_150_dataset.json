@@ -1,0 +1,5510 @@
+[
+  {
+    "id": "CLI-001",
+    "name": "Valentina Valenzuela Bustos",
+    "rut": "12.493.793-0",
+    "phone": "+56 9 9238 5587",
+    "email": "valentina.valenzuela1@outlook.cl",
+    "commune": "Macul",
+    "segment": "VIP",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 64,
+    "totalSpent": 1538303,
+    "avgTicket": 24036,
+    "loyaltyPoints": 15383,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "VITSG16-01",
+        "name": "VITAL 1.6LT CON GAS",
+        "price": 4866,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND15DES-03",
+        "name": "ANDINA 1.5LT DESECHABLE FANTA",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "FR500-02",
+        "name": "Fruna 500ml PIÑA",
+        "price": 3590,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-002",
+    "name": "Matías Pizarro Fuentes",
+    "rut": "12.557.820-9",
+    "phone": "+56 9 6364 5736",
+    "email": "matias.pizarro2@yahoo.com",
+    "commune": "Viña del Mar",
+    "segment": "VIP",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 84,
+    "totalSpent": 1709066,
+    "avgTicket": 20346,
+    "loyaltyPoints": 17091,
+    "lastDaysAgo": 1,
+    "favoriteProducts": [
+      {
+        "sku": "LATAC-02",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA ZERO",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "LATAC-01",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND591-01",
+        "name": "ANDINA 591ML DESECHABLE COCA COLA",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-003",
+    "name": "Valentina Bustos Vásquez",
+    "rut": "12.616.795-4",
+    "phone": "+56 9 9662 7898",
+    "email": "valentina.bustos3@miempresa.cl",
+    "commune": "Providencia",
+    "segment": "VIP",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 38,
+    "totalSpent": 1020355,
+    "avgTicket": 26851,
+    "loyaltyPoints": 10204,
+    "lastDaysAgo": 7,
+    "favoriteProducts": [
+      {
+        "sku": "AND3DES-02",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND125-03",
+        "name": "COCA COLA 125 RETORNABLE FANTA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND125-02",
+        "name": "COCA COLA 125 RETORNABLE COCA COLA ZERO",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-004",
+    "name": "Maximiliano Rojas Carrasco",
+    "rut": "12.655.758-2",
+    "phone": "+56 9 7795 6422",
+    "email": "maximiliano.rojas4@icloud.com",
+    "commune": "Rancagua",
+    "segment": "VIP",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 44,
+    "totalSpent": 1502032,
+    "avgTicket": 34137,
+    "loyaltyPoints": 15020,
+    "lastDaysAgo": 7,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-03",
+        "name": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-005",
+    "name": "Maite Muñoz Herrera",
+    "rut": "12.726.158-K",
+    "phone": "+56 9 9688 7648",
+    "email": "maite.munoz5@gmail.com",
+    "commune": "Concepción",
+    "segment": "VIP",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 85,
+    "totalSpent": 2632841,
+    "avgTicket": 30975,
+    "loyaltyPoints": 26328,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "AND125-01",
+        "name": "COCA COLA 125 RETORNABLE COCA COLA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L2-04",
+        "name": "CCU 2LT RETORNABLE LIMON",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ICE275-01",
+        "name": "COCTEL CAPEL ICE 275 ML X 24 SANDIA",
+        "price": 19000,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-006",
+    "name": "Maite Herrera Pizarro",
+    "rut": "12.782.618-8",
+    "phone": "+56 9 8073 7655",
+    "email": "maite.herrera6@yahoo.com",
+    "commune": "Ñuñoa",
+    "segment": "VIP",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 51,
+    "totalSpent": 1184271,
+    "avgTicket": 23221,
+    "loyaltyPoints": 11843,
+    "lastDaysAgo": 6,
+    "favoriteProducts": [
+      {
+        "sku": "MINIC-01",
+        "name": "LATA MINI 200ML 6 UNIDAD COCA COLA",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND3DES-02",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "ENER250-03",
+        "name": "ENERGY DRINK 250ML FRUTOS TROPICALES",
+        "price": 13000,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-007",
+    "name": "Gonzalo Vargas Medina",
+    "rut": "12.858.222-3",
+    "phone": "+56 9 7941 5138",
+    "email": "gonzalo.vargas7@miempresa.cl",
+    "commune": "Antofagasta",
+    "segment": "VIP",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 41,
+    "totalSpent": 1313020,
+    "avgTicket": 32025,
+    "loyaltyPoints": 13130,
+    "lastDaysAgo": 1,
+    "favoriteProducts": [
+      {
+        "sku": "LATAC-02",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA ZERO",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "MASP-02",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANZANASIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-008",
+    "name": "Catalina Morales Salas",
+    "rut": "12.921.715-4",
+    "phone": "+56 9 5494 7237",
+    "email": "catalina.morales8@icloud.com",
+    "commune": "Puente Alto",
+    "segment": "VIP",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 76,
+    "totalSpent": 2348679,
+    "avgTicket": 30904,
+    "loyaltyPoints": 23487,
+    "lastDaysAgo": 1,
+    "favoriteProducts": [
+      {
+        "sku": "ENERGY-01",
+        "name": "ENERGY DRYNK 500ML ORIGINAL",
+        "price": 18000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "ALOEO-05",
+        "name": "ALOE VERA 500ML X CAJA 24 OYE DURAZNO",
+        "price": 17952,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L25-04",
+        "name": "CCU 2.5 LT RETORNABLE LIMON",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-009",
+    "name": "Martina Silva Vega",
+    "rut": "12.984.039-0",
+    "phone": "+56 9 7414 3808",
+    "email": "martina.silva9@gmail.com",
+    "commune": "La Serena",
+    "segment": "VIP",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 35,
+    "totalSpent": 1510441,
+    "avgTicket": 43155,
+    "loyaltyPoints": 15104,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-07",
+        "name": "MONSTER 473ML X6 UNID. RIPPER",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-01",
+        "name": "MONSTER 473ML X6 UNID. MANGO LOCO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-010",
+    "name": "Ignacio Araya Soto",
+    "rut": "13.035.214-6",
+    "phone": "+56 9 5980 6519",
+    "email": "ignacio.araya10@outlook.cl",
+    "commune": "Las Condes",
+    "segment": "VIP",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 35,
+    "totalSpent": 2099403,
+    "avgTicket": 59983,
+    "loyaltyPoints": 20994,
+    "lastDaysAgo": 1,
+    "favoriteProducts": [
+      {
+        "sku": "LATAC-02",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA ZERO",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "GATO1A-01",
+        "name": "GATORADE 1LT DESECHABLE AZUL",
+        "price": 7260,
+        "brand": "CCU"
+      },
+      {
+        "sku": "GATO750-03",
+        "name": "GATORADE 750ML NARANJA",
+        "price": 5280,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-011",
+    "name": "Daniela Pérez Salas",
+    "rut": "13.105.939-6",
+    "phone": "+56 9 9700 1963",
+    "email": "daniela.perez11@outlook.cl",
+    "commune": "Providencia",
+    "segment": "VIP",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 82,
+    "totalSpent": 1093291,
+    "avgTicket": 13333,
+    "loyaltyPoints": 10933,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "AND3DES-01",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MASP-08",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE LIMONADA FRAMBUESA",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "AND125-04",
+        "name": "COCA COLA 125 RETORNABLE SPRITE",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-012",
+    "name": "Carla Bravo Gómez",
+    "rut": "13.168.811-3",
+    "phone": "+56 9 8485 5325",
+    "email": "carla.bravo12@outlook.cl",
+    "commune": "Puente Alto",
+    "segment": "VIP",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 74,
+    "totalSpent": 1196792,
+    "avgTicket": 16173,
+    "loyaltyPoints": 11968,
+    "lastDaysAgo": 6,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-03",
+        "name": "SCORE 473ML MANGO",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-013",
+    "name": "Esteban Medina Carrasco",
+    "rut": "13.215.107-5",
+    "phone": "+56 9 9215 8361",
+    "email": "esteban.medina13@gmail.com",
+    "commune": "Viña del Mar",
+    "segment": "VIP",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 69,
+    "totalSpent": 2795455,
+    "avgTicket": 40514,
+    "loyaltyPoints": 27955,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "AND400-02",
+        "name": "ANDINA DEL VALLE 400ML NARANJA",
+        "price": 5040,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "WATTSD-04",
+        "name": "WATTS 1.5LT DESECHABLE DURAZNO CERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND2-06",
+        "name": "ANDINA 2LT RETORNABLE SPRITE ZERO",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-014",
+    "name": "Sofía Medina Araya",
+    "rut": "13.260.666-8",
+    "phone": "+56 9 7323 5724",
+    "email": "sofia.medina14@yahoo.com",
+    "commune": "La Reina",
+    "segment": "VIP",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 83,
+    "totalSpent": 2491703,
+    "avgTicket": 30021,
+    "loyaltyPoints": 24917,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-01",
+        "name": "CCU 600ML DESECHABLE PEPSI",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L3-09",
+        "name": "CCU 3LT DESECHABLE SEVEN UP",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-04",
+        "name": "WATTS 1.5LT DESECHABLE DURAZNO CERO",
+        "price": 9120,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-015",
+    "name": "Vicente Herrera Campos",
+    "rut": "13.305.840-0",
+    "phone": "+56 9 5423 8253",
+    "email": "vicente.herrera15@gmail.com",
+    "commune": "Valparaíso",
+    "segment": "VIP",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 89,
+    "totalSpent": 1514907,
+    "avgTicket": 17021,
+    "loyaltyPoints": 15149,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "ENERGY-03",
+        "name": "ENERGY DRYNK 500ML FRUTOS TROPICALES",
+        "price": 18000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SX-01",
+        "name": "SUEROX 630ML SURTIDO SURTIDO",
+        "price": 17880,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MASC-07",
+        "name": "AGUA MAS 600ML X12 UNID FRUTOS DEL BOSUQE CON GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-016",
+    "name": "Felipe Contreras Cortés",
+    "rut": "13.351.433-3",
+    "phone": "+56 9 6270 6328",
+    "email": "felipe.contreras16@yahoo.com",
+    "commune": "Temuco",
+    "segment": "VIP",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 71,
+    "totalSpent": 2789380,
+    "avgTicket": 39287,
+    "loyaltyPoints": 27894,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-03",
+        "name": "SCORE 473ML MANGO",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-017",
+    "name": "Constanza Pérez Garrido",
+    "rut": "13.417.874-4",
+    "phone": "+56 9 6152 9289",
+    "email": "constanza.perez17@outlook.cl",
+    "commune": "La Florida",
+    "segment": "VIP",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 61,
+    "totalSpent": 2716623,
+    "avgTicket": 44535,
+    "loyaltyPoints": 27166,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "ENERGY-01",
+        "name": "ENERGY DRYNK 500ML ORIGINAL",
+        "price": 18000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "CATUNSG25-02",
+        "name": "CACHANTUN 2.5LT DESECHABLE SIN GAS",
+        "price": 6540,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "L2-04",
+        "name": "CCU 2LT RETORNABLE LIMON",
+        "price": 13545,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-018",
+    "name": "Carla Cortés Figueroa",
+    "rut": "13.495.772-7",
+    "phone": "+56 9 9532 5092",
+    "email": "carla.cortes18@outlook.cl",
+    "commune": "Santiago Centro",
+    "segment": "VIP",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 38,
+    "totalSpent": 1182242,
+    "avgTicket": 31112,
+    "loyaltyPoints": 11822,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-07",
+        "name": "MONSTER 473ML X6 UNID. RIPPER",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-02",
+        "name": "SCORE 473ML FRUIT PUNSH",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-019",
+    "name": "Catalina Navarro Cárdenas",
+    "rut": "13.564.910-4",
+    "phone": "+56 9 9917 3215",
+    "email": "catalina.navarro19@icloud.com",
+    "commune": "Ñuñoa",
+    "segment": "VIP",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 67,
+    "totalSpent": 1642398,
+    "avgTicket": 24513,
+    "loyaltyPoints": 16424,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "ZO-02",
+        "name": "ENERGY ZOOM 473 ML ZOOM WHITE",
+        "price": 15600,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MASC-05",
+        "name": "AGUA MAS 600ML X12 UNID MANGO MARACUYA SIN GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-020",
+    "name": "Alejandro Garrido Contreras",
+    "rut": "13.603.554-1",
+    "phone": "+56 9 6653 3852",
+    "email": "alejandro.garrido20@yahoo.com",
+    "commune": "Rancagua",
+    "segment": "VIP",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 69,
+    "totalSpent": 2721304,
+    "avgTicket": 39439,
+    "loyaltyPoints": 27213,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "AND3DES-01",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND125-05",
+        "name": "COCA COLA 125 RETORNABLE INCA COLA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-021",
+    "name": "Benjamín Araya Castro",
+    "rut": "13.672.844-K",
+    "phone": "+56 9 6771 2145",
+    "email": "benjamin.araya21@yahoo.com",
+    "commune": "Las Condes",
+    "segment": "VIP",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 45,
+    "totalSpent": 2223168,
+    "avgTicket": 49404,
+    "loyaltyPoints": 22232,
+    "lastDaysAgo": 6,
+    "favoriteProducts": [
+      {
+        "sku": "EXPRB-06",
+        "name": "EXPRESS CCU PAP",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "HEX-01",
+        "name": "HUEVO EXTRA 6 BANDEJAS(180 UN) SOLO DESPACHO",
+        "price": 36000,
+        "brand": "Abarrotes"
+      },
+      {
+        "sku": "nan-03",
+        "name": "ALOE VERA 1.5ML X CAJA 12 OYE FRUTILLA",
+        "price": 100,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-022",
+    "name": "Álvaro Bravo Bravo",
+    "rut": "13.744.690-1",
+    "phone": "+56 9 9317 6606",
+    "email": "alvaro.bravo22@icloud.com",
+    "commune": "Maipú",
+    "segment": "VIP",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 61,
+    "totalSpent": 2778558,
+    "avgTicket": 45550,
+    "loyaltyPoints": 27786,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-03",
+        "name": "SCORE 473ML MANGO",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-023",
+    "name": "Fernanda Martínez Carrasco",
+    "rut": "13.822.434-1",
+    "phone": "+56 9 5751 9299",
+    "email": "fernanda.martinez23@icloud.com",
+    "commune": "Providencia",
+    "segment": "VIP",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 41,
+    "totalSpent": 2246797,
+    "avgTicket": 54800,
+    "loyaltyPoints": 22468,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-08",
+        "name": "CCU 600ML DESECHABLE PAP",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND3DES-04",
+        "name": "ANDINA 3LT DESECHABLE SPRITE",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-024",
+    "name": "Diego Tapia Castro",
+    "rut": "13.873.747-0",
+    "phone": "+56 9 9547 5222",
+    "email": "diego.tapia24@icloud.com",
+    "commune": "San Miguel",
+    "segment": "VIP",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Comprador Premium & Alto Ticket",
+    "purchasesCount": 79,
+    "totalSpent": 2523642,
+    "avgTicket": 31945,
+    "loyaltyPoints": 25236,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "L3-01",
+        "name": "CCU 3LT DESECHABLE ´PAP",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND400-01",
+        "name": "ANDINA DEL VALLE 400ML DURAZNO",
+        "price": 5040,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "LIFE3-01",
+        "name": "AGUA LIFE 3 LT CON GAS",
+        "price": 3590,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-025",
+    "name": "Martina Castro Campos",
+    "rut": "13.919.102-1",
+    "phone": "+56 9 6627 6825",
+    "email": "martina.castro25@icloud.com",
+    "commune": "Providencia",
+    "segment": "VIP",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 84,
+    "totalSpent": 1246279,
+    "avgTicket": 14837,
+    "loyaltyPoints": 12463,
+    "lastDaysAgo": 4,
+    "favoriteProducts": [
+      {
+        "sku": "LIPT15-01",
+        "name": "TE LIPTON 1.5 LT DESECHABLE LIMON",
+        "price": 11526,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WB300-03",
+        "name": "WATTS BOCA ANCHA 300 ML X 24 PIÑA",
+        "price": 19920,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASC-02",
+        "name": "AGUA MAS 600ML X12 UNID MANZANASIN GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-026",
+    "name": "Monserrat González Mena",
+    "rut": "13.965.355-6",
+    "phone": "+56 9 6643 2552",
+    "email": "monserrat.gonzalez26@icloud.com",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 23,
+    "totalSpent": 339431,
+    "avgTicket": 14758,
+    "loyaltyPoints": 3394,
+    "lastDaysAgo": 4,
+    "favoriteProducts": [
+      {
+        "sku": "CATUNSG16-02",
+        "name": "CACHANTUN 1.6 LT DESECHABLE SIN GAS",
+        "price": 5520,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "AND591-02",
+        "name": "ANDINA 591ML DESECHABLE COCA COLA ZERO",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "LATAK6-02",
+        "name": "LATA CCU X 6 UNIDAD. BILZ",
+        "price": 3780,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-027",
+    "name": "Tomás Bravo Rojas",
+    "rut": "14.030.507-3",
+    "phone": "+56 9 9062 6090",
+    "email": "tomas.bravo27@miempresa.cl",
+    "commune": "Antofagasta",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 26,
+    "totalSpent": 510973,
+    "avgTicket": 19653,
+    "loyaltyPoints": 5110,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-03",
+        "name": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-028",
+    "name": "Rodrigo Medina Cárdenas",
+    "rut": "14.095.241-9",
+    "phone": "+56 9 9879 3529",
+    "email": "rodrigo.medina28@outlook.cl",
+    "commune": "Vitacura",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 21,
+    "totalSpent": 848821,
+    "avgTicket": 40420,
+    "loyaltyPoints": 8488,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "FR2-01",
+        "name": "Fruna 2.0 LT COLA",
+        "price": 3490,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "LATAC-01",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L25-02",
+        "name": "CCU 2.5 LT RETORNABLE BILZ",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-029",
+    "name": "Sebastián Cortés Garrido",
+    "rut": "14.131.351-7",
+    "phone": "+56 9 8388 3410",
+    "email": "sebastian.cortes29@yahoo.com",
+    "commune": "Ñuñoa",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 20,
+    "totalSpent": 451930,
+    "avgTicket": 22597,
+    "loyaltyPoints": 4519,
+    "lastDaysAgo": 14,
+    "favoriteProducts": [
+      {
+        "sku": "AND125-05",
+        "name": "COCA COLA 125 RETORNABLE INCA COLA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L2-06",
+        "name": "CCU 2LT RETORNABLE PEPSI ZERO",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND400-02",
+        "name": "ANDINA DEL VALLE 400ML NARANJA",
+        "price": 5040,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-030",
+    "name": "Gonzalo Muñoz López",
+    "rut": "14.177.920-6",
+    "phone": "+56 9 6927 4348",
+    "email": "gonzalo.munoz30@outlook.cl",
+    "commune": "Santiago Centro",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 29,
+    "totalSpent": 749146,
+    "avgTicket": 25833,
+    "loyaltyPoints": 7491,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-01",
+        "name": "MONSTER 473ML X6 UNID. MANGO LOCO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-03",
+        "name": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-031",
+    "name": "Felipe Mena Díaz",
+    "rut": "14.237.860-4",
+    "phone": "+56 9 6632 8084",
+    "email": "felipe.mena31@yahoo.com",
+    "commune": "Temuco",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 27,
+    "totalSpent": 516147,
+    "avgTicket": 19117,
+    "loyaltyPoints": 5161,
+    "lastDaysAgo": 4,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-01",
+        "name": "MONSTER 473ML X6 UNID. MANGO LOCO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-02",
+        "name": "SCORE 473ML FRUIT PUNSH",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-032",
+    "name": "Maximiliano Pizarro Salas",
+    "rut": "14.294.681-5",
+    "phone": "+56 9 5882 6228",
+    "email": "maximiliano.pizarro32@gmail.com",
+    "commune": "Las Condes",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 18,
+    "totalSpent": 385649,
+    "avgTicket": 21425,
+    "loyaltyPoints": 3856,
+    "lastDaysAgo": 10,
+    "favoriteProducts": [
+      {
+        "sku": "MINIC-02",
+        "name": "LATA MINI 200ML 6 UNIDAD COCA COLA ZERO",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "WB300-01",
+        "name": "WATTS BOCA ANCHA 300 ML X 24 DURAZNO",
+        "price": 19920,
+        "brand": "CCU"
+      },
+      {
+        "sku": "EXPRB-03",
+        "name": "EXPRESS CCU KEM",
+        "price": 11200,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-033",
+    "name": "Maximiliano Araya Pérez",
+    "rut": "14.359.851-9",
+    "phone": "+56 9 8491 4050",
+    "email": "maximiliano.araya33@gmail.com",
+    "commune": "La Reina",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 32,
+    "totalSpent": 468904,
+    "avgTicket": 14653,
+    "loyaltyPoints": 4689,
+    "lastDaysAgo": 12,
+    "favoriteProducts": [
+      {
+        "sku": "CCU125DES-04",
+        "name": "CCU 1.25 DESECHABLE PAP",
+        "price": 5760,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L125-05",
+        "name": "CCU 1.25LT RETORNABLE PEPSI",
+        "price": 12990,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CCU125DES-02",
+        "name": "CCU 1.25 DESECHABLE LIMON",
+        "price": 5760,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-034",
+    "name": "Felipe Pérez Díaz",
+    "rut": "14.436.055-9",
+    "phone": "+56 9 7996 8980",
+    "email": "felipe.perez34@yahoo.com",
+    "commune": "Providencia",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 31,
+    "totalSpent": 709172,
+    "avgTicket": 22877,
+    "loyaltyPoints": 7092,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "JC2-02",
+        "name": "JUGO CYRO 2LT NARANJA",
+        "price": 4250,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L3-05",
+        "name": "CCU 3LT DESECHABLE PEPSI",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MINIC-02",
+        "name": "LATA MINI 200ML 6 UNIDAD COCA COLA ZERO",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-035",
+    "name": "Carla Araya Valenzuela",
+    "rut": "14.502.979-1",
+    "phone": "+56 9 8213 5525",
+    "email": "carla.araya35@miempresa.cl",
+    "commune": "Ñuñoa",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 26,
+    "totalSpent": 533415,
+    "avgTicket": 20516,
+    "loyaltyPoints": 5334,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "ALOEO-03",
+        "name": "ALOE VERA 500ML X CAJA 24 OYE FRUTILLA",
+        "price": 17952,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L25-01",
+        "name": "CCU 2.5 LT RETORNABLE ´PAP",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-036",
+    "name": "Paulina González Salas",
+    "rut": "14.570.381-6",
+    "phone": "+56 9 8525 7290",
+    "email": "paulina.gonzalez36@outlook.cl",
+    "commune": "Las Condes",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 24,
+    "totalSpent": 617945,
+    "avgTicket": 25748,
+    "loyaltyPoints": 6179,
+    "lastDaysAgo": 15,
+    "favoriteProducts": [
+      {
+        "sku": "ENER250-03",
+        "name": "ENERGY DRINK 250ML FRUTOS TROPICALES",
+        "price": 13000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "CCU600-05",
+        "name": "CCU 600ML DESECHABLE LIMON SODA",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CCU600-07",
+        "name": "CCU 600ML DESECHABLE CRUSH",
+        "price": 10200,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-037",
+    "name": "Esteban Mena Maldonado",
+    "rut": "14.628.990-8",
+    "phone": "+56 9 5892 3038",
+    "email": "esteban.mena37@outlook.cl",
+    "commune": "Macul",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 28,
+    "totalSpent": 498226,
+    "avgTicket": 17794,
+    "loyaltyPoints": 4982,
+    "lastDaysAgo": 6,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-05",
+        "name": "SCORE 473ML BUBLE GUM",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L2-05",
+        "name": "CCU 2LT RETORNABLE PEPSI",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L125-05",
+        "name": "CCU 1.25LT RETORNABLE PEPSI",
+        "price": 12990,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-038",
+    "name": "Álvaro González Vargas",
+    "rut": "14.668.101-8",
+    "phone": "+56 9 8980 9696",
+    "email": "alvaro.gonzalez38@yahoo.com",
+    "commune": "San Miguel",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 30,
+    "totalSpent": 812562,
+    "avgTicket": 27085,
+    "loyaltyPoints": 8126,
+    "lastDaysAgo": 4,
+    "favoriteProducts": [
+      {
+        "sku": "AND591-04",
+        "name": "ANDINA 591ML DESECHABLE SPRITE",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "WB300-02",
+        "name": "WATTS BOCA ANCHA 300 ML X 24 NARANJA",
+        "price": 19920,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-11",
+        "name": "WATTS 1.5LT DESECHABLE MARACUYA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-039",
+    "name": "Eduardo González Araya",
+    "rut": "14.712.721-9",
+    "phone": "+56 9 9711 6557",
+    "email": "eduardo.gonzalez39@icloud.com",
+    "commune": "Maipú",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 20,
+    "totalSpent": 337424,
+    "avgTicket": 16871,
+    "loyaltyPoints": 3374,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "ICE275-01",
+        "name": "COCTEL CAPEL ICE 275 ML X 24 SANDIA",
+        "price": 19000,
+        "brand": "Licores"
+      },
+      {
+        "sku": "SXF-02",
+        "name": "FASTYLE 630ML X 6UNID FRUTILLA",
+        "price": 7900,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "BEN3-01",
+        "name": "BENECDITINO 3LT CON GAS",
+        "price": 6900,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-040",
+    "name": "Carolina Pérez Reyes",
+    "rut": "14.757.270-0",
+    "phone": "+56 9 8072 9980",
+    "email": "carolina.perez40@miempresa.cl",
+    "commune": "Maipú",
+    "segment": "Frecuente",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 20,
+    "totalSpent": 683080,
+    "avgTicket": 34154,
+    "loyaltyPoints": 6831,
+    "lastDaysAgo": 15,
+    "favoriteProducts": [
+      {
+        "sku": "MINIC-02",
+        "name": "LATA MINI 200ML 6 UNIDAD COCA COLA ZERO",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "LATAC-02",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA ZERO",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-041",
+    "name": "Alejandro Martínez Herrera",
+    "rut": "14.836.803-1",
+    "phone": "+56 9 8286 5072",
+    "email": "alejandro.martinez41@gmail.com",
+    "commune": "Las Condes",
+    "segment": "Frecuente",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 30,
+    "totalSpent": 725247,
+    "avgTicket": 24175,
+    "loyaltyPoints": 7252,
+    "lastDaysAgo": 7,
+    "favoriteProducts": [
+      {
+        "sku": "AND3DES-02",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "LATAK6-02",
+        "name": "LATA CCU X 6 UNIDAD. BILZ",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASP-04",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE GRANADA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-042",
+    "name": "Esteban Bustos Garrido",
+    "rut": "14.885.419-K",
+    "phone": "+56 9 8718 8097",
+    "email": "esteban.bustos42@icloud.com",
+    "commune": "Temuco",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 27,
+    "totalSpent": 843607,
+    "avgTicket": 31245,
+    "loyaltyPoints": 8436,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "MASC-08",
+        "name": "AGUA MAS 600ML X12 UNID LIMONADA FRAMBUESA",
+        "price": 10516,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "ENER250-01",
+        "name": "ENERGY DRINK 250ML ORIGINAL",
+        "price": 13000,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-043",
+    "name": "Agustina Guzmán Mena",
+    "rut": "14.939.010-3",
+    "phone": "+56 9 6870 9694",
+    "email": "agustina.guzman43@outlook.cl",
+    "commune": "La Reina",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 21,
+    "totalSpent": 796601,
+    "avgTicket": 37933,
+    "loyaltyPoints": 7966,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-044",
+    "name": "Macarena Morales Carrasco",
+    "rut": "14.978.682-1",
+    "phone": "+56 9 6035 7240",
+    "email": "macarena.morales44@gmail.com",
+    "commune": "Antofagasta",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 21,
+    "totalSpent": 636417,
+    "avgTicket": 30306,
+    "loyaltyPoints": 6364,
+    "lastDaysAgo": 15,
+    "favoriteProducts": [
+      {
+        "sku": "L2-03",
+        "name": "CCU 2LT RETORNABLE KEM",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASP-02",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANZANASIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "FR500-04",
+        "name": "Fruna 500ml NARANJA",
+        "price": 3590,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-045",
+    "name": "Eduardo López Pavez",
+    "rut": "15.044.345-8",
+    "phone": "+56 9 7221 4760",
+    "email": "eduardo.lopez45@yahoo.com",
+    "commune": "Santiago Centro",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 30,
+    "totalSpent": 349345,
+    "avgTicket": 11645,
+    "loyaltyPoints": 3493,
+    "lastDaysAgo": 10,
+    "favoriteProducts": [
+      {
+        "sku": "L3-01",
+        "name": "CCU 3LT DESECHABLE ´PAP",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "RSTAR-03",
+        "name": "ROCKSTAR 500 ML SANDIA PUNSH",
+        "price": 11160,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND591-01",
+        "name": "ANDINA 591ML DESECHABLE COCA COLA",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-046",
+    "name": "Álvaro Morales Salas",
+    "rut": "15.101.329-5",
+    "phone": "+56 9 8159 3246",
+    "email": "alvaro.morales46@yahoo.com",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 19,
+    "totalSpent": 399981,
+    "avgTicket": 21052,
+    "loyaltyPoints": 4000,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "JUMEXM-05",
+        "name": "JUMEX 355 X BANDEJA PERA",
+        "price": 15650,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L25-06",
+        "name": "CCU 2.5 LT RETORNABLE PEPSI ZERO",
+        "price": 9498,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ENER250-02",
+        "name": "ENERGY DRINK 250ML SANDIA",
+        "price": 13000,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-047",
+    "name": "Eduardo Reyes Rojas",
+    "rut": "15.151.180-5",
+    "phone": "+56 9 6389 1583",
+    "email": "eduardo.reyes47@gmail.com",
+    "commune": "Santiago Centro",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 30,
+    "totalSpent": 770796,
+    "avgTicket": 25693,
+    "loyaltyPoints": 7708,
+    "lastDaysAgo": 12,
+    "favoriteProducts": [
+      {
+        "sku": "JUMEXM-03",
+        "name": "JUMEX 355 X BANDEJA MANGO",
+        "price": 15650,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "BEN5-02",
+        "name": "BENECDITINO 500ML SIN GAS",
+        "price": 4680,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-048",
+    "name": "Andrés Morales Navarro",
+    "rut": "15.200.433-8",
+    "phone": "+56 9 7773 2788",
+    "email": "andres.morales48@gmail.com",
+    "commune": "Santiago Centro",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 31,
+    "totalSpent": 859283,
+    "avgTicket": 27719,
+    "loyaltyPoints": 8593,
+    "lastDaysAgo": 14,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-03",
+        "name": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-049",
+    "name": "Andrés Contreras Bravo",
+    "rut": "15.243.728-5",
+    "phone": "+56 9 5707 8774",
+    "email": "andres.contreras49@icloud.com",
+    "commune": "Providencia",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 32,
+    "totalSpent": 345678,
+    "avgTicket": 10802,
+    "loyaltyPoints": 3457,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "KAPOF-03",
+        "name": "KAPO X24 UNID FRAMBUESA",
+        "price": 5800,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L125-06",
+        "name": "CCU 1.25LT RETORNABLE PEPSI ZERO",
+        "price": 12990,
+        "brand": "CCU"
+      },
+      {
+        "sku": "IRON-02",
+        "name": "ISOTONICA IRONADE 1LT AZUL",
+        "price": 4500,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-050",
+    "name": "Matías Vásquez Maldonado",
+    "rut": "15.297.780-8",
+    "phone": "+56 9 5084 3826",
+    "email": "matias.vasquez50@miempresa.cl",
+    "commune": "Viña del Mar",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 18,
+    "totalSpent": 621734,
+    "avgTicket": 34541,
+    "loyaltyPoints": 6217,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "AND2-04",
+        "name": "ANDINA 2LT RETORNABLE SPRITE",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "WATTSD-10",
+        "name": "WATTS 1.5LT DESECHABLE MANGO ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-051",
+    "name": "Maximiliano Mena Torres",
+    "rut": "15.333.508-7",
+    "phone": "+56 9 6735 4248",
+    "email": "maximiliano.mena51@outlook.cl",
+    "commune": "Maipú",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 32,
+    "totalSpent": 722305,
+    "avgTicket": 22572,
+    "loyaltyPoints": 7223,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "WATTSD-12",
+        "name": "WATTS 1.5LT DESECHABLE NARANJA PLATANO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "FR2-01",
+        "name": "Fruna 2.0 LT COLA",
+        "price": 3490,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-052",
+    "name": "Eduardo Vásquez Maldonado",
+    "rut": "15.383.408-3",
+    "phone": "+56 9 8133 6909",
+    "email": "eduardo.vasquez52@icloud.com",
+    "commune": "Viña del Mar",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 27,
+    "totalSpent": 608197,
+    "avgTicket": 22526,
+    "loyaltyPoints": 6082,
+    "lastDaysAgo": 12,
+    "favoriteProducts": [
+      {
+        "sku": "IRON-03",
+        "name": "ISOTONICA IRONADE 1LT NARANJA",
+        "price": 4500,
+        "brand": "Licores"
+      },
+      {
+        "sku": "FR500-05",
+        "name": "Fruna 500ml LIMON SODA",
+        "price": 3590,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND15DES-03",
+        "name": "ANDINA 1.5LT DESECHABLE FANTA",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-053",
+    "name": "Tomás Muñoz Pavez",
+    "rut": "15.455.957-4",
+    "phone": "+56 9 9069 4890",
+    "email": "tomas.munoz53@miempresa.cl",
+    "commune": "Temuco",
+    "segment": "Frecuente",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 21,
+    "totalSpent": 487496,
+    "avgTicket": 23214,
+    "loyaltyPoints": 4875,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "AND125-02",
+        "name": "COCA COLA 125 RETORNABLE COCA COLA ZERO",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND2-01",
+        "name": "ANDINA 2LT RETORNABLE COCA COLA",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND125-03",
+        "name": "COCA COLA 125 RETORNABLE FANTA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-054",
+    "name": "Catalina Pizarro Salas",
+    "rut": "15.506.088-3",
+    "phone": "+56 9 7875 9896",
+    "email": "catalina.pizarro54@gmail.com",
+    "commune": "Macul",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 23,
+    "totalSpent": 608974,
+    "avgTicket": 26477,
+    "loyaltyPoints": 6090,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-06",
+        "name": "SCORE 473ML ORIGINAL",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-06",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-055",
+    "name": "Gonzalo Herrera Sepúlveda",
+    "rut": "15.574.261-5",
+    "phone": "+56 9 9221 4619",
+    "email": "gonzalo.herrera55@yahoo.com",
+    "commune": "Las Condes",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 23,
+    "totalSpent": 705821,
+    "avgTicket": 30688,
+    "loyaltyPoints": 7058,
+    "lastDaysAgo": 16,
+    "favoriteProducts": [
+      {
+        "sku": "AND2-05",
+        "name": "ANDINA 2LT RETORNABLE INCA COLA",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND2-04",
+        "name": "ANDINA 2LT RETORNABLE SPRITE",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-056",
+    "name": "Monserrat Medina Bravo",
+    "rut": "15.627.090-3",
+    "phone": "+56 9 6274 1851",
+    "email": "monserrat.medina56@yahoo.com",
+    "commune": "Antofagasta",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 27,
+    "totalSpent": 344877,
+    "avgTicket": 12773,
+    "loyaltyPoints": 3449,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "nan-02",
+        "name": "SCORE WATER  SIN GAS",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-06",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-057",
+    "name": "Francisca Araya Carrasco",
+    "rut": "15.662.509-4",
+    "phone": "+56 9 5557 4885",
+    "email": "francisca.araya57@gmail.com",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 14,
+    "totalSpent": 482697,
+    "avgTicket": 34478,
+    "loyaltyPoints": 4827,
+    "lastDaysAgo": 10,
+    "favoriteProducts": [
+      {
+        "sku": "CATUNSG5-02",
+        "name": "CACHANTUN 500ML SIN GAS",
+        "price": 4000,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "CATUNSG25-02",
+        "name": "CACHANTUN 2.5LT DESECHABLE SIN GAS",
+        "price": 6540,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-058",
+    "name": "Carla Cárdenas Vega",
+    "rut": "15.705.954-8",
+    "phone": "+56 9 9137 1319",
+    "email": "carla.cardenas58@miempresa.cl",
+    "commune": "Ñuñoa",
+    "segment": "Frecuente",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 26,
+    "totalSpent": 854820,
+    "avgTicket": 32878,
+    "loyaltyPoints": 8548,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "MINIC-02",
+        "name": "LATA MINI 200ML 6 UNIDAD COCA COLA ZERO",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND2-02",
+        "name": "ANDINA 2LT RETORNABLE COCA COLA ZERO",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MASP-07",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE FRUTOS DEL BOSUQE CON GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-059",
+    "name": "Valentina Muñoz Maldonado",
+    "rut": "15.756.876-0",
+    "phone": "+56 9 6479 3250",
+    "email": "valentina.munoz59@outlook.cl",
+    "commune": "Rancagua",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 26,
+    "totalSpent": 638650,
+    "avgTicket": 24563,
+    "loyaltyPoints": 6387,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-06",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-060",
+    "name": "Romina Gómez Salas",
+    "rut": "15.808.673-5",
+    "phone": "+56 9 7342 5795",
+    "email": "romina.gomez60@outlook.cl",
+    "commune": "Puente Alto",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 24,
+    "totalSpent": 778437,
+    "avgTicket": 32435,
+    "loyaltyPoints": 7784,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-01",
+        "name": "WATTS 1.5LT DESECHABLE DURAZNO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASC-01",
+        "name": "AGUA MAS 600ML X12 UNID UVA SIN GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "AND3DES-02",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-061",
+    "name": "Joaquín Vega López",
+    "rut": "15.887.710-4",
+    "phone": "+56 9 8970 3317",
+    "email": "joaquin.vega61@icloud.com",
+    "commune": "Ñuñoa",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 28,
+    "totalSpent": 561148,
+    "avgTicket": 20041,
+    "loyaltyPoints": 5611,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-05",
+        "name": "CCU 600ML DESECHABLE LIMON SODA",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-10",
+        "name": "WATTS 1.5LT DESECHABLE MANGO ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L25-07",
+        "name": "CCU 2.5 LT RETORNABLE GINGER",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-062",
+    "name": "Catalina Silva Muñoz",
+    "rut": "15.949.505-1",
+    "phone": "+56 9 5450 6818",
+    "email": "catalina.silva62@yahoo.com",
+    "commune": "La Serena",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 30,
+    "totalSpent": 491319,
+    "avgTicket": 16377,
+    "loyaltyPoints": 4913,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "LATAK6-04",
+        "name": "LATA CCU X 6 UNIDAD. LIMON",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MINIC-03",
+        "name": "LATA MINI 200ML 6 UNIDAD FANTA",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SXF-02",
+        "name": "FASTYLE 630ML X 6UNID FRUTILLA",
+        "price": 7900,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-063",
+    "name": "Javiera Silva Salas",
+    "rut": "16.000.301-4",
+    "phone": "+56 9 7841 3073",
+    "email": "javiera.silva63@outlook.cl",
+    "commune": "San Miguel",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 31,
+    "totalSpent": 490946,
+    "avgTicket": 15837,
+    "loyaltyPoints": 4909,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-05",
+        "name": "SCORE 473ML BUBLE GUM",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-064",
+    "name": "Maximiliano Contreras Medina",
+    "rut": "16.077.107-0",
+    "phone": "+56 9 7688 3233",
+    "email": "maximiliano.contreras64@icloud.com",
+    "commune": "Concepción",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 28,
+    "totalSpent": 705685,
+    "avgTicket": 25203,
+    "loyaltyPoints": 7057,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "FR2-05",
+        "name": "Fruna 2.0 LT LIMON SODA",
+        "price": 3490,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-01",
+        "name": "ALOE VERA 1.5ML X CAJA 12 OYE ORIGINAL",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "CATUNSG5-02",
+        "name": "CACHANTUN 500ML SIN GAS",
+        "price": 4000,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-065",
+    "name": "Emilia Araya Sepúlveda",
+    "rut": "16.126.271-4",
+    "phone": "+56 9 7237 3772",
+    "email": "emilia.araya65@outlook.cl",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 26,
+    "totalSpent": 328115,
+    "avgTicket": 12620,
+    "loyaltyPoints": 3281,
+    "lastDaysAgo": 12,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-01",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE UVA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "KAPOF-04",
+        "name": "KAPO X24 UNID NARANJA",
+        "price": 5800,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "BEN5-02",
+        "name": "BENECDITINO 500ML SIN GAS",
+        "price": 4680,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-066",
+    "name": "Sofía Soto Sepúlveda",
+    "rut": "16.201.192-8",
+    "phone": "+56 9 8838 9625",
+    "email": "sofia.soto66@miempresa.cl",
+    "commune": "Concepción",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 14,
+    "totalSpent": 589923,
+    "avgTicket": 42137,
+    "loyaltyPoints": 5899,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-06",
+        "name": "WATTS 1.5LT DESECHABLE PIÑA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ENER250-03",
+        "name": "ENERGY DRINK 250ML FRUTOS TROPICALES",
+        "price": 13000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND3DES-01",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-067",
+    "name": "Carolina Sepúlveda Figueroa",
+    "rut": "16.262.530-6",
+    "phone": "+56 9 5031 9044",
+    "email": "carolina.sepulveda67@outlook.cl",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 19,
+    "totalSpent": 806937,
+    "avgTicket": 42470,
+    "loyaltyPoints": 8069,
+    "lastDaysAgo": 12,
+    "favoriteProducts": [
+      {
+        "sku": "WB300-04",
+        "name": "WATTS BOCA ANCHA 300 ML X 24 TUTIFRUTILLA",
+        "price": 19920,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L3-02",
+        "name": "CCU 3LT DESECHABLE BILZ",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WB300-01",
+        "name": "WATTS BOCA ANCHA 300 ML X 24 DURAZNO",
+        "price": 19920,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-068",
+    "name": "Monserrat Soto Gómez",
+    "rut": "16.316.946-0",
+    "phone": "+56 9 9586 7473",
+    "email": "monserrat.soto68@miempresa.cl",
+    "commune": "San Miguel",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 17,
+    "totalSpent": 617806,
+    "avgTicket": 36342,
+    "loyaltyPoints": 6178,
+    "lastDaysAgo": 5,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-02",
+        "name": "SCORE 473ML FRUIT PUNSH",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-01",
+        "name": "SCORE WATER  CON GAS",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-02",
+        "name": "SCORE WATER  SIN GAS",
+        "price": 100,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-069",
+    "name": "Macarena Díaz Mena",
+    "rut": "16.382.964-9",
+    "phone": "+56 9 6288 3937",
+    "email": "macarena.diaz69@yahoo.com",
+    "commune": "Valparaíso",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 17,
+    "totalSpent": 721041,
+    "avgTicket": 42414,
+    "loyaltyPoints": 7210,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-07",
+        "name": "MONSTER 473ML X6 UNID. RIPPER",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-070",
+    "name": "Patricio López Fuentes",
+    "rut": "16.459.392-4",
+    "phone": "+56 9 6165 3359",
+    "email": "patricio.lopez70@yahoo.com",
+    "commune": "Antofagasta",
+    "segment": "Frecuente",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 17,
+    "totalSpent": 850001,
+    "avgTicket": 50000,
+    "loyaltyPoints": 8500,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "EXPRB-01",
+        "name": "EXPRESS CCU PEPSI",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASC-02",
+        "name": "AGUA MAS 600ML X12 UNID MANZANASIN GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "RB473-01",
+        "name": "RED BULL 473CC X 12 UNIDADES ORIGINAL",
+        "price": 25920,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-071",
+    "name": "Carolina Araya Mena",
+    "rut": "16.535.020-0",
+    "phone": "+56 9 5943 2015",
+    "email": "carolina.araya71@icloud.com",
+    "commune": "Las Condes",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 16,
+    "totalSpent": 612744,
+    "avgTicket": 38297,
+    "loyaltyPoints": 6127,
+    "lastDaysAgo": 3,
+    "favoriteProducts": [
+      {
+        "sku": "L2-01",
+        "name": "CCU 2LT RETORNABLE ´PAP",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WB300-04",
+        "name": "WATTS BOCA ANCHA 300 ML X 24 TUTIFRUTILLA",
+        "price": 19920,
+        "brand": "CCU"
+      },
+      {
+        "sku": "RB473-01",
+        "name": "RED BULL 473CC X 12 UNIDADES ORIGINAL",
+        "price": 25920,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-072",
+    "name": "Valentina Torres Martínez",
+    "rut": "16.595.857-8",
+    "phone": "+56 9 9986 5099",
+    "email": "valentina.torres72@gmail.com",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 18,
+    "totalSpent": 772895,
+    "avgTicket": 42939,
+    "loyaltyPoints": 7729,
+    "lastDaysAgo": 14,
+    "favoriteProducts": [
+      {
+        "sku": "LATAK6-03",
+        "name": "LATA CCU X 6 UNIDAD. KEM",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L25-08",
+        "name": "CCU 2.5 LT RETORNABLE CRUSH",
+        "price": 9498,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SCOREG-03",
+        "name": "SCORE 473ML MANGO",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-073",
+    "name": "Florencia Pavez Tapia",
+    "rut": "16.675.553-0",
+    "phone": "+56 9 5659 4241",
+    "email": "florencia.pavez73@icloud.com",
+    "commune": "Concepción",
+    "segment": "Frecuente",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 21,
+    "totalSpent": 737649,
+    "avgTicket": 35126,
+    "loyaltyPoints": 7376,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-01",
+        "name": "MONSTER 473ML X6 UNID. MANGO LOCO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "nan-01",
+        "name": "SCORE WATER  CON GAS",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-074",
+    "name": "Sofía Castro Navarro",
+    "rut": "16.754.236-0",
+    "phone": "+56 9 7375 2224",
+    "email": "sofia.castro74@icloud.com",
+    "commune": "La Florida",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 25,
+    "totalSpent": 342782,
+    "avgTicket": 13711,
+    "loyaltyPoints": 3428,
+    "lastDaysAgo": 10,
+    "favoriteProducts": [
+      {
+        "sku": "LIPT15-02",
+        "name": "TE LIPTON 1.5 LT DESECHABLE DURAZNO",
+        "price": 11526,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "ICE275-03",
+        "name": "COCTEL CAPEL ICE 275 ML X 24 BERRIE",
+        "price": 19000,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-075",
+    "name": "Benjamín Herrera Rojas",
+    "rut": "16.823.531-3",
+    "phone": "+56 9 9294 4492",
+    "email": "benjamin.herrera75@icloud.com",
+    "commune": "Providencia",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 29,
+    "totalSpent": 691999,
+    "avgTicket": 23862,
+    "loyaltyPoints": 6920,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "CCU125DES-04",
+        "name": "CCU 1.25 DESECHABLE PAP",
+        "price": 5760,
+        "brand": "CCU"
+      },
+      {
+        "sku": "FR500-06",
+        "name": "Fruna 500ml FRUTAL",
+        "price": 3590,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-076",
+    "name": "Benjamín Bravo Pizarro",
+    "rut": "16.885.045-K",
+    "phone": "+56 9 8280 8733",
+    "email": "benjamin.bravo76@miempresa.cl",
+    "commune": "Maipú",
+    "segment": "Frecuente",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 16,
+    "totalSpent": 347946,
+    "avgTicket": 21747,
+    "loyaltyPoints": 3479,
+    "lastDaysAgo": 7,
+    "favoriteProducts": [
+      {
+        "sku": "L2-03",
+        "name": "CCU 2LT RETORNABLE KEM",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L25-05",
+        "name": "CCU 2.5 LT RETORNABLE PEPSI",
+        "price": 9498,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CATUNSG25-02",
+        "name": "CACHANTUN 2.5LT DESECHABLE SIN GAS",
+        "price": 6540,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-077",
+    "name": "Constanza Maldonado Castro",
+    "rut": "16.956.223-7",
+    "phone": "+56 9 9359 5449",
+    "email": "constanza.maldonado77@gmail.com",
+    "commune": "San Miguel",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 18,
+    "totalSpent": 727292,
+    "avgTicket": 40405,
+    "loyaltyPoints": 7273,
+    "lastDaysAgo": 14,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-11",
+        "name": "WATTS 1.5LT DESECHABLE MARACUYA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "ICE275-01",
+        "name": "COCTEL CAPEL ICE 275 ML X 24 SANDIA",
+        "price": 19000,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-078",
+    "name": "Mauricio Salas González",
+    "rut": "17.015.598-K",
+    "phone": "+56 9 7106 9803",
+    "email": "mauricio.salas78@outlook.cl",
+    "commune": "Valparaíso",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 24,
+    "totalSpent": 400521,
+    "avgTicket": 16688,
+    "loyaltyPoints": 4005,
+    "lastDaysAgo": 4,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-02",
+        "name": "CCU 600ML DESECHABLE PESI ZERO",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SOPA-01",
+        "name": "SOPA MOLINOVA 94G X CAJA 12 POLLO",
+        "price": 9000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "EXPRB-01",
+        "name": "EXPRESS CCU PEPSI",
+        "price": 11200,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-079",
+    "name": "Vicente Contreras Soto",
+    "rut": "17.090.457-5",
+    "phone": "+56 9 9482 5399",
+    "email": "vicente.contreras79@outlook.cl",
+    "commune": "Viña del Mar",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 32,
+    "totalSpent": 511060,
+    "avgTicket": 15971,
+    "loyaltyPoints": 5111,
+    "lastDaysAgo": 2,
+    "favoriteProducts": [
+      {
+        "sku": "KAPOF-04",
+        "name": "KAPO X24 UNID NARANJA",
+        "price": 5800,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "FR500-04",
+        "name": "Fruna 500ml NARANJA",
+        "price": 3590,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L3-01",
+        "name": "CCU 3LT DESECHABLE ´PAP",
+        "price": 12080,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-080",
+    "name": "Josefa Herrera Figueroa",
+    "rut": "17.139.548-8",
+    "phone": "+56 9 9807 2368",
+    "email": "josefa.herrera80@outlook.cl",
+    "commune": "Viña del Mar",
+    "segment": "Frecuente",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 16,
+    "totalSpent": 398301,
+    "avgTicket": 24894,
+    "loyaltyPoints": 3983,
+    "lastDaysAgo": 15,
+    "favoriteProducts": [
+      {
+        "sku": "EXPRB-06",
+        "name": "EXPRESS CCU PAP",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "IRON-02",
+        "name": "ISOTONICA IRONADE 1LT AZUL",
+        "price": 4500,
+        "brand": "Licores"
+      },
+      {
+        "sku": "AND15DES-04",
+        "name": "ANDINA 1.5LT DESECHABLE SPRITE",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-081",
+    "name": "Lucas Garrido Soto",
+    "rut": "17.192.768-4",
+    "phone": "+56 9 8807 2148",
+    "email": "lucas.garrido81@icloud.com",
+    "commune": "Las Condes",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 10,
+    "totalSpent": 175312,
+    "avgTicket": 17531,
+    "loyaltyPoints": 1753,
+    "lastDaysAgo": 26,
+    "favoriteProducts": [
+      {
+        "sku": "L3-07",
+        "name": "CCU 3LT DESECHABLE GINGER",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ENERGY-03",
+        "name": "ENERGY DRYNK 500ML FRUTOS TROPICALES",
+        "price": 18000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-082",
+    "name": "Diego Bravo Cárdenas",
+    "rut": "17.236.167-6",
+    "phone": "+56 9 5228 7762",
+    "email": "diego.bravo82@gmail.com",
+    "commune": "Las Condes",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 10,
+    "totalSpent": 90171,
+    "avgTicket": 9017,
+    "loyaltyPoints": 902,
+    "lastDaysAgo": 26,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-02",
+        "name": "CCU 600ML DESECHABLE PESI ZERO",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L2-05",
+        "name": "CCU 2LT RETORNABLE PEPSI",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "KFE-02",
+        "name": "CAFE HELADO NESCAFE X 6 UNID. MOCKA",
+        "price": 9300,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-083",
+    "name": "Benjamín Sepúlveda Vargas",
+    "rut": "17.289.267-1",
+    "phone": "+56 9 7276 1674",
+    "email": "benjamin.sepulveda83@miempresa.cl",
+    "commune": "La Serena",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 4,
+    "totalSpent": 260835,
+    "avgTicket": 65209,
+    "loyaltyPoints": 2608,
+    "lastDaysAgo": 30,
+    "favoriteProducts": [
+      {
+        "sku": "nan-02",
+        "name": "SCORE WATER  SIN GAS",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-084",
+    "name": "Felipe Soto Herrera",
+    "rut": "17.333.692-6",
+    "phone": "+56 9 8436 8419",
+    "email": "felipe.soto84@yahoo.com",
+    "commune": "Providencia",
+    "segment": "Ocasional",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 9,
+    "totalSpent": 81933,
+    "avgTicket": 9104,
+    "loyaltyPoints": 819,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-08",
+        "name": "CCU 600ML DESECHABLE PAP",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND15DES-02",
+        "name": "ANDINA 1.5LT DESECHABLE COCA COLA ZERO",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "BOMB200-05",
+        "name": "BOMBILLIN 200CC X24 MANZANA",
+        "price": 6480,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-085",
+    "name": "Álvaro Fuentes Bustos",
+    "rut": "17.405.487-8",
+    "phone": "+56 9 5776 2008",
+    "email": "alvaro.fuentes85@icloud.com",
+    "commune": "Concepción",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 5,
+    "totalSpent": 195758,
+    "avgTicket": 39152,
+    "loyaltyPoints": 1958,
+    "lastDaysAgo": 23,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-07",
+        "name": "WATTS 1.5LT DESECHABLE TUTIFRUTILLA ORIGINAL",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "JUMEXM-04",
+        "name": "JUMEX 355 X BANDEJA DURAZNO",
+        "price": 15650,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND15DES-03",
+        "name": "ANDINA 1.5LT DESECHABLE FANTA",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-086",
+    "name": "Valentina Pizarro Díaz",
+    "rut": "17.465.952-4",
+    "phone": "+56 9 5493 7600",
+    "email": "valentina.pizarro86@miempresa.cl",
+    "commune": "Puente Alto",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 269510,
+    "avgTicket": 89837,
+    "loyaltyPoints": 2695,
+    "lastDaysAgo": 10,
+    "favoriteProducts": [
+      {
+        "sku": "SX-01",
+        "name": "SUEROX 630ML SURTIDO SURTIDO",
+        "price": 17880,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "JUMEXM-06",
+        "name": "JUMEX 355 X BANDEJA MANZANA",
+        "price": 15650,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MASP-07",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE FRUTOS DEL BOSUQE CON GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-087",
+    "name": "Álvaro Vásquez Bustos",
+    "rut": "17.521.692-8",
+    "phone": "+56 9 5276 7526",
+    "email": "alvaro.vasquez87@gmail.com",
+    "commune": "Macul",
+    "segment": "Ocasional",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 9,
+    "totalSpent": 190053,
+    "avgTicket": 21117,
+    "loyaltyPoints": 1901,
+    "lastDaysAgo": 16,
+    "favoriteProducts": [
+      {
+        "sku": "CCU125DES-06",
+        "name": "CCU 1.25 DESECHABLE PEPSI ZERO",
+        "price": 5760,
+        "brand": "CCU"
+      },
+      {
+        "sku": "BEN5-02",
+        "name": "BENECDITINO 500ML SIN GAS",
+        "price": 4680,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "CCU125DES-03",
+        "name": "CCU 1.25 DESECHABLE BILZ",
+        "price": 5760,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-088",
+    "name": "Patricio Díaz Díaz",
+    "rut": "17.584.338-8",
+    "phone": "+56 9 6791 3541",
+    "email": "patricio.diaz88@outlook.cl",
+    "commune": "Maipú",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 4,
+    "totalSpent": 90120,
+    "avgTicket": 22530,
+    "loyaltyPoints": 901,
+    "lastDaysAgo": 15,
+    "favoriteProducts": [
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-089",
+    "name": "Vicente Torres Pizarro",
+    "rut": "17.657.965-K",
+    "phone": "+56 9 5285 4978",
+    "email": "vicente.torres89@miempresa.cl",
+    "commune": "Valparaíso",
+    "segment": "Ocasional",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 12,
+    "totalSpent": 180698,
+    "avgTicket": 15058,
+    "loyaltyPoints": 1807,
+    "lastDaysAgo": 26,
+    "favoriteProducts": [
+      {
+        "sku": "BEN5-02",
+        "name": "BENECDITINO 500ML SIN GAS",
+        "price": 4680,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L2-01",
+        "name": "CCU 2LT RETORNABLE ´PAP",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ICE275-01",
+        "name": "COCTEL CAPEL ICE 275 ML X 24 SANDIA",
+        "price": 19000,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-090",
+    "name": "Valentina Vega Contreras",
+    "rut": "17.714.951-9",
+    "phone": "+56 9 5114 5551",
+    "email": "valentina.vega90@outlook.cl",
+    "commune": "Antofagasta",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 11,
+    "totalSpent": 162435,
+    "avgTicket": 14767,
+    "loyaltyPoints": 1624,
+    "lastDaysAgo": 24,
+    "favoriteProducts": [
+      {
+        "sku": "FR500-03",
+        "name": "Fruna 500ml PAPAYA",
+        "price": 3590,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "FR2-05",
+        "name": "Fruna 2.0 LT LIMON SODA",
+        "price": 3490,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "ZO-01",
+        "name": "ENERGY ZOOM 473 ML ZOOM PURPLE",
+        "price": 15600,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-091",
+    "name": "Macarena Rojas Salas",
+    "rut": "17.765.772-7",
+    "phone": "+56 9 9809 7840",
+    "email": "macarena.rojas91@outlook.cl",
+    "commune": "La Serena",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 4,
+    "totalSpent": 91651,
+    "avgTicket": 22913,
+    "loyaltyPoints": 917,
+    "lastDaysAgo": 17,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-06",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-01",
+        "name": "MONSTER 473ML X6 UNID. MANGO LOCO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-092",
+    "name": "Constanza Fuentes Pizarro",
+    "rut": "17.808.395-3",
+    "phone": "+56 9 8344 8092",
+    "email": "constanza.fuentes92@outlook.cl",
+    "commune": "Antofagasta",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 50340,
+    "avgTicket": 16780,
+    "loyaltyPoints": 503,
+    "lastDaysAgo": 32,
+    "favoriteProducts": [
+      {
+        "sku": "LATAK6-09",
+        "name": "LATA CCU X 6 UNIDAD. SEVEN UP",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "BEN5-02",
+        "name": "BENECDITINO 500ML SIN GAS",
+        "price": 4680,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND15DES-03",
+        "name": "ANDINA 1.5LT DESECHABLE FANTA",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-093",
+    "name": "Maximiliano Gómez Morales",
+    "rut": "17.851.718-K",
+    "phone": "+56 9 9967 5252",
+    "email": "maximiliano.gomez93@yahoo.com",
+    "commune": "Providencia",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 4,
+    "totalSpent": 83341,
+    "avgTicket": 20835,
+    "loyaltyPoints": 833,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L3-06",
+        "name": "CCU 3LT DESECHABLE PEPSI ZERO",
+        "price": 12080,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-094",
+    "name": "Fernanda Torres Navarro",
+    "rut": "17.890.219-9",
+    "phone": "+56 9 7618 4839",
+    "email": "fernanda.torres94@miempresa.cl",
+    "commune": "Santiago Centro",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 8,
+    "totalSpent": 181922,
+    "avgTicket": 22740,
+    "loyaltyPoints": 1819,
+    "lastDaysAgo": 29,
+    "favoriteProducts": [
+      {
+        "sku": "JUMEXM-01",
+        "name": "JUMEX 355 X BANDEJA PIÑA",
+        "price": 15650,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L2-02",
+        "name": "CCU 2LT RETORNABLE BILZ",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASC-04",
+        "name": "AGUA MAS 600ML X12 UNID GRANADA SIN GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-095",
+    "name": "Antonia Torres Fuentes",
+    "rut": "17.933.226-4",
+    "phone": "+56 9 7226 6661",
+    "email": "antonia.torres95@miempresa.cl",
+    "commune": "Puente Alto",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 3,
+    "totalSpent": 160415,
+    "avgTicket": 53472,
+    "loyaltyPoints": 1604,
+    "lastDaysAgo": 31,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-05",
+        "name": "SCORE 473ML BUBLE GUM",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-04",
+        "name": "MONSTER 473ML X6 UNID. ULTRA PARADISE",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-096",
+    "name": "Vicente Figueroa Salas",
+    "rut": "17.977.048-2",
+    "phone": "+56 9 7420 3568",
+    "email": "vicente.figueroa96@miempresa.cl",
+    "commune": "Providencia",
+    "segment": "Ocasional",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 4,
+    "totalSpent": 169572,
+    "avgTicket": 42393,
+    "loyaltyPoints": 1696,
+    "lastDaysAgo": 18,
+    "favoriteProducts": [
+      {
+        "sku": "JUMEXM-01",
+        "name": "JUMEX 355 X BANDEJA PIÑA",
+        "price": 15650,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "BOMB200-03",
+        "name": "BOMBILLIN 200CC X24 NARANJA",
+        "price": 6480,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "FR2-02",
+        "name": "Fruna 2.0 LT PIÑA",
+        "price": 3490,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-097",
+    "name": "Martina Pavez Araya",
+    "rut": "18.052.114-3",
+    "phone": "+56 9 9487 9842",
+    "email": "martina.pavez97@icloud.com",
+    "commune": "Valparaíso",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 9,
+    "totalSpent": 165078,
+    "avgTicket": 18342,
+    "loyaltyPoints": 1651,
+    "lastDaysAgo": 25,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "LATAK6-02",
+        "name": "LATA CCU X 6 UNIDAD. BILZ",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L3-02",
+        "name": "CCU 3LT DESECHABLE BILZ",
+        "price": 12080,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-098",
+    "name": "Vicente Gómez Pavez",
+    "rut": "18.087.465-8",
+    "phone": "+56 9 6197 2397",
+    "email": "vicente.gomez98@icloud.com",
+    "commune": "Rancagua",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 8,
+    "totalSpent": 132856,
+    "avgTicket": 16607,
+    "loyaltyPoints": 1329,
+    "lastDaysAgo": 15,
+    "favoriteProducts": [
+      {
+        "sku": "AND2-02",
+        "name": "ANDINA 2LT RETORNABLE COCA COLA ZERO",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "CCU600-05",
+        "name": "CCU 600ML DESECHABLE LIMON SODA",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND3DES-04",
+        "name": "ANDINA 3LT DESECHABLE SPRITE",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-099",
+    "name": "Daniela Araya Guzmán",
+    "rut": "18.131.760-4",
+    "phone": "+56 9 9498 1255",
+    "email": "daniela.araya99@outlook.cl",
+    "commune": "Rancagua",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 11,
+    "totalSpent": 226395,
+    "avgTicket": 20581,
+    "loyaltyPoints": 2264,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-02",
+        "name": "SCORE 473ML FRUIT PUNSH",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-06",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-100",
+    "name": "Patricio Pavez Medina",
+    "rut": "18.184.983-5",
+    "phone": "+56 9 9782 5116",
+    "email": "patricio.pavez100@icloud.com",
+    "commune": "Providencia",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 143589,
+    "avgTicket": 47863,
+    "loyaltyPoints": 1436,
+    "lastDaysAgo": 17,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-11",
+        "name": "WATTS 1.5LT DESECHABLE MARACUYA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-10",
+        "name": "WATTS 1.5LT DESECHABLE MANGO ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASC-03",
+        "name": "AGUA MAS 600ML X12 UNID PERA SIN GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-101",
+    "name": "Álvaro Carrasco Figueroa",
+    "rut": "18.250.790-3",
+    "phone": "+56 9 5525 3160",
+    "email": "alvaro.carrasco101@miempresa.cl",
+    "commune": "Santiago Centro",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 7,
+    "totalSpent": 63433,
+    "avgTicket": 9062,
+    "loyaltyPoints": 634,
+    "lastDaysAgo": 21,
+    "favoriteProducts": [
+      {
+        "sku": "AND15DES-01",
+        "name": "ANDINA 1.5LT DESECHABLE COCA COLA",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND400-04",
+        "name": "ANDINA DEL VALLE 400ML TUTIFRUTILLA",
+        "price": 5040,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-102",
+    "name": "Patricio Martínez Mena",
+    "rut": "18.307.415-6",
+    "phone": "+56 9 7368 7275",
+    "email": "patricio.martinez102@yahoo.com",
+    "commune": "Santiago Centro",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 12,
+    "totalSpent": 128860,
+    "avgTicket": 10738,
+    "loyaltyPoints": 1289,
+    "lastDaysAgo": 6,
+    "favoriteProducts": [
+      {
+        "sku": "CATUNSG16-03",
+        "name": "CACHANTUN 1.6 LT DESECHABLE STRONG GAS",
+        "price": 5520,
+        "brand": "Licores"
+      },
+      {
+        "sku": "CCU600-04",
+        "name": "CCU 600ML DESECHABLE BILZ",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND3DES-02",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-103",
+    "name": "Cristóbal González González",
+    "rut": "18.372.801-6",
+    "phone": "+56 9 7911 4455",
+    "email": "cristobal.gonzalez103@icloud.com",
+    "commune": "San Miguel",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 7,
+    "totalSpent": 142582,
+    "avgTicket": 20369,
+    "loyaltyPoints": 1426,
+    "lastDaysAgo": 25,
+    "favoriteProducts": [
+      {
+        "sku": "AND2-02",
+        "name": "ANDINA 2LT RETORNABLE COCA COLA ZERO",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "ICE275-02",
+        "name": "COCTEL CAPEL ICE 275 ML X 24 MOJITO",
+        "price": 19000,
+        "brand": "Licores"
+      },
+      {
+        "sku": "L25-08",
+        "name": "CCU 2.5 LT RETORNABLE CRUSH",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-104",
+    "name": "Macarena Salas Mena",
+    "rut": "18.441.154-7",
+    "phone": "+56 9 5248 8465",
+    "email": "macarena.salas104@yahoo.com",
+    "commune": "Valparaíso",
+    "segment": "Ocasional",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 205540,
+    "avgTicket": 68513,
+    "loyaltyPoints": 2055,
+    "lastDaysAgo": 19,
+    "favoriteProducts": [
+      {
+        "sku": "AND400-02",
+        "name": "ANDINA DEL VALLE 400ML NARANJA",
+        "price": 5040,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "BOMB200-02",
+        "name": "BOMBILLIN 200CC X24 PIÑA",
+        "price": 6480,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-105",
+    "name": "Martina Muñoz López",
+    "rut": "18.489.369-K",
+    "phone": "+56 9 5289 3271",
+    "email": "martina.munoz105@icloud.com",
+    "commune": "Vitacura",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 10,
+    "totalSpent": 92269,
+    "avgTicket": 9227,
+    "loyaltyPoints": 923,
+    "lastDaysAgo": 28,
+    "favoriteProducts": [
+      {
+        "sku": "KAPOF-02",
+        "name": "KAPO X24 UNID MANZANA",
+        "price": 5800,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "CCU125DES-03",
+        "name": "CCU 1.25 DESECHABLE BILZ",
+        "price": 5760,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MONSO6-03",
+        "name": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-106",
+    "name": "Catalina Castro Silva",
+    "rut": "18.526.361-4",
+    "phone": "+56 9 5717 5273",
+    "email": "catalina.castro106@icloud.com",
+    "commune": "La Serena",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 5,
+    "totalSpent": 187603,
+    "avgTicket": 37521,
+    "loyaltyPoints": 1876,
+    "lastDaysAgo": 19,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-07",
+        "name": "MONSTER 473ML X6 UNID. RIPPER",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-05",
+        "name": "SCORE 473ML BUBLE GUM",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-107",
+    "name": "Eduardo Fuentes Campos",
+    "rut": "18.586.793-5",
+    "phone": "+56 9 9374 5559",
+    "email": "eduardo.fuentes107@yahoo.com",
+    "commune": "Temuco",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 6,
+    "totalSpent": 224201,
+    "avgTicket": 37367,
+    "loyaltyPoints": 2242,
+    "lastDaysAgo": 18,
+    "favoriteProducts": [
+      {
+        "sku": "L25-08",
+        "name": "CCU 2.5 LT RETORNABLE CRUSH",
+        "price": 9498,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-11",
+        "name": "WATTS 1.5LT DESECHABLE MARACUYA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L25-07",
+        "name": "CCU 2.5 LT RETORNABLE GINGER",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-108",
+    "name": "Gonzalo Gómez Pavez",
+    "rut": "18.665.480-3",
+    "phone": "+56 9 5371 3647",
+    "email": "gonzalo.gomez108@miempresa.cl",
+    "commune": "Macul",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 12,
+    "totalSpent": 111608,
+    "avgTicket": 9301,
+    "loyaltyPoints": 1116,
+    "lastDaysAgo": 27,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-02",
+        "name": "SCORE 473ML FRUIT PUNSH",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-03",
+        "name": "SCORE WATER  ALOE VERA",
+        "price": 100,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-109",
+    "name": "Gabriel González Díaz",
+    "rut": "18.704.020-5",
+    "phone": "+56 9 6343 9369",
+    "email": "gabriel.gonzalez109@outlook.cl",
+    "commune": "La Reina",
+    "segment": "Ocasional",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 223382,
+    "avgTicket": 74461,
+    "loyaltyPoints": 2234,
+    "lastDaysAgo": 7,
+    "favoriteProducts": [
+      {
+        "sku": "BEN3-01",
+        "name": "BENECDITINO 3LT CON GAS",
+        "price": 6900,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L3-06",
+        "name": "CCU 3LT DESECHABLE PEPSI ZERO",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "LATAK6-07",
+        "name": "LATA CCU X 6 UNIDAD. GINGER",
+        "price": 3780,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-110",
+    "name": "Gabriel Gómez Pizarro",
+    "rut": "18.776.413-0",
+    "phone": "+56 9 8583 7207",
+    "email": "gabriel.gomez110@yahoo.com",
+    "commune": "Ñuñoa",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 11,
+    "totalSpent": 107627,
+    "avgTicket": 9784,
+    "loyaltyPoints": 1076,
+    "lastDaysAgo": 8,
+    "favoriteProducts": [
+      {
+        "sku": "AND3-01",
+        "name": "ANDINA 3LT RETORNABLE COCA COLA",
+        "price": 12642,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "EXPRB-06",
+        "name": "EXPRESS CCU PAP",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ENER250-01",
+        "name": "ENERGY DRINK 250ML ORIGINAL",
+        "price": 13000,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-111",
+    "name": "Sofía Vega Morales",
+    "rut": "18.817.431-0",
+    "phone": "+56 9 7564 1416",
+    "email": "sofia.vega111@miempresa.cl",
+    "commune": "Puente Alto",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 8,
+    "totalSpent": 274285,
+    "avgTicket": 34286,
+    "loyaltyPoints": 2743,
+    "lastDaysAgo": 18,
+    "favoriteProducts": [
+      {
+        "sku": "L125-02",
+        "name": "CCU 1.25LT RETORNABLE BILZ",
+        "price": 12990,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND15DES-01",
+        "name": "ANDINA 1.5LT DESECHABLE COCA COLA",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND591-01",
+        "name": "ANDINA 591ML DESECHABLE COCA COLA",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-112",
+    "name": "Martín Pavez López",
+    "rut": "18.889.476-3",
+    "phone": "+56 9 9232 9119",
+    "email": "martin.pavez112@icloud.com",
+    "commune": "La Reina",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 4,
+    "totalSpent": 229651,
+    "avgTicket": 57413,
+    "loyaltyPoints": 2297,
+    "lastDaysAgo": 21,
+    "favoriteProducts": [
+      {
+        "sku": "L3-01",
+        "name": "CCU 3LT DESECHABLE ´PAP",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND591-03",
+        "name": "ANDINA 591ML DESECHABLE FANTA",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "CATUNSG16-01",
+        "name": "CACHANTUN 1.6 LT DESECHABLE CON GAS",
+        "price": 5520,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-113",
+    "name": "Rodrigo López Rojas",
+    "rut": "18.940.933-8",
+    "phone": "+56 9 5177 3228",
+    "email": "rodrigo.lopez113@gmail.com",
+    "commune": "San Miguel",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 6,
+    "totalSpent": 177912,
+    "avgTicket": 29652,
+    "loyaltyPoints": 1779,
+    "lastDaysAgo": 29,
+    "favoriteProducts": [
+      {
+        "sku": "AND125-05",
+        "name": "COCA COLA 125 RETORNABLE INCA COLA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "WATTSD-06",
+        "name": "WATTS 1.5LT DESECHABLE PIÑA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L3-05",
+        "name": "CCU 3LT DESECHABLE PEPSI",
+        "price": 12080,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-114",
+    "name": "Romina Fuentes Vega",
+    "rut": "18.989.296-9",
+    "phone": "+56 9 6440 9711",
+    "email": "romina.fuentes114@gmail.com",
+    "commune": "La Serena",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 5,
+    "totalSpent": 125226,
+    "avgTicket": 25045,
+    "loyaltyPoints": 1252,
+    "lastDaysAgo": 22,
+    "favoriteProducts": [
+      {
+        "sku": "RB355-01",
+        "name": "RED BULL 355CC X 12 UNIDADES ORIGINAL",
+        "price": 20760,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "WATTSD-03",
+        "name": "WATTS 1.5LT DESECHABLE PIÑA",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "L25-03",
+        "name": "CCU 2.5 LT RETORNABLE KEM",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-115",
+    "name": "Valentina Morales Guzmán",
+    "rut": "19.063.266-0",
+    "phone": "+56 9 7553 6663",
+    "email": "valentina.morales115@outlook.cl",
+    "commune": "Las Condes",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 6,
+    "totalSpent": 207811,
+    "avgTicket": 34635,
+    "loyaltyPoints": 2078,
+    "lastDaysAgo": 12,
+    "favoriteProducts": [
+      {
+        "sku": "L2-05",
+        "name": "CCU 2LT RETORNABLE PEPSI",
+        "price": 13545,
+        "brand": "CCU"
+      },
+      {
+        "sku": "BEN3-01",
+        "name": "BENECDITINO 3LT CON GAS",
+        "price": 6900,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND3DES-03",
+        "name": "ANDINA 3LT DESECHABLE FANTA",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-116",
+    "name": "Agustina Martínez Fuentes",
+    "rut": "19.136.766-9",
+    "phone": "+56 9 8204 3801",
+    "email": "agustina.martinez116@yahoo.com",
+    "commune": "Puente Alto",
+    "segment": "Ocasional",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 5,
+    "totalSpent": 66770,
+    "avgTicket": 13354,
+    "loyaltyPoints": 668,
+    "lastDaysAgo": 9,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-05",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-117",
+    "name": "Patricio Araya Figueroa",
+    "rut": "19.172.919-6",
+    "phone": "+56 9 5245 8481",
+    "email": "patricio.araya117@yahoo.com",
+    "commune": "La Reina",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 11,
+    "totalSpent": 146084,
+    "avgTicket": 13280,
+    "loyaltyPoints": 1461,
+    "lastDaysAgo": 17,
+    "favoriteProducts": [
+      {
+        "sku": "L3-02",
+        "name": "CCU 3LT DESECHABLE BILZ",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CATUNSG16-03",
+        "name": "CACHANTUN 1.6 LT DESECHABLE STRONG GAS",
+        "price": 5520,
+        "brand": "Licores"
+      },
+      {
+        "sku": "MASP-01",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE UVA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-118",
+    "name": "Javiera Carrasco Salas",
+    "rut": "19.214.850-2",
+    "phone": "+56 9 8951 8394",
+    "email": "javiera.carrasco118@icloud.com",
+    "commune": "Antofagasta",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 239757,
+    "avgTicket": 79919,
+    "loyaltyPoints": 2398,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-05",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE MANGO MARACUYA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "MASP-07",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE FRUTOS DEL BOSUQE CON GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "AND125-01",
+        "name": "COCA COLA 125 RETORNABLE COCA COLA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-119",
+    "name": "Maite Reyes Figueroa",
+    "rut": "19.280.075-7",
+    "phone": "+56 9 7303 1782",
+    "email": "maite.reyes119@yahoo.com",
+    "commune": "Macul",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 6,
+    "totalSpent": 217795,
+    "avgTicket": 36299,
+    "loyaltyPoints": 2178,
+    "lastDaysAgo": 13,
+    "favoriteProducts": [
+      {
+        "sku": "CATUNSG25-02",
+        "name": "CACHANTUN 2.5LT DESECHABLE SIN GAS",
+        "price": 6540,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "EXPRB-04",
+        "name": "EXPRESS CCU BILZ",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CATUNSG5-03",
+        "name": "CACHANTUN 500ML STRONG GAS",
+        "price": 4000,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-120",
+    "name": "Esteban Silva Soto",
+    "rut": "19.359.273-2",
+    "phone": "+56 9 6389 1954",
+    "email": "esteban.silva120@outlook.cl",
+    "commune": "San Miguel",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 12,
+    "totalSpent": 181443,
+    "avgTicket": 15120,
+    "loyaltyPoints": 1814,
+    "lastDaysAgo": 32,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-02",
+        "name": "WATTS 1.5LT DESECHABLE NARANJA",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SCOREG-06",
+        "name": "SCORE 473ML ORIGINAL",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-08",
+        "name": "SCORE 473ML RADICAL WHILE",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-121",
+    "name": "Constanza Torres Navarro",
+    "rut": "19.414.053-3",
+    "phone": "+56 9 5762 4667",
+    "email": "constanza.torres121@icloud.com",
+    "commune": "La Reina",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 3,
+    "totalSpent": 51488,
+    "avgTicket": 17163,
+    "loyaltyPoints": 515,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-07",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE FRUTOS DEL BOSUQE CON GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "CATUNSG16-02",
+        "name": "CACHANTUN 1.6 LT DESECHABLE SIN GAS",
+        "price": 5520,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "CATUNSG16-01",
+        "name": "CACHANTUN 1.6 LT DESECHABLE CON GAS",
+        "price": 5520,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-122",
+    "name": "Camila Bravo Silva",
+    "rut": "19.459.684-7",
+    "phone": "+56 9 5211 9745",
+    "email": "camila.bravo122@outlook.cl",
+    "commune": "La Serena",
+    "segment": "Ocasional",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 4,
+    "totalSpent": 79616,
+    "avgTicket": 19904,
+    "loyaltyPoints": 796,
+    "lastDaysAgo": 11,
+    "favoriteProducts": [
+      {
+        "sku": "CATUNSG16-02",
+        "name": "CACHANTUN 1.6 LT DESECHABLE SIN GAS",
+        "price": 5520,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "L125-02",
+        "name": "CCU 1.25LT RETORNABLE BILZ",
+        "price": 12990,
+        "brand": "CCU"
+      },
+      {
+        "sku": "LATAC-01",
+        "name": "ANDINA LATA 350ML 6 UNID. COCA COLA",
+        "price": 4428,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-123",
+    "name": "Carla Herrera Díaz",
+    "rut": "19.506.938-7",
+    "phone": "+56 9 8366 3643",
+    "email": "carla.herrera123@miempresa.cl",
+    "commune": "Concepción",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 4,
+    "totalSpent": 211236,
+    "avgTicket": 52809,
+    "loyaltyPoints": 2112,
+    "lastDaysAgo": 16,
+    "favoriteProducts": [
+      {
+        "sku": "EXPRB-04",
+        "name": "EXPRESS CCU BILZ",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SX-01",
+        "name": "SUEROX 630ML SURTIDO SURTIDO",
+        "price": 17880,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND2-01",
+        "name": "ANDINA 2LT RETORNABLE COCA COLA",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-124",
+    "name": "Catalina Vásquez Morales",
+    "rut": "19.562.444-5",
+    "phone": "+56 9 5204 2037",
+    "email": "catalina.vasquez124@icloud.com",
+    "commune": "Antofagasta",
+    "segment": "Ocasional",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 9,
+    "totalSpent": 121029,
+    "avgTicket": 13448,
+    "loyaltyPoints": 1210,
+    "lastDaysAgo": 16,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-04",
+        "name": "CCU 600ML DESECHABLE BILZ",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "EXPRB-02",
+        "name": "EXPRESS CCU PESI ZERO",
+        "price": 11200,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-125",
+    "name": "Joaquín Vargas Bustos",
+    "rut": "19.615.725-5",
+    "phone": "+56 9 5675 5772",
+    "email": "joaquin.vargas125@outlook.cl",
+    "commune": "Macul",
+    "segment": "Ocasional",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 5,
+    "totalSpent": 46662,
+    "avgTicket": 9332,
+    "loyaltyPoints": 467,
+    "lastDaysAgo": 24,
+    "favoriteProducts": [
+      {
+        "sku": "AND2-04",
+        "name": "ANDINA 2LT RETORNABLE SPRITE",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND125-01",
+        "name": "COCA COLA 125 RETORNABLE COCA COLA",
+        "price": 10250,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L125-01",
+        "name": "CCU 1.25LT RETORNABLE ´PAP",
+        "price": 12990,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-126",
+    "name": "Paula Araya Medina",
+    "rut": "19.672.916-K",
+    "phone": "+56 9 8385 2395",
+    "email": "paula.araya126@outlook.cl",
+    "commune": "Vitacura",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 18,
+    "totalSpent": 1107936,
+    "avgTicket": 61552,
+    "loyaltyPoints": 11079,
+    "lastDaysAgo": 62,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-04",
+        "name": "SCORE 473ML MOJITO",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SCOREG-06",
+        "name": "SCORE 473ML ORIGINAL",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-01",
+        "name": "MONSTER 473ML X6 UNID. MANGO LOCO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-127",
+    "name": "Mauricio Reyes Araya",
+    "rut": "19.745.890-9",
+    "phone": "+56 9 7145 6677",
+    "email": "mauricio.reyes127@miempresa.cl",
+    "commune": "Vitacura",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 20,
+    "totalSpent": 521461,
+    "avgTicket": 26073,
+    "loyaltyPoints": 5215,
+    "lastDaysAgo": 57,
+    "favoriteProducts": [
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "nan-02",
+        "name": "SCORE WATER  SIN GAS",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "MONSO6-03",
+        "name": "MONSTER 473ML X6 UNID. ZERO ULTRA",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-128",
+    "name": "Tomás Garrido Vásquez",
+    "rut": "19.816.357-0",
+    "phone": "+56 9 8639 6970",
+    "email": "tomas.garrido128@icloud.com",
+    "commune": "Maipú",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 25,
+    "totalSpent": 467785,
+    "avgTicket": 18711,
+    "loyaltyPoints": 4678,
+    "lastDaysAgo": 78,
+    "favoriteProducts": [
+      {
+        "sku": "nan-02",
+        "name": "ALOE VERA 1.5ML X CAJA 12 OYE PIÑA",
+        "price": 100,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "JC2-02",
+        "name": "JUGO CYRO 2LT NARANJA",
+        "price": 4250,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "ANDVA15-02",
+        "name": "ANDINA DEL VALLE DESECHABLE 1.5 TUTIFRUTILLA",
+        "price": 6540,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-129",
+    "name": "Constanza Gómez Pavez",
+    "rut": "19.883.336-3",
+    "phone": "+56 9 8078 3070",
+    "email": "constanza.gomez129@miempresa.cl",
+    "commune": "Temuco",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 23,
+    "totalSpent": 659024,
+    "avgTicket": 28653,
+    "loyaltyPoints": 6590,
+    "lastDaysAgo": 78,
+    "favoriteProducts": [
+      {
+        "sku": "LIPT15-03",
+        "name": "TE LIPTON 1.5 LT DESECHABLE FRAMBUESA",
+        "price": 11526,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CCU600-03",
+        "name": "CCU 600ML DESECHABLE KEM",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-05",
+        "name": "WATTS 1.5LT DESECHABLE NARANJA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-130",
+    "name": "Paula Gómez Pavez",
+    "rut": "19.922.519-7",
+    "phone": "+56 9 5555 5521",
+    "email": "paula.gomez130@gmail.com",
+    "commune": "Macul",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 41,
+    "totalSpent": 813243,
+    "avgTicket": 19835,
+    "loyaltyPoints": 8132,
+    "lastDaysAgo": 46,
+    "favoriteProducts": [
+      {
+        "sku": "LATAK6-03",
+        "name": "LATA CCU X 6 UNIDAD. KEM",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "CCU600-04",
+        "name": "CCU 600ML DESECHABLE BILZ",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "LATAK6-04",
+        "name": "LATA CCU X 6 UNIDAD. LIMON",
+        "price": 3780,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-131",
+    "name": "Tomás Morales Pizarro",
+    "rut": "19.991.209-7",
+    "phone": "+56 9 7889 1134",
+    "email": "tomas.morales131@miempresa.cl",
+    "commune": "Temuco",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 38,
+    "totalSpent": 798468,
+    "avgTicket": 21012,
+    "loyaltyPoints": 7985,
+    "lastDaysAgo": 52,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-03",
+        "name": "WATTS 1.5LT DESECHABLE PIÑA",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND2-04",
+        "name": "ANDINA 2LT RETORNABLE SPRITE",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L25-06",
+        "name": "CCU 2.5 LT RETORNABLE PEPSI ZERO",
+        "price": 9498,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-132",
+    "name": "Isidora Cortés González",
+    "rut": "20.053.471-9",
+    "phone": "+56 9 5973 6135",
+    "email": "isidora.cortes132@outlook.cl",
+    "commune": "Antofagasta",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 47,
+    "totalSpent": 467963,
+    "avgTicket": 9957,
+    "loyaltyPoints": 4680,
+    "lastDaysAgo": 68,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-05",
+        "name": "WATTS 1.5LT DESECHABLE NARANJA ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SCOREG-01",
+        "name": "SCORE 473ML GORILLA",
+        "price": 19680,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND15DES-04",
+        "name": "ANDINA 1.5LT DESECHABLE SPRITE",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-133",
+    "name": "Esteban Martínez Bravo",
+    "rut": "20.118.896-2",
+    "phone": "+56 9 6017 4647",
+    "email": "esteban.martinez133@outlook.cl",
+    "commune": "Providencia",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 18,
+    "totalSpent": 1005976,
+    "avgTicket": 55888,
+    "loyaltyPoints": 10060,
+    "lastDaysAgo": 48,
+    "favoriteProducts": [
+      {
+        "sku": "WATTSD-14",
+        "name": "WATTS 1.5LT DESECHABLE TUTIARANDANO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ENER250-01",
+        "name": "ENERGY DRINK 250ML ORIGINAL",
+        "price": 13000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L125-03",
+        "name": "CCU 1.25LT RETORNABLE KEM",
+        "price": 12990,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-134",
+    "name": "Lucas Campos Cortés",
+    "rut": "20.173.937-3",
+    "phone": "+56 9 6240 6853",
+    "email": "lucas.campos134@yahoo.com",
+    "commune": "Maipú",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Bebidas Energéticas",
+    "favoriteBrand": "Score Energy",
+    "archetype": "Consumidor Impulso / Conveniencia (On-The-Go)",
+    "purchasesCount": 45,
+    "totalSpent": 790367,
+    "avgTicket": 17564,
+    "loyaltyPoints": 7904,
+    "lastDaysAgo": 88,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "MONSO6-04",
+        "name": "MONSTER 473ML X6 UNID. ULTRA PARADISE",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-135",
+    "name": "Andrés Vega Herrera",
+    "rut": "20.245.847-5",
+    "phone": "+56 9 6022 6717",
+    "email": "andres.vega135@miempresa.cl",
+    "commune": "La Reina",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 41,
+    "totalSpent": 991274,
+    "avgTicket": 24177,
+    "loyaltyPoints": 9913,
+    "lastDaysAgo": 68,
+    "favoriteProducts": [
+      {
+        "sku": "ENERGY-03",
+        "name": "ENERGY DRYNK 500ML FRUTOS TROPICALES",
+        "price": 18000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "L125-04",
+        "name": "CCU 1.25LT RETORNABLE LIMON",
+        "price": 12990,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-01",
+        "name": "WATTS 1.5LT DESECHABLE DURAZNO",
+        "price": 9120,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-136",
+    "name": "Sofía Carrasco Medina",
+    "rut": "20.294.311-K",
+    "phone": "+56 9 6338 6247",
+    "email": "sofia.carrasco136@yahoo.com",
+    "commune": "La Serena",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 28,
+    "totalSpent": 912520,
+    "avgTicket": 32590,
+    "loyaltyPoints": 9125,
+    "lastDaysAgo": 52,
+    "favoriteProducts": [
+      {
+        "sku": "MINIC-02",
+        "name": "LATA MINI 200ML 6 UNIDAD COCA COLA ZERO",
+        "price": 3330,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND3DES-02",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA ZERO",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "CATUNSG5-03",
+        "name": "CACHANTUN 500ML STRONG GAS",
+        "price": 4000,
+        "brand": "Licores"
+      }
+    ]
+  },
+  {
+    "id": "CLI-137",
+    "name": "Belén Pizarro López",
+    "rut": "20.355.514-8",
+    "phone": "+56 9 9961 4972",
+    "email": "belen.pizarro137@outlook.cl",
+    "commune": "Concepción",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 34,
+    "totalSpent": 643635,
+    "avgTicket": 18930,
+    "loyaltyPoints": 6436,
+    "lastDaysAgo": 79,
+    "favoriteProducts": [
+      {
+        "sku": "CATUNSG16-01",
+        "name": "CACHANTUN 1.6 LT DESECHABLE CON GAS",
+        "price": 5520,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "MASP-08",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE LIMONADA FRAMBUESA",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "CATUNSG5-01",
+        "name": "CACHANTUN 500ML CON GAS",
+        "price": 4000,
+        "brand": "Cachantún"
+      }
+    ]
+  },
+  {
+    "id": "CLI-138",
+    "name": "Maximiliano Contreras Bravo",
+    "rut": "20.397.183-4",
+    "phone": "+56 9 9734 6396",
+    "email": "maximiliano.contreras138@miempresa.cl",
+    "commune": "Vitacura",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 44,
+    "totalSpent": 651678,
+    "avgTicket": 14811,
+    "loyaltyPoints": 6517,
+    "lastDaysAgo": 49,
+    "favoriteProducts": [
+      {
+        "sku": "LIPT15-01",
+        "name": "TE LIPTON 1.5 LT DESECHABLE LIMON",
+        "price": 11526,
+        "brand": "CCU"
+      },
+      {
+        "sku": "AND400-01",
+        "name": "ANDINA DEL VALLE 400ML DURAZNO",
+        "price": 5040,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "FR500-05",
+        "name": "Fruna 500ml LIMON SODA",
+        "price": 3590,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-139",
+    "name": "Andrés Morales Castro",
+    "rut": "20.461.262-5",
+    "phone": "+56 9 5894 6061",
+    "email": "andres.morales139@gmail.com",
+    "commune": "San Miguel",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 31,
+    "totalSpent": 630657,
+    "avgTicket": 20344,
+    "loyaltyPoints": 6307,
+    "lastDaysAgo": 82,
+    "favoriteProducts": [
+      {
+        "sku": "MONSO6-06",
+        "name": "MONSTER 473ML X6 UNID. ORIGINAL ZERO",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "FR500-04",
+        "name": "Fruna 500ml NARANJA",
+        "price": 3590,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "SOPA-04",
+        "name": "SOPA MOLINOVA 94G X CAJA 12 CAMARON",
+        "price": 9000,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-140",
+    "name": "Diego Valenzuela Figueroa",
+    "rut": "20.540.585-2",
+    "phone": "+56 9 9685 1095",
+    "email": "diego.valenzuela140@miempresa.cl",
+    "commune": "Macul",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 45,
+    "totalSpent": 475337,
+    "avgTicket": 10563,
+    "loyaltyPoints": 4753,
+    "lastDaysAgo": 88,
+    "favoriteProducts": [
+      {
+        "sku": "AND15DES-04",
+        "name": "ANDINA 1.5LT DESECHABLE SPRITE",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "L25-05",
+        "name": "CCU 2.5 LT RETORNABLE PEPSI",
+        "price": 9498,
+        "brand": "CCU"
+      },
+      {
+        "sku": "KFE-01",
+        "name": "CAFE HELADO NESCAFE X 6 UNID. LATE",
+        "price": 9300,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-141",
+    "name": "Vicente Cortés Vargas",
+    "rut": "20.600.150-K",
+    "phone": "+56 9 7369 8187",
+    "email": "vicente.cortes141@gmail.com",
+    "commune": "La Serena",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 36,
+    "totalSpent": 803066,
+    "avgTicket": 22307,
+    "loyaltyPoints": 8031,
+    "lastDaysAgo": 76,
+    "favoriteProducts": [
+      {
+        "sku": "KFE-02",
+        "name": "CAFE HELADO NESCAFE X 6 UNID. MOCKA",
+        "price": 9300,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "RB355-01",
+        "name": "RED BULL 355CC X 12 UNIDADES ORIGINAL",
+        "price": 20760,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "AND15DES-04",
+        "name": "ANDINA 1.5LT DESECHABLE SPRITE",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-142",
+    "name": "Maximiliano Herrera Bravo",
+    "rut": "20.664.153-3",
+    "phone": "+56 9 6374 8652",
+    "email": "maximiliano.herrera142@miempresa.cl",
+    "commune": "San Miguel",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 36,
+    "totalSpent": 566347,
+    "avgTicket": 15732,
+    "loyaltyPoints": 5663,
+    "lastDaysAgo": 54,
+    "favoriteProducts": [
+      {
+        "sku": "AND15DES-04",
+        "name": "ANDINA 1.5LT DESECHABLE SPRITE",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "WATTSD-13",
+        "name": "WATTS 1.5LT DESECHABLE TUTIKIWI",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MONSO6-02",
+        "name": "MONSTER 473ML X6 UNID. PIPERLINE PUNSH",
+        "price": 8238,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-143",
+    "name": "Álvaro Mena Martínez",
+    "rut": "20.718.927-8",
+    "phone": "+56 9 6425 3193",
+    "email": "alvaro.mena143@yahoo.com",
+    "commune": "Maipú",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 39,
+    "totalSpent": 638095,
+    "avgTicket": 16361,
+    "loyaltyPoints": 6381,
+    "lastDaysAgo": 58,
+    "favoriteProducts": [
+      {
+        "sku": "L3-02",
+        "name": "CCU 3LT DESECHABLE BILZ",
+        "price": 12080,
+        "brand": "CCU"
+      },
+      {
+        "sku": "MASP-01",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE UVA SIN GAS",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "AND3DES-01",
+        "name": "ANDINA 3LT DESECHABLE COCA COLA",
+        "price": 14850,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-144",
+    "name": "Isidora Pizarro Bravo",
+    "rut": "20.766.177-5",
+    "phone": "+56 9 6523 8593",
+    "email": "isidora.pizarro144@miempresa.cl",
+    "commune": "Valparaíso",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Cervezas & Licores",
+    "favoriteBrand": "CCU / Mistral",
+    "archetype": "Consumidor Social & Nocturno (After-Office / Finde)",
+    "purchasesCount": 47,
+    "totalSpent": 438933,
+    "avgTicket": 9339,
+    "loyaltyPoints": 4389,
+    "lastDaysAgo": 54,
+    "favoriteProducts": [
+      {
+        "sku": "CCU600-01",
+        "name": "CCU 600ML DESECHABLE PEPSI",
+        "price": 10200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "WATTSD-14",
+        "name": "WATTS 1.5LT DESECHABLE TUTIARANDANO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SCOREG-07",
+        "name": "SCORE 473ML WATER MELON",
+        "price": 19680,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-145",
+    "name": "Agustina Salas Soto",
+    "rut": "20.813.488-4",
+    "phone": "+56 9 9304 9183",
+    "email": "agustina.salas145@icloud.com",
+    "commune": "Vitacura",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Snacks & Golosinas",
+    "favoriteBrand": "Evercrisp / Nestlé",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 19,
+    "totalSpent": 717169,
+    "avgTicket": 37746,
+    "loyaltyPoints": 7172,
+    "lastDaysAgo": 69,
+    "favoriteProducts": [
+      {
+        "sku": "MASC-08",
+        "name": "AGUA MAS 600ML X12 UNID LIMONADA FRAMBUESA",
+        "price": 10516,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "MASC-06",
+        "name": "AGUA MAS 600ML X12 UNID CITRUS CON GAS",
+        "price": 10516,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "LATAK6-09",
+        "name": "LATA CCU X 6 UNIDAD. SEVEN UP",
+        "price": 3780,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-146",
+    "name": "Vicente Pizarro Vega",
+    "rut": "20.876.761-5",
+    "phone": "+56 9 6382 9672",
+    "email": "vicente.pizarro146@gmail.com",
+    "commune": "Temuco",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 19,
+    "totalSpent": 938175,
+    "avgTicket": 49378,
+    "loyaltyPoints": 9382,
+    "lastDaysAgo": 86,
+    "favoriteProducts": [
+      {
+        "sku": "LATAK6-03",
+        "name": "LATA CCU X 6 UNIDAD. KEM",
+        "price": 3780,
+        "brand": "CCU"
+      },
+      {
+        "sku": "EXPRB-06",
+        "name": "EXPRESS CCU PAP",
+        "price": 11200,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ALOEO-07",
+        "name": "ALOE VERA 500ML X CAJA 24 OYE COCO",
+        "price": 17952,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-147",
+    "name": "Francisca Guzmán Sepúlveda",
+    "rut": "20.951.861-9",
+    "phone": "+56 9 6250 3979",
+    "email": "francisca.guzman147@outlook.cl",
+    "commune": "La Florida",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Gaseosas & Refrescos",
+    "favoriteBrand": "Coca-Cola Andina",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 47,
+    "totalSpent": 996652,
+    "avgTicket": 21205,
+    "loyaltyPoints": 9967,
+    "lastDaysAgo": 71,
+    "favoriteProducts": [
+      {
+        "sku": "AND15DES-02",
+        "name": "ANDINA 1.5LT DESECHABLE COCA COLA ZERO",
+        "price": 9888,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND591-02",
+        "name": "ANDINA 591ML DESECHABLE COCA COLA ZERO",
+        "price": 5760,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "AND2-01",
+        "name": "ANDINA 2LT RETORNABLE COCA COLA",
+        "price": 11880,
+        "brand": "Coca-Cola"
+      }
+    ]
+  },
+  {
+    "id": "CLI-148",
+    "name": "Monserrat Figueroa Mena",
+    "rut": "21.007.924-6",
+    "phone": "+56 9 7587 1605",
+    "email": "monserrat.figueroa148@gmail.com",
+    "commune": "Puente Alto",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 33,
+    "totalSpent": 1055162,
+    "avgTicket": 31975,
+    "loyaltyPoints": 10552,
+    "lastDaysAgo": 63,
+    "favoriteProducts": [
+      {
+        "sku": "L25-03",
+        "name": "CCU 2.5 LT RETORNABLE KEM",
+        "price": 9498,
+        "brand": "CCU"
+      },
+      {
+        "sku": "ENER250-02",
+        "name": "ENERGY DRINK 250ML SANDIA",
+        "price": 13000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "LIPT15-02",
+        "name": "TE LIPTON 1.5 LT DESECHABLE DURAZNO",
+        "price": 11526,
+        "brand": "CCU"
+      }
+    ]
+  },
+  {
+    "id": "CLI-149",
+    "name": "Esteban Vega Pavez",
+    "rut": "21.043.011-3",
+    "phone": "+56 9 8273 8480",
+    "email": "esteban.vega149@yahoo.com",
+    "commune": "Ñuñoa",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 32,
+    "totalSpent": 919212,
+    "avgTicket": 28725,
+    "loyaltyPoints": 9192,
+    "lastDaysAgo": 88,
+    "favoriteProducts": [
+      {
+        "sku": "MASP-08",
+        "name": "CACHANTUN MAS 1.6 LT DESECHABLE LIMONADA FRAMBUESA",
+        "price": 7521,
+        "brand": "Cachantún"
+      },
+      {
+        "sku": "WATTSD-10",
+        "name": "WATTS 1.5LT DESECHABLE MANGO ZERO",
+        "price": 9120,
+        "brand": "CCU"
+      },
+      {
+        "sku": "SX-01",
+        "name": "SUEROX 630ML SURTIDO SURTIDO",
+        "price": 17880,
+        "brand": "Score Energy"
+      }
+    ]
+  },
+  {
+    "id": "CLI-150",
+    "name": "Maite Carrasco Pérez",
+    "rut": "21.097.111-4",
+    "phone": "+56 9 9081 2418",
+    "email": "maite.carrasco150@gmail.com",
+    "commune": "Macul",
+    "segment": "En Riesgo",
+    "favoriteCategory": "Abarrotes & Despensa",
+    "favoriteBrand": "Iansa / Lucchetti",
+    "archetype": "Consumidor Familiar & Hogar",
+    "purchasesCount": 41,
+    "totalSpent": 441725,
+    "avgTicket": 10774,
+    "loyaltyPoints": 4417,
+    "lastDaysAgo": 69,
+    "favoriteProducts": [
+      {
+        "sku": "ENER250-02",
+        "name": "ENERGY DRINK 250ML SANDIA",
+        "price": 13000,
+        "brand": "Score Energy"
+      },
+      {
+        "sku": "ANDVA15-03",
+        "name": "ANDINA DEL VALLE DESECHABLE 1.5 NARANJA",
+        "price": 6540,
+        "brand": "Coca-Cola"
+      },
+      {
+        "sku": "FR2-03",
+        "name": "Fruna 2.0 LT PAPAYA",
+        "price": 3490,
+        "brand": "Score Energy"
+      }
+    ]
+  }
+]
