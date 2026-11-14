@@ -14,7 +14,8 @@ import {
   ShieldCheck, 
   ChevronDown,
   Layers,
-  Palette
+  Palette,
+  BarChart2
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -33,6 +34,7 @@ export default function Navbar() {
     { href: '/', label: 'Dashboard', icon: BarChart3 },
     { href: '/pos', label: 'Caja POS', icon: ShoppingCart, highlight: true },
     { href: '/inventory', label: 'Inventario IA', icon: Package },
+    { href: '/reports', label: 'Reportes & BI', icon: BarChart2, badge: 'Live BI' },
     { href: '/customers', label: 'Clientes CRM', icon: Users },
     { href: '/datalake', label: 'Data Lake Nacional', icon: Database, badge: 'B2B Intel' },
     { href: '/copilot', label: 'Copilot IA', icon: Sparkles, badge: 'GPT' },

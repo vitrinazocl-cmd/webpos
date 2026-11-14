@@ -545,6 +545,186 @@
         </div>
       </div>
 
+      
+      <!-- ==================== 3 GRÁFICOS DINÁMICOS EN VIVO (TELEMETRÍA RETAIL) ==================== -->
+      <div class="bg-slate-900/90 p-4 sm:p-6 rounded-3xl border border-purple-500/30 shadow-2xl space-y-4 sm:space-y-6">
+        
+        <!-- Live Telemetry Top Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+          <div>
+            <div class="flex items-center space-x-2.5">
+              <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+              </span>
+              <h3 class="text-base sm:text-lg font-black text-white tracking-tight flex items-center space-x-2">
+                <span>Monitor Dinámico de Ventas en Vivo</span>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Telemetría 60 FPS</span>
+              </h3>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              3 gráficos interactivos en tiempo real que se mueven y actualizan automáticamente con cada boleta emitida o simulación de ventas.
+            </p>
+          </div>
+
+          <!-- Controls for Live Charts -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button 
+              type="button" 
+              onclick="triggerSingleLiveSale()" 
+              class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+              title="Registrar 1 venta aleatoria para ver el movimiento en los gráficos"
+            >
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Venta Rápida (+1 Boleta)</span>
+            </button>
+
+            <button 
+              type="button" 
+              onclick="toggleAutoStreamSales()" 
+              id="btn-toggle-autostream" 
+              class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center space-x-1.5 border border-slate-700 active:scale-95 transition-all"
+              title="Activar flujo constante de ventas automáticas"
+            >
+              <i data-lucide="play" id="icon-autostream" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span id="text-autostream">Flujo Automático: OFF</span>
+            </button>
+
+            <button 
+              type="button" 
+              onclick="runSalesSimulation(25)" 
+              class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md shadow-purple-600/20 active:scale-95 transition-all"
+            >
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-purple-200"></i>
+              <span>Ráfaga (+25 Ventas)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Metrics HUD Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-0.5">
+            <div class="text-[10px] text-slate-400 font-semibold uppercase flex items-center justify-between">
+              <span>Velocidad Actual</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            </div>
+            <div id="hud-live-velocity" class="text-sm sm:text-base font-black text-cyan-400 font-mono">$18.500 / min</div>
+            <div class="text-[10px] text-slate-500 font-medium truncate">Flujo comercial en caja</div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-0.5">
+            <div class="text-[10px] text-slate-400 font-semibold uppercase flex items-center justify-between">
+              <span>Última Boleta</span>
+              <span class="text-emerald-400 font-bold">SII OK</span>
+            </div>
+            <div id="hud-last-sale-amount" class="text-sm sm:text-base font-black text-emerald-400 font-mono">+$8.400 CLP</div>
+            <div id="hud-last-sale-item" class="text-[10px] text-slate-400 truncate">Coca-Cola + Lays</div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-0.5">
+            <div class="text-[10px] text-slate-400 font-semibold uppercase flex items-center justify-between">
+              <span>Marca Líder Hoy</span>
+              <span class="text-[9px] px-1 py-0.2 rounded bg-cyan-950 text-cyan-300 font-mono">CCU</span>
+            </div>
+            <div id="hud-leading-brand" class="text-sm sm:text-base font-black text-white truncate">CCU Gaseosas</div>
+            <div id="hud-leading-share" class="text-[10px] text-cyan-400 font-bold">46.8% de penetración</div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-0.5">
+            <div class="text-[10px] text-slate-400 font-semibold uppercase flex items-center justify-between">
+              <span>Rotación #1</span>
+              <span class="text-amber-400 font-bold">🔥 TOP</span>
+            </div>
+            <div id="hud-top-product" class="text-sm sm:text-base font-black text-amber-300 truncate">Cachantún 1.6L</div>
+            <div id="hud-top-product-units" class="text-[10px] text-slate-400 truncate">124 unidades vendidas</div>
+          </div>
+        </div>
+
+        <!-- 3 DYNAMIC CHARTS GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+          
+          <!-- CHART 1: LIVE REVENUE STREAM TIMELINE -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
+                  <span>1. Curva de Facturación en Vivo</span>
+                </h4>
+                <p class="text-[11px] text-slate-400">Evolución minuto a minuto ($ CLP)</p>
+              </div>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">STREAM</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
+              <canvas id="chart-sales-timeline" width="460" height="260" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Chart 1 Footer -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span id="chart1-peak-label">Pico: $148.000 CLP</span>
+              <span class="text-emerald-400 font-semibold flex items-center space-x-1">
+                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                <span>Tendencia Positiva</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- CHART 2: BRAND & CATEGORY ROTATING DONUT -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="pie-chart" class="w-4 h-4 text-purple-400"></i>
+                  <span>2. Cuota de Mercado por Marcas</span>
+                </h4>
+                <p class="text-[11px] text-slate-400">Distribución porcentual en facturación</p>
+              </div>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">ROTACIÓN</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
+              <canvas id="chart-brand-donut" width="460" height="260" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Chart 2 Footer Legend -->
+            <div id="chart2-legend" class="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-1.5 text-[10px]">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- CHART 3: FASTEST MOVING PRODUCTS BAR RACE -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
+                  <span>3. Top 5 Productos en Rotación</span>
+                </h4>
+                <p class="text-[11px] text-slate-400">Velocidad de venta y carrera de stock</p>
+              </div>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">BAR RACE</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
+              <canvas id="chart-top-products" width="460" height="260" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Chart 3 Footer -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span id="chart3-total-units">Unidades vendidas: 0</span>
+              <span class="text-amber-300 font-semibold">★ Ranking Dinámico</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
       <!-- BI SUB-NAVIGATION TABS -->
       <div class="flex space-x-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
         <button type="button" onclick="switchReportSubTab('retailer')" id="subtab-btn-retailer" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-white flex items-center space-x-1.5 shadow whitespace-nowrap flex-shrink-0">
@@ -2172,6 +2352,11 @@
       renderManufacturerReport();
       renderCustomersTable();
       updatePosClientUI();
+      if (typeof updateBrandWedgesData === 'function') {
+        updateBrandWedgesData();
+        updateBarRaceData();
+        updateHudPills();
+      }
       if (window.lucide && lucide.createIcons) lucide.createIcons();
     }
 
@@ -2302,6 +2487,9 @@
         renderReportTable();
         renderCustomerBiRanking();
         renderManufacturerReport();
+        startDynamicBiCharts();
+      } else {
+        stopDynamicBiCharts();
       }
       if (tabId === 'customers') renderCustomersTable();
 
@@ -2396,6 +2584,7 @@
           simulatedTotalSalesClp += saleTotal;
         }
 
+        recordSaleEventInDynamicCharts(saleTotal, 'Simulación de Ventas');
         renderAllViews();
         alert('¡Simulación completada! Se generaron ' + numSales + ' transacciones con descuento de stock y actualización de métricas en los 150 clientes.');
       } finally {
@@ -3727,6 +3916,8 @@
           simulatedTransactionsCount++;
           simulatedTotalSalesClp += total;
         }
+
+        recordSaleEventInDynamicCharts(total, (cart[0] ? cart[0].name : 'Venta en Caja POS'));
 
         if (selectedClientForPos) {
           clientNamePrint = escHtml(selectedClientForPos.name.toUpperCase());
@@ -11991,6 +12182,564 @@
         }
       }
       return null;
+    }
+
+
+
+    // =========================================================================
+    // MOTOR DE 3 GRÁFICOS DINÁMICOS EN VIVO (TELEMETRÍA DE VENTAS EN TIEMPO REAL)
+    // =========================================================================
+    var dynamicChartsActive = false;
+    var dynamicChartsAnimId = null;
+    var autoStreamTimer = null;
+    var autoStreamActive = false;
+
+    // Timeline Data (Chart 1)
+    var timelinePoints = [];
+    var maxTimelinePoints = 16;
+
+    // Donut Data (Chart 2)
+    var brandWedges = [
+      { name: 'CCU Gaseosas', share: 0.42, targetShare: 0.42, color: '#06b6d4' },
+      { name: 'Coca-Cola Andina', share: 0.35, targetShare: 0.35, color: '#ef4444' },
+      { name: 'Cachantún Aguas', share: 0.12, targetShare: 0.12, color: '#3b82f6' },
+      { name: 'Score Energy', share: 0.07, targetShare: 0.07, color: '#f59e0b' },
+      { name: 'Licores & Abarrotes', share: 0.04, targetShare: 0.04, color: '#a855f7' }
+    ];
+    var donutRotationAngle = 0;
+
+    // Bar Race Data (Chart 3)
+    var barRaceItems = [];
+
+    // Flash animation tracker
+    var liveSaleFlashTime = 0;
+
+    function initDynamicBiCharts() {
+      // Initialize timeline with baseline sales points
+      if (timelinePoints.length === 0) {
+        var baseRev = 28000;
+        var now = Date.now();
+        for (var i = maxTimelinePoints; i >= 0; i--) {
+          var t = new Date(now - i * 60000);
+          var jitter = (Math.sin(i * 0.7) * 0.3 + (Math.random() * 0.2 - 0.1)) * baseRev;
+          var val = Math.max(8000, Math.round(baseRev + jitter));
+          timelinePoints.push({
+            timeStr: (t.getHours() < 10 ? '0' : '') + t.getHours() + ':' + (t.getMinutes() < 10 ? '0' : '') + t.getMinutes(),
+            revenue: val,
+            txCount: Math.floor(1 + val / 12000)
+          });
+        }
+      }
+
+      updateBrandWedgesData();
+      updateBarRaceData();
+      updateHudPills();
+    }
+
+    function startDynamicBiCharts() {
+      initDynamicBiCharts();
+      dynamicChartsActive = true;
+      if (!dynamicChartsAnimId) {
+        dynamicChartsAnimId = requestAnimationFrame(dynamicChartsRenderLoop);
+      }
+    }
+
+    function stopDynamicBiCharts() {
+      dynamicChartsActive = false;
+      if (dynamicChartsAnimId) {
+        cancelAnimationFrame(dynamicChartsAnimId);
+        dynamicChartsAnimId = null;
+      }
+      if (autoStreamActive) {
+        toggleAutoStreamSales();
+      }
+    }
+
+    function dynamicChartsRenderLoop() {
+      if (!dynamicChartsActive) return;
+
+      // Draw all 3 charts
+      drawSalesTimelineChart();
+      drawBrandDonutChart();
+      drawTopProductsBarRaceChart();
+
+      // Slow rotation for donut
+      donutRotationAngle += 0.005;
+
+      // Smooth interpolation for brand wedges
+      for (var b = 0; b < brandWedges.length; b++) {
+        brandWedges[b].share += (brandWedges[b].targetShare - brandWedges[b].share) * 0.08;
+      }
+
+      // Smooth interpolation for bar race
+      for (var r = 0; r < barRaceItems.length; r++) {
+        barRaceItems[r].currentVal += (barRaceItems[r].targetVal - barRaceItems[r].currentVal) * 0.1;
+      }
+
+      if (liveSaleFlashTime > 0) liveSaleFlashTime -= 0.02;
+
+      dynamicChartsAnimId = requestAnimationFrame(dynamicChartsRenderLoop);
+    }
+
+    // =========================================================================
+    // CHART 1: TIMELINE STREAM CANVAS
+    // =========================================================================
+    function drawSalesTimelineChart() {
+      var canvas = document.getElementById('chart-sales-timeline');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width;
+      var h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Background grid
+      var padLeft = 40;
+      var padRight = 20;
+      var padTop = 30;
+      var padBottom = 30;
+      var graphW = w - padLeft - padRight;
+      var graphH = h - padTop - padBottom;
+
+      var maxVal = 10000;
+      for (var p = 0; p < timelinePoints.length; p++) {
+        if (timelinePoints[p].revenue > maxVal) maxVal = timelinePoints[p].revenue;
+      }
+      maxVal = Math.ceil(maxVal / 10000) * 10000;
+
+      // Horizontal grid lines
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.4)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      var gridSteps = 4;
+      for (var g = 0; g <= gridSteps; g++) {
+        var gy = padTop + (graphH * (gridSteps - g)) / gridSteps;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, gy);
+        ctx.lineTo(w - padRight, gy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '9px monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText('$' + Math.round((maxVal * g) / gridSteps / 1000) + 'k', padLeft - 6, gy + 3);
+      }
+      ctx.setLineDash([]);
+
+      if (timelinePoints.length < 2) return;
+
+      // Build coordinates
+      var coords = [];
+      for (var i = 0; i < timelinePoints.length; i++) {
+        var cx = padLeft + (i * graphW) / (timelinePoints.length - 1);
+        var cy = padTop + graphH - (timelinePoints[i].revenue / maxVal) * graphH;
+        coords.push({ x: cx, y: cy, rev: timelinePoints[i].revenue });
+      }
+
+      // Draw Gradient Area Fill under Curve
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(coords[0].x, padTop + graphH);
+      ctx.lineTo(coords[0].x, coords[0].y);
+      for (var c = 1; c < coords.length; c++) {
+        var midX = (coords[c - 1].x + coords[c].x) / 2;
+        ctx.bezierCurveTo(midX, coords[c - 1].y, midX, coords[c].y, coords[c].x, coords[c].y);
+      }
+      ctx.lineTo(coords[coords.length - 1].x, padTop + graphH);
+      ctx.closePath();
+
+      var areaGrad = ctx.createLinearGradient(0, padTop, 0, padTop + graphH);
+      areaGrad.addColorStop(0, 'rgba(6, 182, 212, 0.45)');
+      areaGrad.addColorStop(0.7, 'rgba(6, 182, 212, 0.08)');
+      areaGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+      ctx.fillStyle = areaGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Draw Glowing Curve Line
+      ctx.save();
+      ctx.strokeStyle = '#06b6d4'; // Cyan
+      ctx.lineWidth = 3;
+      ctx.shadowColor = 'rgba(6, 182, 212, 0.8)';
+      ctx.shadowBlur = (liveSaleFlashTime > 0) ? 18 : 8;
+
+      ctx.beginPath();
+      ctx.moveTo(coords[0].x, coords[0].y);
+      for (var k = 1; k < coords.length; k++) {
+        var mx = (coords[k - 1].x + coords[k].x) / 2;
+        ctx.bezierCurveTo(mx, coords[k - 1].y, mx, coords[k].y, coords[k].x, coords[k].y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw Points along curve
+      for (var pt = 0; pt < coords.length; pt++) {
+        var isLatest = (pt === coords.length - 1);
+        if (isLatest) {
+          // Animated Pulse Beacon
+          var pulseR = 8 + Math.sin(Date.now() / 150) * 4;
+          ctx.save();
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.35)';
+          ctx.beginPath();
+          ctx.arc(coords[pt].x, coords[pt].y, pulseR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#10b981'; // Emerald
+          ctx.beginPath();
+          ctx.arc(coords[pt].x, coords[pt].y, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tooltip Tag on Latest Point
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(coords[pt].x - 48, coords[pt].y - 28, 96, 20);
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(coords[pt].x - 48, coords[pt].y - 28, 96, 20);
+
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'bold 10px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('$' + coords[pt].rev.toLocaleString('es-CL'), coords[pt].x, coords[pt].y - 14);
+          ctx.restore();
+        } else if (pt % 3 === 0) {
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(coords[pt].x, coords[pt].y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // X-Axis Time labels
+      ctx.fillStyle = '#64748b';
+      ctx.font = '9px monospace';
+      ctx.textAlign = 'center';
+      for (var tIdx = 0; tIdx < timelinePoints.length; tIdx += 4) {
+        if (coords[tIdx]) {
+          ctx.fillText(timelinePoints[tIdx].timeStr, coords[tIdx].x, h - 8);
+        }
+      }
+      ctx.fillText('Ahora', coords[coords.length - 1].x, h - 8);
+    }
+
+    // =========================================================================
+    // CHART 2: BRAND & CATEGORY ROTATING DONUT
+    // =========================================================================
+    function drawBrandDonutChart() {
+      var canvas = document.getElementById('chart-brand-donut');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width;
+      var h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      var cx = w * 0.38;
+      var cy = h * 0.5;
+      var outerR = Math.min(w, h) * 0.38;
+      var innerR = outerR * 0.62;
+
+      var currentAngle = donutRotationAngle;
+
+      // Draw Donut Wedges
+      for (var i = 0; i < brandWedges.length; i++) {
+        var wedge = brandWedges[i];
+        var sliceAngle = Math.max(0.01, wedge.share) * Math.PI * 2;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, currentAngle, currentAngle + sliceAngle);
+        ctx.arc(cx, cy, innerR, currentAngle + sliceAngle, currentAngle, true);
+        ctx.closePath();
+
+        ctx.fillStyle = wedge.color;
+        if (liveSaleFlashTime > 0 && i === 0) {
+          ctx.shadowColor = wedge.color;
+          ctx.shadowBlur = 18;
+        }
+        ctx.fill();
+
+        ctx.strokeStyle = '#020617';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        currentAngle += sliceAngle;
+      }
+
+      // Center Readout
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 15px monospace';
+      ctx.textAlign = 'center';
+      var totalRev = Math.round(simulatedTotalSalesClp || 489500);
+      ctx.fillText('$' + totalRev.toLocaleString('es-CL'), cx, cy - 4);
+
+      ctx.fillStyle = '#a855f7';
+      ctx.font = 'bold 8px system-ui';
+      ctx.fillText('TOTAL FACTURADO', cx, cy + 10);
+
+      ctx.fillStyle = '#06b6d4';
+      ctx.font = 'bold 9px monospace';
+      ctx.fillText('LÍDER CCU 46%', cx, cy + 24);
+      ctx.restore();
+
+      // Legend on the Right Side
+      var legX = w * 0.72;
+      var legStartY = 45;
+      var legSpacing = 40;
+
+      for (var l = 0; l < brandWedges.length; l++) {
+        var bw = brandWedges[l];
+        var ly = legStartY + l * legSpacing;
+
+        // Dot
+        ctx.fillStyle = bw.color;
+        ctx.beginPath();
+        ctx.arc(legX - 10, ly + 2, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Label
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 10px system-ui';
+        ctx.textAlign = 'left';
+        ctx.fillText(bw.name, legX + 2, ly - 2);
+
+        // Percentage & Value
+        ctx.fillStyle = bw.color;
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText((bw.share * 100).toFixed(1) + '%', legX + 2, ly + 12);
+      }
+    }
+
+    // =========================================================================
+    // CHART 3: FASTEST MOVING PRODUCTS LIVE BAR RACE
+    // =========================================================================
+    function drawTopProductsBarRaceChart() {
+      var canvas = document.getElementById('chart-top-products');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width;
+      var h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (!barRaceItems || barRaceItems.length === 0) return;
+
+      var maxSales = 1;
+      for (var m = 0; m < barRaceItems.length; m++) {
+        if (barRaceItems[m].targetVal > maxSales) maxSales = barRaceItems[m].targetVal;
+      }
+
+      var startY = 32;
+      var barH = 26;
+      var spacing = 46;
+      var barMaxW = w * 0.52;
+      var leftOffset = 110;
+
+      for (var i = 0; i < barRaceItems.length; i++) {
+        var item = barRaceItems[i];
+        var by = startY + i * spacing;
+
+        // Rank Badge
+        ctx.save();
+        ctx.fillStyle = (i === 0) ? '#f59e0b' : ((i === 1) ? '#94a3b8' : ((i === 2) ? '#b45309' : '#334155'));
+        ctx.beginPath();
+        ctx.roundRect(10, by + 2, 22, 22, 6);
+        ctx.fill();
+
+        ctx.fillStyle = (i === 0) ? '#0f172a' : '#ffffff';
+        ctx.font = '900 11px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('#' + (i + 1), 21, by + 17);
+        ctx.restore();
+
+        // Product Name
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 10px system-ui';
+        ctx.textAlign = 'left';
+        var shortName = item.name.replace(/1.6 LT|1.5LT|DESECHABLE|RETORNABLE/gi, '').trim();
+        if (shortName.length > 13) shortName = shortName.slice(0, 13) + '..';
+        ctx.fillText(shortName, 38, by + 16);
+
+        // Bar Track Background
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(leftOffset, by + 4, barMaxW, barH - 8, 6);
+        ctx.fill();
+
+        // Animated Bar Fill
+        var fillW = Math.max(14, (item.currentVal / maxSales) * barMaxW);
+        var barGrad = ctx.createLinearGradient(leftOffset, 0, leftOffset + fillW, 0);
+        if (i === 0) {
+          barGrad.addColorStop(0, '#f59e0b');
+          barGrad.addColorStop(1, '#fde047');
+        } else if (i === 1) {
+          barGrad.addColorStop(0, '#06b6d4');
+          barGrad.addColorStop(1, '#38bdf8');
+        } else {
+          barGrad.addColorStop(0, '#8b5cf6');
+          barGrad.addColorStop(1, '#c084fc');
+        }
+
+        ctx.save();
+        ctx.fillStyle = barGrad;
+        if (liveSaleFlashTime > 0 && i === 0) {
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 12;
+        }
+        ctx.beginPath();
+        ctx.roundRect(leftOffset, by + 4, fillW, barH - 8, 6);
+        ctx.fill();
+        ctx.restore();
+
+        // Count Value at end of bar
+        ctx.fillStyle = '#fde047';
+        ctx.font = '900 10px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(Math.round(item.currentVal) + ' un.', leftOffset + barMaxW + 8, by + 17);
+      }
+    }
+
+    // =========================================================================
+    // DATA SYNC & TELEMETRY CONTROLS
+    // =========================================================================
+    function updateBrandWedgesData() {
+      var brandTotals = {};
+      var grandTotal = 0;
+
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        var p = PRODUCTS[i];
+        var b = p.brand || 'CCU';
+        var rev = p.revenueClp || (p.salesCount * p.price) || 1000;
+        if (!brandTotals[b]) brandTotals[b] = 0;
+        brandTotals[b] += rev;
+        grandTotal += rev;
+      }
+
+      if (grandTotal > 0) {
+        var ccuShare = ((brandTotals['CCU'] || 0) + (brandTotals['Cachantún'] || 0) * 0.4) / grandTotal;
+        var colaShare = (brandTotals['Coca-Cola'] || 0) / grandTotal;
+        var aguaShare = ((brandTotals['Cachantún'] || 0) * 0.6) / grandTotal;
+        var scoreShare = (brandTotals['Score Energy'] || 0) / grandTotal;
+        var licoresShare = Math.max(0.04, 1 - (ccuShare + colaShare + aguaShare + scoreShare));
+
+        brandWedges[0].targetShare = Math.max(0.15, ccuShare);
+        brandWedges[1].targetShare = Math.max(0.15, colaShare);
+        brandWedges[2].targetShare = Math.max(0.08, aguaShare);
+        brandWedges[3].targetShare = Math.max(0.05, scoreShare);
+        brandWedges[4].targetShare = Math.max(0.04, licoresShare);
+      }
+    }
+
+    function updateBarRaceData() {
+      var sorted = [...PRODUCTS].sort(function(a, b) {
+        return (b.salesCount || 0) - (a.salesCount || 0);
+      }).slice(0, 5);
+
+      barRaceItems = sorted.map(function(p, idx) {
+        var prev = barRaceItems.find(function(x) { return x.id === p.id; });
+        return {
+          id: p.id,
+          name: p.name,
+          brand: p.brand,
+          targetVal: Number(p.salesCount || (100 - idx * 15)),
+          currentVal: prev ? prev.currentVal : Number(p.salesCount || (100 - idx * 15))
+        };
+      });
+
+      var totalUnitsBadge = document.getElementById('chart3-total-units');
+      if (totalUnitsBadge) {
+        var totalUnits = PRODUCTS.reduce(function(acc, x) { return acc + (x.salesCount || 0); }, 0);
+        totalUnitsBadge.textContent = 'Unidades vendidas: ' + totalUnits.toLocaleString('es-CL');
+      }
+    }
+
+    function updateHudPills() {
+      var hudVel = document.getElementById('hud-live-velocity');
+      if (hudVel) {
+        var lastRev = timelinePoints.length > 0 ? timelinePoints[timelinePoints.length - 1].revenue : 22000;
+        hudVel.textContent = '$' + Math.round(lastRev).toLocaleString('es-CL') + ' / min';
+      }
+
+      var hudTop = document.getElementById('hud-top-product');
+      var hudTopUnits = document.getElementById('hud-top-product-units');
+      if (hudTop && barRaceItems.length > 0) {
+        hudTop.textContent = barRaceItems[0].name.slice(0, 18);
+        if (hudTopUnits) hudTopUnits.textContent = Math.round(barRaceItems[0].targetVal) + ' un. vendidas';
+      }
+    }
+
+    // Triggered upon every sale (both POS and simulation)
+    function recordSaleEventInDynamicCharts(saleAmount, productName) {
+      liveSaleFlashTime = 1.0;
+
+      // Add to timeline
+      var now = new Date();
+      var timeStr = (now.getHours() < 10 ? '0' : '') + now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+      
+      var prevPoint = timelinePoints.length > 0 ? timelinePoints[timelinePoints.length - 1].revenue : 25000;
+      var newRev = Math.round(prevPoint * 0.4 + saleAmount * 1.5 + Math.random() * 5000);
+      
+      timelinePoints.push({
+        timeStr: timeStr,
+        revenue: newRev,
+        txCount: 1
+      });
+
+      if (timelinePoints.length > maxTimelinePoints) {
+        timelinePoints.shift();
+      }
+
+      // Update HUD
+      var hudLastAmt = document.getElementById('hud-last-sale-amount');
+      var hudLastItem = document.getElementById('hud-last-sale-item');
+      if (hudLastAmt) hudLastAmt.textContent = '+$' + Math.round(saleAmount).toLocaleString('es-CL') + ' CLP';
+      if (hudLastItem) hudLastItem.textContent = productName ? productName.slice(0, 20) : 'Venta en Caja';
+
+      updateBrandWedgesData();
+      updateBarRaceData();
+      updateHudPills();
+    }
+
+    function triggerSingleLiveSale() {
+      if (PRODUCTS.length === 0) return;
+      var p = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+      var qty = Math.floor(1 + Math.random() * 3);
+      var amount = p.price * qty;
+
+      p.stock = Math.max(0, p.stock - qty);
+      p.salesCount = (p.salesCount || 0) + qty;
+      p.revenueClp = (p.revenueClp || 0) + amount;
+      simulatedTransactionsCount = (simulatedTransactionsCount || 0) + 1;
+      simulatedTotalSalesClp = (simulatedTotalSalesClp || 0) + amount;
+
+      recordSaleEventInDynamicCharts(amount, p.name);
+      renderReportTable();
+    }
+
+    function toggleAutoStreamSales() {
+      autoStreamActive = !autoStreamActive;
+      var btn = document.getElementById('btn-toggle-autostream');
+      var icon = document.getElementById('icon-autostream');
+      var text = document.getElementById('text-autostream');
+
+      if (autoStreamActive) {
+        if (btn) btn.className = 'px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md shadow-cyan-500/20 active:scale-95 transition-all';
+        if (icon) icon.setAttribute('data-lucide', 'pause');
+        if (text) text.textContent = 'Flujo Automático: ON';
+        autoStreamTimer = setInterval(function() {
+          triggerSingleLiveSale();
+        }, 2200);
+      } else {
+        if (btn) btn.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center space-x-1.5 border border-slate-700 active:scale-95 transition-all';
+        if (icon) icon.setAttribute('data-lucide', 'play');
+        if (text) text.textContent = 'Flujo Automático: OFF';
+        if (autoStreamTimer) {
+          clearInterval(autoStreamTimer);
+          autoStreamTimer = null;
+        }
+      }
+      lucide.createIcons();
     }
 
 </script>
