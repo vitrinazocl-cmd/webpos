@@ -1,0 +1,11 @@
+{
+  "name": "webpos-ai-chile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebPos AI - Enterprise SaaS POS, CRM & National Consumption Data Lake",
+  "type": "module",
+  "dependencies": {
+    "@netlify/database": "^2.0.3",
+    "@netlify/functions": "^6.1.1"
+  }
+}

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { TenantContext } from '../../core/tenancy/tenant.context';
+import { DatabaseService } from '../../core/database/database.service';
 
 export interface ProductStockPrediction {
   productId: string;
@@ -17,6 +18,8 @@ export interface ProductStockPrediction {
 
 @Injectable()
 export class InventoryService {
+  constructor(private readonly db: DatabaseService) {}
+
   /**
    * AI-Driven Inventory Stockout & Replenishment Forecaster
    * Combines moving average velocity, safety stock variance and supplier lead time
@@ -62,32 +65,34 @@ export class InventoryService {
   }
 
   async getAiInventoryInsights(): Promise<ProductStockPrediction[]> {
-    const tenantId = TenantContext.getTenantId();
+    return this.db.withTenantTransaction(async (client, tenantId) => {
+      const res = await client.query(
+        `SELECT id, sku, name, COALESCE(brand, 'Genérico') AS brand, stock_current, sales_count
+         FROM products
+         WHERE tenant_id = $1 AND deleted_at IS NULL AND is_active = TRUE
+         ORDER BY days_autonomy ASC, stock_current ASC
+         LIMIT 50`,
+        [tenantId]
+      );
 
-    // In a live environment, this queries PostgreSQL RLS products & sales tables
-    const sampleProducts = [
-      { id: '1', sku: 'BEB-001', name: 'Coca Cola 1.5L Original', brand: 'Coca Cola', stock: 16, sales30d: 60, leadTime: 2 },
-      { id: '2', sku: 'CER-002', name: 'Cerveza Corona 330ml Pack 6', brand: 'Corona', stock: 4, sales30d: 45, leadTime: 3 },
-      { id: '3', sku: 'SNA-003', name: 'Papas Fritas Lays Clásicas 250g', brand: 'Lays', stock: 0, sales30d: 80, leadTime: 4 },
-      { id: '4', sku: 'PAN-004', name: 'Pan de Molde Castaño Blanco 550g', brand: 'Castaño', stock: 28, sales30d: 90, leadTime: 1 },
-      { id: '5', sku: 'LIC-005', name: 'Pisco Mistral 35° 750ml', brand: 'Mistral', stock: 65, sales30d: 18, leadTime: 3 },
-    ];
-
-    return sampleProducts.map(p => {
-      const forecast = this.calculateStockPrediction(p.stock, p.sales30d, p.leadTime);
-      return {
-        productId: p.id,
-        sku: p.sku,
-        name: p.name,
-        brand: p.brand,
-        currentStock: p.stock,
-        averageDailySales: Number((p.sales30d / 30).toFixed(1)),
-        daysRemaining: forecast.daysRemaining,
-        healthStatus: forecast.healthStatus,
-        suggestedReorderQuantity: forecast.suggestedQty,
-        supplierLeadTimeDays: p.leadTime,
-        aiRecommendation: forecast.recommendation,
-      };
+      return res.rows.map((p: any) => {
+        const currentStock = Number(p.stock_current || 0);
+        const sales30d = Number(p.sales_count || 0);
+        const forecast = this.calculateStockPrediction(currentStock, sales30d, 3);
+        return {
+          productId: p.id,
+          sku: p.sku,
+          name: p.name,
+          brand: p.brand,
+          currentStock,
+          averageDailySales: Number((sales30d / 30).toFixed(1)),
+          daysRemaining: forecast.daysRemaining,
+          healthStatus: forecast.healthStatus,
+          suggestedReorderQuantity: forecast.suggestedQty,
+          supplierLeadTimeDays: 3,
+          aiRecommendation: forecast.recommendation,
+        };
+      });
     });
   }
 }

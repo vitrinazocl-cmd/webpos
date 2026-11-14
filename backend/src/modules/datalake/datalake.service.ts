@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import * as crypto from 'crypto';
+import { DatabaseService } from '../../core/database/database.service';
 
 export interface NationalTelemetryEvent {
   eventUuid: string;
@@ -37,6 +38,8 @@ export interface NationalMarketShareRecord {
 export class DataLakeService {
   private readonly anonymizationSalt = process.env.LAKE_PEPPER_SALT || 'webpos-chile-lake-pepper-secret-key-2026';
 
+  constructor(private readonly db: DatabaseService) {}
+
   /**
    * K-Anonymity & Differential Privacy Hasher
    * Irreversibly hashes Chilean customer RUTs and store identifiers
@@ -53,52 +56,28 @@ export class DataLakeService {
    * Generates B2B Market Share Radar for FMCG Brands (CCU, Coca-Cola Andina, Soprole, Nestlé)
    */
   async getNationalCategoryIntelligence(category: string = 'Bebidas y Licores'): Promise<NationalMarketShareRecord[]> {
-    return [
-      {
-        category: 'Bebidas y Licores',
-        brand: 'Coca-Cola (Andina / Embonor)',
-        marketSharePercentage: 38.6,
-        volumeUnits: 2845000,
-        grossRevenueClp: 5690000000,
-        averageShelfPriceClp: 2190,
+    return this.db.withTenantTransaction(async (client, tenantId) => {
+      const res = await client.query(
+        `SELECT COALESCE(brand, 'Genérico') AS brand,
+                COALESCE(SUM(sales_count), 0)::numeric AS units,
+                COALESCE(SUM(revenue_clp), 0)::numeric AS rev,
+                COALESCE(AVG(selling_price_clp), 0)::numeric AS avg_price
+         FROM products
+         WHERE tenant_id = $1 AND deleted_at IS NULL AND is_active = TRUE
+         GROUP BY COALESCE(brand, 'Genérico')
+         ORDER BY rev DESC`,
+        [tenantId]
+      );
+      const totalRev = res.rows.reduce((acc: number, r: any) => acc + Number(r.rev || 0), 0) || 1;
+      return res.rows.map((r: any) => ({
+        category,
+        brand: r.brand,
+        marketSharePercentage: Number(((Number(r.rev || 0) / totalRev) * 100).toFixed(1)),
+        volumeUnits: Math.round(Number(r.units || 0)),
+        grossRevenueClp: Math.round(Number(r.rev || 0)),
+        averageShelfPriceClp: Math.round(Number(r.avg_price || 0)),
         fastestGrowingRegion: 'Metropolitana (Santiago)',
-      },
-      {
-        category: 'Bebidas y Licores',
-        brand: 'CCU (Cristal, Royal, Heineken)',
-        marketSharePercentage: 29.4,
-        volumeUnits: 2165000,
-        grossRevenueClp: 4330000000,
-        averageShelfPriceClp: 1850,
-        fastestGrowingRegion: 'Valparaíso',
-      },
-      {
-        category: 'Bebidas y Licores',
-        brand: 'Cervecería Chile (Corona, Budweiser, Becker)',
-        marketSharePercentage: 17.2,
-        volumeUnits: 1267000,
-        grossRevenueClp: 2534000000,
-        averageShelfPriceClp: 2390,
-        fastestGrowingRegion: 'Biobío (Concepción)',
-      },
-      {
-        category: 'Bebidas y Licores',
-        brand: 'Monster Energy (Energy Drinks)',
-        marketSharePercentage: 8.9,
-        volumeUnits: 655000,
-        grossRevenueClp: 1179000000,
-        averageShelfPriceClp: 1890,
-        fastestGrowingRegion: 'Antofagasta',
-      },
-      {
-        category: 'Bebidas y Licores',
-        brand: 'Otras Marcas / Artesanales',
-        marketSharePercentage: 5.9,
-        volumeUnits: 434000,
-        grossRevenueClp: 868000000,
-        averageShelfPriceClp: 2600,
-        fastestGrowingRegion: 'Los Lagos (Puerto Montt)',
-      },
-    ];
+      }));
+    });
   }
 }

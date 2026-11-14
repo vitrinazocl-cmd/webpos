@@ -13,7 +13,8 @@ import {
   Database, 
   ShieldCheck, 
   ChevronDown,
-  Layers
+  Layers,
+  Palette
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -35,6 +36,7 @@ export default function Navbar() {
     { href: '/customers', label: 'Clientes CRM', icon: Users },
     { href: '/datalake', label: 'Data Lake Nacional', icon: Database, badge: 'B2B Intel' },
     { href: '/copilot', label: 'Copilot IA', icon: Sparkles, badge: 'GPT' },
+    { href: '/creative-studio', label: 'Studio Creativo IA', icon: Palette, badge: 'Diseño' },
   ];
 
   return (

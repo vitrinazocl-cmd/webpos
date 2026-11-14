@@ -1,16 +1,18 @@
 import { NestFactory } from '@nestjs/core';
 import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { TenantMiddleware } from './core/tenancy/tenant.middleware';
+import { DatabaseService } from './core/database/database.service';
 import { PosService } from './modules/pos/pos.service';
 import { InventoryService } from './modules/inventory/inventory.service';
 import { AiCopilotService } from './modules/ai-copilot/ai-copilot.service';
 import { DataLakeService } from './modules/datalake/datalake.service';
+import { ApiController } from './modules/api/api.controller';
 
 @Module({
   imports: [],
-  controllers: [],
-  providers: [PosService, InventoryService, AiCopilotService, DataLakeService],
-  exports: [PosService, InventoryService, AiCopilotService, DataLakeService],
+  controllers: [ApiController],
+  providers: [DatabaseService, PosService, InventoryService, AiCopilotService, DataLakeService],
+  exports: [DatabaseService, PosService, InventoryService, AiCopilotService, DataLakeService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
