@@ -90,11 +90,13 @@
             </div>
           </div>
 
-          <div class="hidden md:flex items-center space-x-2 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <span class="font-medium text-slate-200 truncate max-w-[170px]">Botillería El Trébol</span>
-            <span class="text-[10px] text-cyan-400 font-mono">76.192.834-5</span>
-            <span id="db-status-pill" class="inline-flex items-center space-x-1 pl-1.5 border-l border-slate-700 text-[10px] text-slate-400" title="Estado conexión Base de Datos Centralizada PostgreSQL">
+          <div class="hidden md:flex items-center space-x-2.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs flex-shrink-0">
+            <i data-lucide="layers" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+            <div class="flex flex-col min-w-0">
+              <span class="font-medium text-slate-200 truncate max-w-[150px] leading-tight">Botillería El Trébol</span>
+              <span class="text-[10px] text-cyan-400 font-mono leading-tight">76.192.834-5</span>
+            </div>
+            <span id="db-status-pill" class="inline-flex items-center space-x-1 pl-2 border-l border-slate-700 text-[10px] text-slate-400 flex-shrink-0" title="Estado conexión Base de Datos Centralizada PostgreSQL">
               <span id="db-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
               <span id="db-status-label">Sincronizando...</span>
             </span>
@@ -1426,12 +1428,43 @@
                     </select>
                   </div>
                   <div class="space-y-1">
-                    <label class="block font-semibold text-slate-300">Estilo del Logo</label>
+                    <label class="block font-semibold text-slate-300">Estilo del Logo (35 Estilos Disponibles)</label>
                     <select id="creative-logo-style" onchange="renderCreativeAsset()" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-white text-xs">
-                      <option value="awning_ribbon">🏪 Toldo Tradicional & Cinta</option>
-                      <option value="circular_gold">⭐ Emblema Circular Dorado</option>
-                      <option value="modern_minimal">✨ Moderno Minimalista</option>
-                      <option value="neon_bar">⚡ Neón Botillería Nocturna</option>
+                      <option value="awning_ribbon">🏪 1. Toldo Tradicional & Cinta (Almacén)</option>
+                      <option value="circular_gold">⭐ 2. Emblema Circular Dorado (Premium)</option>
+                      <option value="modern_minimal">✨ 3. Moderno Minimalista (Studio)</option>
+                      <option value="neon_bar">⚡ 4. Neón Botillería Nocturna (Cyber)</option>
+                      <option value="bakery_artisan">🥖 5. Panadería & Pastelería Rústica</option>
+                      <option value="butcher_vintage">🥩 6. Carnicería & Cortes Tradicionales</option>
+                      <option value="veggie_organic">🥑 7. Verdulería & Frutería Orgánica</option>
+                      <option value="coffee_roast">☕ 8. Cafetería & Tostaduría Vintage</option>
+                      <option value="pizzeria_italiana">🍕 9. Pizzería Napolitana a la Leña</option>
+                      <option value="fast_food_retro">🍔 10. Fuente de Soda & Sanguchería Retro</option>
+                      <option value="sushi_asian">🍱 11. Sushi Bar & Fusión Nikkei</option>
+                      <option value="craft_beer">🍺 12. Cervecería Artesanal & Brewpub</option>
+                      <option value="cyber_tech">🤖 13. Cyberpunk & Tecnología Gaming</option>
+                      <option value="bistro_gourmet">🍷 14. Bistro & Cava de Vinos Boutique</option>
+                      <option value="feria_patrimonial">🎪 15. Feria Libre & Puesto Tradicional</option>
+                      <option value="ice_cream_pastel">🍦 16. Heladería & Dulces Artesanales</option>
+                      <option value="pet_friendly">🐾 17. Pet Shop & Veterinaria Integral</option>
+                      <option value="pharmacy_health">💊 18. Farmacia & Botica Comunitaria</option>
+                      <option value="hardware_industrial">🔨 19. Ferretería & Herramientas Pro</option>
+                      <option value="barbershop_gentleman">💈 20. Barbería Clásica & Gentleman</option>
+                      <option value="geometric_abstract">🔷 21. Geométrico Abstracto Nórdico</option>
+                      <option value="luxury_crest">👑 22. Escudo Heráldico & Monograma Imperial</option>
+                      <option value="retro_badge_70s">📻 23. Insignia Retro Sunset Años 70</option>
+                      <option value="chalkboard_rustic">🖍️ 24. Pizarra & Tiza Cafetera Rústica</option>
+                      <option value="stamp_postal">✉️ 25. Sello Postal & Timbre Vintage</option>
+                      <option value="eco_green_leaf">🌿 26. Ecológico, Botánico & Zero Waste</option>
+                      <option value="pop_art_comic">💥 27. Pop Art & Cómic Retro</option>
+                      <option value="sports_fitness">⚡ 28. Fitness, Gym & Suplementos Alpha</option>
+                      <option value="seafood_coastal">🐟 29. Pescadería & Marisquería Costera</option>
+                      <option value="kids_toy_fun">🎈 30. Juguetería & Fiesta Infantil</option>
+                      <option value="mexican_tacos">🌮 31. Taquería & Sabor Mexicano Picante</option>
+                      <option value="car_wash_motor">🏎️ 32. Taller Mecánico & Motor Sport</option>
+                      <option value="botanical_spa">🌸 33. Spa, Estética & Florería Soft</option>
+                      <option value="dark_metal_rock">🎸 34. Rock Bar & Dark Underground</option>
+                      <option value="golden_script">🖋️ 35. Caligrafía & Firma de Lujo</option>
                     </select>
                   </div>
                 </div>
@@ -5120,151 +5153,537 @@
       ctx.save();
       ctx.translate(cx, cy);
 
-      if (style === 'awning_ribbon') {
-        // Traditional Shopfront Awning Logo
-        // Outer glow & circle
-        ctx.fillStyle = '#1e293b';
+      var storeName = (d.storeName || 'MI NEGOCIO').toUpperCase();
+      var storeSlogan = (d.storeSlogan || 'CALIDAD Y BUEN SERVICIO').toUpperCase();
+
+      function fitSize(txt, maxLen, base, minS) {
+        if (!txt) return base;
+        return txt.length > maxLen ? Math.max(minS, Math.round(base * (maxLen / txt.length))) : base;
+      }
+
+      var STYLES_MAP = {
+      "awning_ribbon": {
+            "id": "awning_ribbon",
+            "name": "Toldo Tradicional & Cinta (Almacén)",
+            "icon": "🏪",
+            "shape": "awning",
+            "bg0": "#1e293b",
+            "bg1": "#0f172a",
+            "stroke": "#f59e0b",
+            "tag": "COMERCIO DE BARRIO",
+            "font": "sans-serif"
+      },
+      "circular_gold": {
+            "id": "circular_gold",
+            "name": "Emblema Circular Dorado (Premium)",
+            "icon": "⭐",
+            "shape": "seal_gold",
+            "bg0": "#78350f",
+            "bg1": "#1c1917",
+            "stroke": "#fde047",
+            "tag": "CALIDAD Y TRADICIÓN",
+            "font": "serif"
+      },
+      "modern_minimal": {
+            "id": "modern_minimal",
+            "name": "Moderno Minimalista (Studio)",
+            "icon": "✨",
+            "shape": "rounded_card",
+            "bg0": "#0284c7",
+            "bg1": "#0369a1",
+            "stroke": "#38bdf8",
+            "tag": "ESTUDIO & DISEÑO",
+            "font": "system-ui"
+      },
+      "neon_bar": {
+            "id": "neon_bar",
+            "name": "Neón Botillería Nocturna (Cyber)",
+            "icon": "⚡",
+            "shape": "neon_glow",
+            "bg0": "#09090b",
+            "bg1": "#000000",
+            "stroke": "#06b6d4",
+            "tag": "BOTILLERÍA & LICORES",
+            "font": "system-ui"
+      },
+      "bakery_artisan": {
+            "id": "bakery_artisan",
+            "name": "Panadería & Pastelería Rústica",
+            "icon": "🥖",
+            "shape": "dashed_circle",
+            "bg0": "#7c2d12",
+            "bg1": "#451a03",
+            "stroke": "#fed7aa",
+            "tag": "HORNO A LA LEÑA & MASA MADRE",
+            "font": "serif"
+      },
+      "butcher_vintage": {
+            "id": "butcher_vintage",
+            "name": "Carnicería & Cortes Tradicionales",
+            "icon": "🥩",
+            "shape": "shield_stamp",
+            "bg0": "#881337",
+            "bg1": "#4c0519",
+            "stroke": "#fecdd3",
+            "tag": "CORTES PREMIUM SELECCIONADOS",
+            "font": "sans-serif"
+      },
+      "veggie_organic": {
+            "id": "veggie_organic",
+            "name": "Verdulería & Frutería Orgánica",
+            "icon": "🥑",
+            "shape": "eco_ring",
+            "bg0": "#14532d",
+            "bg1": "#052e16",
+            "stroke": "#86efac",
+            "tag": "100% CAMPO NATURAL",
+            "font": "system-ui"
+      },
+      "coffee_roast": {
+            "id": "coffee_roast",
+            "name": "Cafetería & Tostaduría Vintage",
+            "icon": "☕",
+            "shape": "seal_gold",
+            "bg0": "#3b1d11",
+            "bg1": "#1f0f08",
+            "stroke": "#f59e0b",
+            "tag": "CAFÉ DE ESPECIALIDAD",
+            "font": "serif"
+      },
+      "pizzeria_italiana": {
+            "id": "pizzeria_italiana",
+            "name": "Pizzería Napolitana a la Leña",
+            "icon": "🍕",
+            "shape": "dashed_circle",
+            "bg0": "#450a0a",
+            "bg1": "#1c0404",
+            "stroke": "#ef4444",
+            "tag": "FORNO A LEGNA NAPOLITANO",
+            "font": "serif"
+      },
+      "fast_food_retro": {
+            "id": "fast_food_retro",
+            "name": "Fuente de Soda & Sanguchería Retro",
+            "icon": "🍔",
+            "shape": "retro_plate",
+            "bg0": "#dc2626",
+            "bg1": "#991b1b",
+            "stroke": "#fde047",
+            "tag": "SABOR CLÁSICO FUENTE DE SODA",
+            "font": "sans-serif"
+      },
+      "sushi_asian": {
+            "id": "sushi_asian",
+            "name": "Sushi Bar & Fusión Nikkei",
+            "icon": "🍱",
+            "shape": "zen_circle",
+            "bg0": "#18181b",
+            "bg1": "#09090b",
+            "stroke": "#e11d48",
+            "tag": "JAPANESE & NIKKEI CUISINE",
+            "font": "system-ui"
+      },
+      "craft_beer": {
+            "id": "craft_beer",
+            "name": "Cervecería Artesanal & Brewpub",
+            "icon": "🍺",
+            "shape": "shield_stamp",
+            "bg0": "#92400e",
+            "bg1": "#451a03",
+            "stroke": "#fbbf24",
+            "tag": "CERVECERÍA INDEPENDIENTE",
+            "font": "serif"
+      },
+      "cyber_tech": {
+            "id": "cyber_tech",
+            "name": "Cyberpunk & Tecnología Gaming",
+            "icon": "🤖",
+            "shape": "cyber_hex",
+            "bg0": "#0f172a",
+            "bg1": "#020617",
+            "stroke": "#d946ef",
+            "tag": "CYBER TECH SOLUTIONS",
+            "font": "monospace"
+      },
+      "bistro_gourmet": {
+            "id": "bistro_gourmet",
+            "name": "Bistro & Cava de Vinos Boutique",
+            "icon": "🍷",
+            "shape": "seal_gold",
+            "bg0": "#09090b",
+            "bg1": "#18181b",
+            "stroke": "#eab308",
+            "tag": "RESERVA EXCLUSIVA & CAVA",
+            "font": "serif"
+      },
+      "feria_patrimonial": {
+            "id": "feria_patrimonial",
+            "name": "Feria Libre & Puesto Tradicional",
+            "icon": "🎪",
+            "shape": "awning",
+            "bg0": "#c2410c",
+            "bg1": "#7c2d12",
+            "stroke": "#fef08a",
+            "tag": "FRESCO, BUENO Y BARATO",
+            "font": "sans-serif"
+      },
+      "ice_cream_pastel": {
+            "id": "ice_cream_pastel",
+            "name": "Heladería & Dulces Artesanales",
+            "icon": "🍦",
+            "shape": "pastel_bubble",
+            "bg0": "#831843",
+            "bg1": "#500724",
+            "stroke": "#fbcfe8",
+            "tag": "GELATERÍA Y PALETAS",
+            "font": "system-ui"
+      },
+      "pet_friendly": {
+            "id": "pet_friendly",
+            "name": "Pet Shop & Veterinaria Integral",
+            "icon": "🐾",
+            "shape": "rounded_card",
+            "bg0": "#0f766e",
+            "bg1": "#134e4a",
+            "stroke": "#5eead4",
+            "tag": "ALIMENTO Y CUIDADO PET",
+            "font": "system-ui"
+      },
+      "pharmacy_health": {
+            "id": "pharmacy_health",
+            "name": "Farmacia & Botica Comunitaria",
+            "icon": "💊",
+            "shape": "cross_frame",
+            "bg0": "#0369a1",
+            "bg1": "#075985",
+            "stroke": "#38bdf8",
+            "tag": "SALUD COMUNITARIA",
+            "font": "sans-serif"
+      },
+      "hardware_industrial": {
+            "id": "hardware_industrial",
+            "name": "Ferretería & Herramientas Pro",
+            "icon": "🔨",
+            "shape": "hazard_octagon",
+            "bg0": "#334155",
+            "bg1": "#0f172a",
+            "stroke": "#eab308",
+            "tag": "MATERIALES & HERRAMIENTAS",
+            "font": "monospace"
+      },
+      "barbershop_gentleman": {
+            "id": "barbershop_gentleman",
+            "name": "Barbería Clásica & Gentleman",
+            "icon": "💈",
+            "shape": "barber_badge",
+            "bg0": "#1e293b",
+            "bg1": "#0f172a",
+            "stroke": "#94a3b8",
+            "tag": "HAIRCUT & SHAVE TRADITION",
+            "font": "serif"
+      },
+      "geometric_abstract": {
+            "id": "geometric_abstract",
+            "name": "Geométrico Abstracto Nórdico",
+            "icon": "🔷",
+            "shape": "nordic_diamond",
+            "bg0": "#1d4ed8",
+            "bg1": "#1e3a8a",
+            "stroke": "#60a5fa",
+            "tag": "NORDIC CONCEPT STORE",
+            "font": "system-ui"
+      },
+      "luxury_crest": {
+            "id": "luxury_crest",
+            "name": "Escudo Heráldico & Monograma Imperial",
+            "icon": "👑",
+            "shape": "royal_crest",
+            "bg0": "#1e1b4b",
+            "bg1": "#0f0e26",
+            "stroke": "#fbbf24",
+            "tag": "HERÁLDICA & EXCELENCIA",
+            "font": "serif"
+      },
+      "retro_badge_70s": {
+            "id": "retro_badge_70s",
+            "name": "Insignia Retro Sunset Años 70",
+            "icon": "📻",
+            "shape": "sunset_badge",
+            "bg0": "#7c2d12",
+            "bg1": "#431407",
+            "stroke": "#fb923c",
+            "tag": "VINTAGE SUNSET 1975",
+            "font": "sans-serif"
+      },
+      "chalkboard_rustic": {
+            "id": "chalkboard_rustic",
+            "name": "Pizarra & Tiza Cafetera Rústica",
+            "icon": "🖍️",
+            "shape": "chalk_board",
+            "bg0": "#1c1917",
+            "bg1": "#0c0a09",
+            "stroke": "#e7e5e4",
+            "tag": "PIZARRA RÚSTICA DE BARRIO",
+            "font": "cursive, system-ui"
+      },
+      "stamp_postal": {
+            "id": "stamp_postal",
+            "name": "Sello Postal & Timbre Vintage",
+            "icon": "✉️",
+            "shape": "postage_stamp",
+            "bg0": "#1e3a8a",
+            "bg1": "#172554",
+            "stroke": "#93c5fd",
+            "tag": "TIMBRE POSTAL OFICIAL",
+            "font": "monospace"
+      },
+      "eco_green_leaf": {
+            "id": "eco_green_leaf",
+            "name": "Ecológico, Botánico & Zero Waste",
+            "icon": "🌿",
+            "shape": "eco_ring",
+            "bg0": "#166534",
+            "bg1": "#052e16",
+            "stroke": "#4ade80",
+            "tag": "SUSTENTABLE & ZERO WASTE",
+            "font": "system-ui"
+      },
+      "pop_art_comic": {
+            "id": "pop_art_comic",
+            "name": "Pop Art & Cómic Retro",
+            "icon": "💥",
+            "shape": "comic_burst",
+            "bg0": "#e11d48",
+            "bg1": "#881337",
+            "stroke": "#facc15",
+            "tag": "¡BOOM! SÚPER OFERTAS",
+            "font": "system-ui"
+      },
+      "sports_fitness": {
+            "id": "sports_fitness",
+            "name": "Fitness, Gym & Suplementos Alpha",
+            "icon": "⚡",
+            "shape": "neon_glow",
+            "bg0": "#09090b",
+            "bg1": "#000000",
+            "stroke": "#84cc16",
+            "tag": "POWER & NUTRITION PRO",
+            "font": "sans-serif"
+      },
+      "seafood_coastal": {
+            "id": "seafood_coastal",
+            "name": "Pescadería & Marisquería Costera",
+            "icon": "🐟",
+            "shape": "dashed_circle",
+            "bg0": "#075985",
+            "bg1": "#0c4a6e",
+            "stroke": "#7dd3fc",
+            "tag": "MARISCOS DE LA CALETA",
+            "font": "serif"
+      },
+      "kids_toy_fun": {
+            "id": "kids_toy_fun",
+            "name": "Juguetería & Fiesta Infantil",
+            "icon": "🎈",
+            "shape": "pastel_bubble",
+            "bg0": "#0284c7",
+            "bg1": "#0369a1",
+            "stroke": "#fde047",
+            "tag": "JUGUETES & ALEGRÍA",
+            "font": "system-ui"
+      },
+      "mexican_tacos": {
+            "id": "mexican_tacos",
+            "name": "Taquería & Sabor Mexicano Picante",
+            "icon": "🌮",
+            "shape": "retro_plate",
+            "bg0": "#c2410c",
+            "bg1": "#7c2d12",
+            "stroke": "#4ade80",
+            "tag": "AUTÉNTICO SABOR & PICANTE",
+            "font": "sans-serif"
+      },
+      "car_wash_motor": {
+            "id": "car_wash_motor",
+            "name": "Taller Mecánico & Motor Sport",
+            "icon": "🏎️",
+            "shape": "hazard_octagon",
+            "bg0": "#18181b",
+            "bg1": "#09090b",
+            "stroke": "#f97316",
+            "tag": "DETAILING & SPEED SERVICE",
+            "font": "monospace"
+      },
+      "botanical_spa": {
+            "id": "botanical_spa",
+            "name": "Spa, Estética & Florería Soft",
+            "icon": "🌸",
+            "shape": "pastel_bubble",
+            "bg0": "#4c0519",
+            "bg1": "#27030d",
+            "stroke": "#f472b6",
+            "tag": "ARMONÍA, BELLEZA & SPA",
+            "font": "serif"
+      },
+      "dark_metal_rock": {
+            "id": "dark_metal_rock",
+            "name": "Rock Bar & Dark Underground",
+            "icon": "🎸",
+            "shape": "neon_glow",
+            "bg0": "#0a0a0a",
+            "bg1": "#000000",
+            "stroke": "#ef4444",
+            "tag": "LIVE SESSIONS & ROCK",
+            "font": "sans-serif"
+      },
+      "golden_script": {
+            "id": "golden_script",
+            "name": "Caligrafía & Firma de Lujo",
+            "icon": "🖋️",
+            "shape": "royal_crest",
+            "bg0": "#030712",
+            "bg1": "#000000",
+            "stroke": "#eab308",
+            "tag": "ALTA DISTINCIÓN & LUJO",
+            "font": "serif"
+      }
+};
+
+      var cfg = STYLES_MAP[style] || STYLES_MAP['awning_ribbon'];
+
+      // Background Gradient
+      var grad = ctx.createRadialGradient(0, 0, r * 0.15, 0, 0, r);
+      grad.addColorStop(0, cfg.bg0);
+      grad.addColorStop(1, cfg.bg1);
+      ctx.fillStyle = grad;
+
+      // Draw Main Shape based on cfg.shape
+      if (cfg.shape === 'awning') {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#f59e0b';
+        ctx.strokeStyle = cfg.stroke;
         ctx.lineWidth = 8;
         ctx.stroke();
 
-        // Striped Awning (Toldo)
-        var awW = r * 1.3;
-        var awH = r * 0.45;
-        var awY = -r * 0.55;
-        var stripes = 6;
-        var stripeW = awW / stripes;
-
+        var awW = r * 1.3, awH = r * 0.42, awY = -r * 0.55, stripes = 6, sW = awW / stripes;
         for (var s = 0; s < stripes; s++) {
           ctx.fillStyle = (s % 2 === 0) ? '#dc2626' : '#ffffff';
-          ctx.fillRect(-awW / 2 + s * stripeW, awY, stripeW, awH);
+          ctx.fillRect(-awW / 2 + s * sW, awY, sW, awH);
         }
-        // Awning scalloped edge
         ctx.fillStyle = '#b91c1c';
         for (var sc = 0; sc < stripes; sc++) {
           ctx.beginPath();
-          ctx.arc(-awW / 2 + sc * stripeW + stripeW / 2, awY + awH, stripeW / 2, 0, Math.PI);
+          ctx.arc(-awW / 2 + sc * sW + sW / 2, awY + awH, sW / 2, 0, Math.PI);
           ctx.fill();
         }
-
-        // Store Icon / Shop Front
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 48px system-ui';
-        ctx.textAlign = 'center';
-        ctx.fillText('🏪', 0, -r * 0.05);
-
-        // Main Store Name in Bold Arc or Banner
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 42px system-ui, sans-serif';
-        ctx.shadowColor = 'rgba(0,0,0,0.8)';
-        ctx.shadowBlur = 10;
-        ctx.fillText(d.storeName.toUpperCase(), 0, r * 0.28);
-
-        // Gold Ribbon Banner
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(-r * 0.7, r * 0.42, r * 1.4, 46);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 20px system-ui';
-        ctx.shadowBlur = 0;
-        ctx.fillText(d.storeSlogan.toUpperCase(), 0, r * 0.42 + 30);
-
-        // Est. Year & Chilean Star
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 16px monospace';
-        ctx.fillText('★ DESDE 2018 · COMERCIO DE BARRIO ★', 0, r * 0.72);
-
-      } else if (style === 'circular_gold') {
-        // Gold Seal Emblem
-        var sealGrad = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r);
-        sealGrad.addColorStop(0, '#78350f');
-        sealGrad.addColorStop(0.7, '#451a03');
-        sealGrad.addColorStop(1, '#1c1917');
-        ctx.fillStyle = sealGrad;
+      } else if (cfg.shape === 'neon_glow') {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 10;
+        ctx.shadowColor = cfg.stroke;
+        ctx.shadowBlur = 25;
+        ctx.strokeStyle = cfg.stroke;
+        ctx.lineWidth = 7;
         ctx.stroke();
-
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 3;
+        ctx.shadowBlur = 0;
+      } else if (cfg.shape === 'seal_gold' || cfg.shape === 'royal_crest') {
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = cfg.stroke;
+        ctx.lineWidth = 9;
+        ctx.stroke();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
         ctx.stroke();
-
-        // Center Laurel / Wheat Icon
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 56px system-ui';
-        ctx.textAlign = 'center';
-        ctx.fillText('🌾', 0, -r * 0.25);
-
-        // Store Name
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 40px serif';
-        ctx.fillText(d.storeName.toUpperCase(), 0, r * 0.08);
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = '700 22px system-ui';
-        ctx.fillText('CALIDAD Y TRADICIÓN', 0, r * 0.30);
-
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '600 16px monospace';
-        ctx.fillText('★★★★★  GARANTIZADO  ★★★★★', 0, r * 0.55);
-
-      } else if (style === 'modern_minimal') {
-        // Modern Minimalist
-        ctx.fillStyle = '#0284c7';
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.8, -r * 0.8, r * 1.6, r * 1.6, 40);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 72px system-ui';
-        ctx.textAlign = 'center';
-        var initials = d.storeName.split(' ').map(function(w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
-        ctx.fillText(initials, 0, -r * 0.1);
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 34px system-ui';
-        ctx.fillText(d.storeName.toUpperCase(), 0, r * 0.35);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '600 18px monospace';
-        ctx.fillText(d.storeSlogan.toUpperCase(), 0, r * 0.55);
-
-      } else {
-        // Neon Botillería
-        ctx.fillStyle = '#09090b';
+      } else if (cfg.shape === 'dashed_circle') {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.shadowColor = '#06b6d4';
-        ctx.shadowBlur = 25;
-        ctx.strokeStyle = '#06b6d4';
+        ctx.strokeStyle = cfg.stroke;
+        ctx.lineWidth = 7;
+        ctx.stroke();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (cfg.shape === 'shield_stamp' || cfg.shape === 'hazard_octagon') {
+        var side = r * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-side, -side * 0.7);
+        ctx.lineTo(side, -side * 0.7);
+        ctx.lineTo(side, side * 0.4);
+        ctx.lineTo(0, side);
+        ctx.lineTo(-side, side * 0.4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = cfg.stroke;
         ctx.lineWidth = 8;
         ctx.stroke();
-
-        ctx.fillStyle = '#f43f5e';
-        ctx.font = '900 64px system-ui';
-        ctx.textAlign = 'center';
-        ctx.fillText('🍷', 0, -r * 0.25);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = '#f43f5e';
-        ctx.shadowBlur = 20;
-        ctx.font = '900 42px system-ui';
-        ctx.fillText(d.storeName.toUpperCase(), 0, r * 0.15);
-
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '800 24px monospace';
-        ctx.fillText('BOTILLERÍA & LICORES', 0, r * 0.42);
+      } else if (cfg.shape === 'cyber_hex' || cfg.shape === 'nordic_diamond') {
+        ctx.beginPath();
+        for (var hx = 0; hx < 6; hx++) {
+          var ang = (hx * Math.PI) / 3;
+          var hxX = r * 0.95 * Math.cos(ang);
+          var hxY = r * 0.95 * Math.sin(ang);
+          if (hx === 0) ctx.moveTo(hxX, hxY);
+          else ctx.lineTo(hxX, hxY);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = cfg.stroke;
+        ctx.shadowBlur = 15;
+        ctx.strokeStyle = cfg.stroke;
+        ctx.lineWidth = 7;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      } else {
+        // Rounded card & versatile badge
+        var cardSide = r * 0.88;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = cfg.stroke;
+        ctx.lineWidth = 8;
+        ctx.stroke();
       }
+
+      // Central Thematic Icon
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 52px system-ui';
+      ctx.fillText(cfg.icon, 0, -r * 0.22);
+
+      // Store Title
+      var titleSize = fitSize(storeName, 14, 38, 22);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 ' + titleSize + 'px ' + cfg.font;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 10;
+      ctx.fillText(storeName, 0, r * 0.12);
+      ctx.shadowBlur = 0;
+
+      // Subtitle / Banner Ribbon
+      var ribbonW = r * 1.45;
+      var ribbonH = 34;
+      var ribbonY = r * 0.32;
+      ctx.fillStyle = cfg.stroke;
+      ctx.fillRect(-ribbonW / 2, ribbonY, ribbonW, ribbonH);
+      ctx.fillStyle = '#0f172a';
+      var sloganSize = fitSize(storeSlogan, 22, 17, 12);
+      ctx.font = '800 ' + sloganSize + 'px system-ui';
+      ctx.fillText(storeSlogan, 0, ribbonY + ribbonH / 2);
+
+      // Footprint Tag / Chilean Quality Seal
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 13px monospace';
+      ctx.fillText('★ ' + cfg.tag + ' ★', 0, r * 0.68);
 
       ctx.restore();
     }
