@@ -65,9 +65,130 @@
       #receipt-modal { position: static !important; background: #fff !important; padding: 0 !important; }
       #receipt-modal button { display: none !important; }
     }
+
+    /* =========================================================================
+       ANIMATED MOVING CLOUDS BACKGROUND (ATMOSPHERIC NOCTURNAL CLOUDS)
+       ========================================================================= */
+    .clouds-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 15%, #0c1a30 0%, #030712 65%, #010409 100%);
+    }
+
+    .cloud-layer {
+      position: absolute;
+      width: 260vw;
+      height: 260vh;
+      top: -80vh;
+      left: -80vw;
+      filter: blur(65px);
+      will-change: transform;
+    }
+
+    .cloud-layer-1 {
+      opacity: 0.6;
+      background: 
+        radial-gradient(circle at 25% 28%, rgba(6, 182, 212, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.25) 0%, transparent 42%);
+      animation: floatClouds1 42s ease-in-out infinite alternate;
+    }
+
+    .cloud-layer-2 {
+      opacity: 0.5;
+      background: 
+        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 60% 45%, rgba(56, 189, 248, 0.24) 0%, transparent 50%);
+      animation: floatClouds2 58s ease-in-out infinite alternate;
+    }
+
+    .cloud-layer-3 {
+      opacity: 0.4;
+      background: 
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.18) 0%, transparent 35%),
+        radial-gradient(circle at 70% 30%, rgba(147, 197, 253, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 30% 70%, rgba(129, 140, 248, 0.24) 0%, transparent 46%);
+      animation: floatClouds3 50s linear infinite;
+    }
+
+    .cloud-puff {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .cloud-puff-1 {
+      width: 650px;
+      height: 320px;
+      top: 10%;
+      left: -320px;
+      background: radial-gradient(ellipse at center, rgba(224, 242, 254, 0.25) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 75%);
+      animation: driftCloudPuff 55s linear infinite;
+    }
+
+    .cloud-puff-2 {
+      width: 820px;
+      height: 400px;
+      top: 42%;
+      left: -420px;
+      background: radial-gradient(ellipse at center, rgba(165, 180, 252, 0.22) 0%, rgba(99, 102, 241, 0.12) 50%, transparent 75%);
+      animation: driftCloudPuff 80s linear infinite;
+      animation-delay: -30s;
+    }
+
+    .cloud-puff-3 {
+      width: 550px;
+      height: 280px;
+      top: 70%;
+      left: -300px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2) 0%, rgba(14, 165, 233, 0.1) 45%, transparent 75%);
+      animation: driftCloudPuff 68s linear infinite;
+      animation-delay: -15s;
+    }
+
+    @keyframes floatClouds1 {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(6vw, 4vh) scale(1.1) rotate(2.5deg); }
+      100% { transform: translate(-5vw, -3vh) scale(0.96) rotate(-2deg); }
+    }
+
+    @keyframes floatClouds2 {
+      0% { transform: translate(0, 0) scale(1.06) rotate(0deg); }
+      50% { transform: translate(-7vw, 5vh) scale(0.94) rotate(-3.5deg); }
+      100% { transform: translate(6vw, -4vh) scale(1.04) rotate(2.5deg); }
+    }
+
+    @keyframes floatClouds3 {
+      0% { transform: translate(-8vw, 0) scale(1); }
+      50% { transform: translate(6vw, -4vh) scale(1.08); }
+      100% { transform: translate(-8vw, 0) scale(1); }
+    }
+
+    @keyframes driftCloudPuff {
+      0% { transform: translateX(-20vw); }
+      100% { transform: translateX(125vw); }
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white pb-24 lg:pb-0">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white pb-24 lg:pb-0 relative">
+
+  <!-- ==================== ANIMATED MOVING CLOUDS BACKGROUND ==================== -->
+  <div class="clouds-container" aria-hidden="true">
+    <div class="cloud-layer cloud-layer-1"></div>
+    <div class="cloud-layer cloud-layer-2"></div>
+    <div class="cloud-layer cloud-layer-3"></div>
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+    <div class="cloud-puff cloud-puff-3"></div>
+  </div>
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
@@ -169,7 +290,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 relative z-10">
 
 
     <!-- ==================== 1. DASHBOARD TAB ==================== -->
