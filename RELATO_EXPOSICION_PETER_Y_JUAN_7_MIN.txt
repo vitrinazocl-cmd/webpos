@@ -3,19 +3,20 @@ RELATO DE EXPOSICION UNIVERSITARIA - WEBPOS AI (7 MINUTOS)
 Expositores: Peter y Juan
 Apoyo visual: PRESENTACION_WEBPOS_AI.pptx (10 laminas)
 Duracion total: 7 minutos exactos (420 segundos)
+Repositorio: https://github.com/vitrinazocl-cmd/webpos (rama main)
 ========================================================================
 
 DISTRIBUCION DE TIEMPOS:
 - Lamina 1  (0:00 - 0:35 | 35 s) : Peter y Juan - Portada y presentacion
 - Lamina 2  (0:35 - 1:30 | 55 s) : Juan y Peter - Problema, beneficios y ROI
-- Lamina 3  (1:30 - 2:15 | 45 s) : Peter        - Arquitectura y funcionamiento
-- Lamina 4  (2:15 - 2:55 | 40 s) : Juan         - Dashboard Ejecutivo
-- Lamina 5  (2:55 - 3:45 | 50 s) : Peter        - Terminal Caja POS
-- Lamina 6  (3:45 - 4:25 | 40 s) : Juan         - Inventario Predictivo
-- Lamina 7  (4:25 - 5:05 | 40 s) : Peter        - Reportes & BI (60 FPS)
+- Lamina 3  (1:30 - 2:20 | 50 s) : Peter        - Stack tecnico, BD y arquitectura
+- Lamina 4  (2:20 - 2:55 | 35 s) : Juan         - Dashboard Ejecutivo
+- Lamina 5  (2:55 - 3:45 | 50 s) : Peter        - Terminal Caja POS y Offline
+- Lamina 6  (3:45 - 4:25 | 40 s) : Juan         - Inventario Predictivo y DOM
+- Lamina 7  (4:25 - 5:05 | 40 s) : Peter        - Reportes & BI (Render 60 FPS)
 - Lamina 8  (5:05 - 5:45 | 40 s) : Juan         - Clientes CRM & RFM
-- Lamina 9  (5:45 - 6:25 | 40 s) : Peter y Juan - Copiloto IA & Studio Creativo
-- Lamina 10 (6:25 - 7:00 | 35 s) : Juan y Peter - Data Lake, Ley 19.628 y cierre
+- Lamina 9  (5:45 - 6:25 | 40 s) : Peter y Juan - Copiloto IA & Canvas Studio
+- Lamina 10 (6:25 - 7:00 | 35 s) : Juan y Peter - ClickHouse, Ley 19.628 y cierre
 
 ------------------------------------------------------------------------
 LAMINA 1: PORTADA EJECUTIVA (0:00 - 0:35 | 35 s)
@@ -23,149 +24,223 @@ LAMINA 1: PORTADA EJECUTIVA (0:00 - 0:35 | 35 s)
 PETER:
 "Muy buenos dias profesores y companeros. Junto a mi companero Juan, hoy
 les vamos a presentar nuestro proyecto WebPos AI: una plataforma SaaS de
-Caja Inteligente e Inteligencia de Negocios, creada para resolver una
-brecha real en el comercio minorista chileno."
+Caja Inteligente e Inteligencia de Negocios, alojada en nuestro
+repositorio GitHub vitrinazocl-cmd/webpos y desplegada en arquitectura
+cloud serverless sobre Netlify."
 
 JUAN:
-"Asi es. Nuestro enfoque es la democratizacion tecnologica: entregarle a
-un almacen de barrio, botilleria o minimarket las mismas herramientas de
-control, analitica e Inteligencia Artificial que hoy solo tienen las
-grandes cadenas de retail, pero de forma simple y por $20.000 pesos al mes."
+"Asi es. Nuestro objetivo es la democratizacion tecnologica: entregarle a
+un almacen de barrio, botilleria o minimarket las mismas capacidades de
+ingenieria de datos, punto de venta e Inteligencia Artificial que usan
+las grandes cadenas de retail, pero por $20.000 pesos al mes."
 
 ------------------------------------------------------------------------
 LAMINA 2: PROBLEMA, BENEFICIOS Y ROI (0:35 - 1:30 | 55 s)
 ------------------------------------------------------------------------
 JUAN:
-"Para entender el por que de esta solucion, hoy mas del 80% de los
-comercios tradicionales sigue trabajando con cuadernos, calculadoras o
-sistemas antiguos. Eso provoca cuatro problemas criticos: no conocen su
-margen real por producto, pierden mercaderia por robo hormiga y
-vencimientos, tienen dificultades al calcular IVA e impuestos ILA ante el
-SII, y los proveedores de software tradicionales los dejan sin soporte."
+"Hoy mas del 80% de los comercios tradicionales sigue trabajando con
+cuadernos, calculadoras o sistemas obsoletos. Eso provoca cuatro dolores
+criticos: desconocimiento del margen real por producto, perdidas por robo
+hormiga y vencimientos, errores al calcular IVA 19% e impuestos ILA ante
+el SII, y abandono de soporte por parte de proveedores tradicionales."
 
 PETER:
-"WebPos AI ataca esos cuatro puntos de raiz. Calcula el margen neto real
-en cada venta, alerta cuantos dias de stock quedan por producto,
-automatiza toda la parte tributaria del SII y entrega acompanamiento
-humano directo. En terminos de retorno de inversion, $20.000 al mes son
-$666 pesos diarios: evitando que se venzan tres productos o reactivando
-dos clientes al mes, el sistema se financia solo."
+"WebPos AI resuelve los cuatro puntos: calcula margen neto al instante,
+predice dias de autonomia de stock, automatiza la normativa del SII y
+entrega soporte humano directo. En retorno de inversion, $20.000 al mes
+son $666 pesos diarios: evitando que se venzan tres productos o
+reactivando dos clientes al mes, el software se paga solo."
 
 ------------------------------------------------------------------------
-LAMINA 3: COMO FUNCIONA - ARQUITECTURA (1:30 - 2:15 | 45 s)
+LAMINA 3: ARQUITECTURA, LENGUAJES Y BASES DE DATOS (1:30 - 2:20 | 50 s)
 ------------------------------------------------------------------------
 PETER:
-"Desde el punto de vista tecnico, la aplicacion funciona en cuatro capas:
-Primero, el Terminal POS en navegador para PC, tablet o movil, que
-incorpora Modo Offline Store-and-Forward: si se cae internet, la caja
-sigue vendiendo y sincroniza al reconectarse.
-Segundo, un motor transaccional PostgreSQL Live con integridad ACID que
-descuenta stock en milisegundos y soporta carga masiva por Excel de mas
-de 10.000 productos.
-Tercero, el motor tributario SII para IVA 19%, impuestos ILA, boleta con
-timbre TED y Libro de Ventas RCV F29.
-Y cuarto, nuestro ecosistema de IA y Data Lake. Todo esto con una puesta
-en marcha en menos de 24 horas."
+"En el plano estrictamente informatico, disenamos una arquitectura
+poliglota y modular orquestada con Docker Compose 3.8 y despliegue
+serverless en Netlify Functions con esbuild:
+- En Backend Enterprise usamos TypeScript 5.3 sobre Node.js con
+  NestJS 10.3, autenticacion JWT y hashing criptografico Argon2.
+- En Frontend manejamos Next.js 15.1 con React 19, TypeScript 5.4 y
+  Tailwind CSS 3.4, ademas de una version SPA autonoma en HTML5,
+  Tailwind y JavaScript ES6+ compilada como PWA con SheetJS para Excel.
+- En Bases de Datos operamos tres motores especializados:
+  1) PostgreSQL 16 Alpine para transacciones ACID multi-tenant con
+     Row-Level Security (RLS) y triggers de auditoria.
+  2) Redis 7 Alpine para cache de sesiones y rate limiting.
+  3) ClickHouse 24.3 Alpine como motor analitico columnar para el
+     Data Lake Nacional."
 
 ------------------------------------------------------------------------
-LAMINA 4: MODULO 1 - DASHBOARD EJECUTIVO (2:15 - 2:55 | 40 s)
+LAMINA 4: MODULO 1 - DASHBOARD EJECUTIVO (2:20 - 2:55 | 35 s)
 ------------------------------------------------------------------------
 JUAN:
-"Ya dentro del sistema en vivo, lo primero que vemos es el Dashboard
-Ejecutivo. En una sola pantalla el dueno monitorea cinco indicadores
-criticos: ventas acumuladas frente al dia anterior, boletas transmitidas
-al SII, ticket promedio, base de 150 clientes activos y telemetria del
-Data Lake.
-Ademas, incluimos un Flujo de Simulacion Dinamico con 277 productos
-reales para capacitar cajeros sin alterar datos reales, y accesos en un
-clic a la Caja POS, al CRM y a la carga de planillas Excel."
+"Ya en la aplicacion en vivo, lo primero que visualiza el usuario es el
+Dashboard Ejecutivo. En una sola vista consolidamos cinco KPIs en tiempo
+real: ventas acumuladas vs el dia anterior, boletas transmitidas al SII,
+ticket promedio, base de 150 clientes y lecturas del Data Lake.
+Tambien incorporamos un Flujo de Simulacion Dinamico con 277 SKUs reales
+para probar la plataforma en vivo, junto a accesos en un clic a la
+Caja POS, CRM y carga masiva Excel."
 
 ------------------------------------------------------------------------
 LAMINA 5: MODULO 2 - TERMINAL CAJA POS (2:55 - 3:45 | 50 s)
 ------------------------------------------------------------------------
 PETER:
-"Aqui vemos el corazon operativo: la Terminal Caja POS, pensada para
-atender rapido en hora punta. El cajero busca por nombre, SKU o codigo
-de barras EAN-13, o filtra por categorias como gaseosas, aguas,
-energeticas, licores y abarrotes.
-A la derecha, el Ticket de Venta desglosa en tiempo real el Subtotal
+"Aqui esta el nucleo operativo: la Terminal Caja POS. Permite buscar por
+nombre, SKU o codigo de barras EAN-13 y filtrar por categorias.
+A la derecha, el Ticket de Venta calcula en milisegundos el Subtotal
 Neto, el IVA del 19%, los impuestos ILA especificos y el total. Permite
-asociar al cliente por RUT, usar atajos de billetes para calcular el
-vuelto exacto, emitir la boleta termica con timbre electronico TED y
-respaldar cada operacion offline si falla la red."
+asociar cliente por RUT, usar atajos de billetes y emitir boleta termica
+con timbre electronico TED.
+Tecnicamente, la caja implementa Modo Offline Store-and-Forward usando
+persistencia local en el navegador: si se cae internet, las ventas se
+encolan localmente y se sincronizan hacia PostgreSQL al volver la red."
 
 ------------------------------------------------------------------------
-LAMINA 6: MODULO 3 - INVENTARIO PREDICTIVO (3:45 - 4:25 | 40 s)
+LAMINA 6: MODULO 3 - INVENTARIO PREDICTIVO Y RENDER (3:45 - 4:25 | 40 s)
 ------------------------------------------------------------------------
 JUAN:
-"Cada venta en caja actualiza al instante el Inventario Centralizado.
-Lo innovador aqui no es solo contar unidades, sino nuestra columna de
-Autonomia en Dias: un algoritmo calcula cuantos dias de stock quedan
-segun la velocidad de salida de cada SKU, anticipando quiebres de stock.
-Tambien muestra el margen comercial neto real —por ejemplo 47% ya
-descontando costos e impuestos—, segmenta por proveedor y permite enviar
-un producto directo al modulo de marketing para liquidar sobrestock."
+"Cada venta en caja actualiza el Inventario Centralizado. Calculamos la
+Autonomia en Dias (Runway) cruzando stock fisico con velocidad de salida,
+y mostramos el margen neto real —por ejemplo 47% tras costos e impuestos.
+En renderizacion web, para listar cientos o miles de filas sin lag,
+aplicamos optimizacion CSS nativa con content-visibility: auto y
+contain-intrinsic-size: 48px en las tablas, ademas de tabular-nums para
+alineacion numerica exacta de precios en pesos chilenos."
 
 ------------------------------------------------------------------------
-LAMINA 7: MODULO 4 - REPORTES & BI EN VIVO (4:25 - 5:05 | 40 s)
+LAMINA 7: MODULO 4 - REPORTES & BI A 60 FPS (4:25 - 5:05 | 40 s)
 ------------------------------------------------------------------------
 PETER:
-"En Business Intelligence y Reportes incorporamos telemetria en vivo a
-60 cuadros por segundo con tres graficos reactivos: la curva de
-facturacion minuto a minuto para detectar horas punta, la cuota de
-mercado por marcas para ver cuanto pesa cada fabricante, y un Top 5 de
-rotacion tipo bar race para optimizar gondolas.
-Ademas, arriba a la derecha se exporta en un clic el Libro de Ventas RCV
-para el formulario F29 del SII y toda la analitica en Excel."
+"En Business Intelligence y Reportes logramos telemetria en vivo a 60
+cuadros por segundo. Los tres graficos reactivos —curva de facturacion
+minuto a minuto, cuota de mercado por marcas y Top 5 Bar Race— se
+renderizan mediante graficos vectoriales SVG con shape-rendering:
+geometricPrecision y suavizado de fuentes antialiased, garantizando
+nitidez total sin sobrecargar el navegador. Ademas, con SheetJS se
+exporta en un clic el Libro de Ventas RCV para el SII (F29) a Excel."
 
 ------------------------------------------------------------------------
 LAMINA 8: MODULO 5 - CLIENTES CRM & RFM (5:05 - 5:45 | 40 s)
 ------------------------------------------------------------------------
 JUAN:
-"El quinto modulo es el CRM con segmentacion RFM automatizada, es decir,
-clasifica a los clientes segun Recencia, Frecuencia y Valor Monetario.
-Sobre una base verificada por RUT, identifica automaticamente a los
-clientes VIP, a los clientes Frecuentes y levanta una alerta critica de
-clientes En Riesgo de Fuga cuando llevan mas de 45 dias sin comprar.
-Desde la misma tabla podemos ver su marca favorita y asignarlo directo
-a la Caja POS con un clic."
+"El quinto modulo es el CRM con segmentacion RFM automatizada: evalua
+Recencia, Frecuencia y Valor Monetario sobre una base con RUT verificado.
+Clasifica automaticamente a los clientes VIP, a los Frecuentes y levanta
+una alerta de clientes En Riesgo de Fuga cuando superan 45 dias sin
+comprar. Con un clic podemos asignar al cliente directo a la Caja POS."
 
 ------------------------------------------------------------------------
-LAMINA 9: COPILOTO IA & STUDIO CREATIVO IA (5:45 - 6:25 | 40 s)
+LAMINA 9: COPILOTO IA & STUDIO CREATIVO (5:45 - 6:25 | 40 s)
 ------------------------------------------------------------------------
 PETER:
-"En esta lamina vemos el valor diferencial de la Inteligencia Artificial.
-A la izquierda, el Copiloto WebPos AI permite consultar la base
-PostgreSQL en lenguaje natural: el comerciante pregunta cual es su
-producto mas vendido o que tiene riesgo de quiebre y obtiene la
-respuesta exacta en menos de un segundo."
+"En Inteligencia Artificial, a la izquierda el Copiloto WebPos AI
+consulta directamente la capa de datos para responder en lenguaje
+natural en menos de un segundo preguntas sobre productos mas vendidos,
+clientes VIP o riesgo de quiebre de stock."
 
 JUAN:
-"Y a la derecha, el Studio Creativo IA toma los productos y precios del
-inventario para generar en segundos flyers en alta definicion 1080x1920,
-fotos, videos y logos en 35 estilos visuales, con codigo QR listo para
-publicar ofertas por WhatsApp."
+"Y a la derecha, el Studio Creativo IA utiliza renderizado programatico
+en HTML5 Canvas 2D a resolucion Full HD vertical de 1080x1920 pixeles.
+Toma los precios reales del inventario y genera flyers, fotos, videos y
+logos en 35 estilos visuales con codigo QR listo para WhatsApp."
 
 ------------------------------------------------------------------------
-LAMINA 10: DATA LAKE B2B, LEY 19.628 Y CIERRE (6:25 - 7:00 | 35 s)
+LAMINA 10: CLICKHOUSE, LEY 19.628 Y CIERRE (6:25 - 7:00 | 35 s)
 ------------------------------------------------------------------------
 JUAN:
-"Finalmente, el modulo Data Lake Nacional permite generar telemetria
-sell-out B2B para marcas de consumo masivo, cumpliendo estrictamente las
-Leyes chilenas 19.628 y 21.096 de proteccion de datos: todo dato
-personal como RUT, nombre y telefono se anonimiza criptograficamente con
-SHA-256, bonificando al comerciante."
+"Para cerrar, el modulo Data Lake Nacional ingesta eventos de venta
+sell-out en ClickHouse 24.3 para analitica de consumo masivo. Cumplimos
+estrictamente las Leyes chilenas 19.628 y 21.096: todo dato personal
+(RUT, nombre y telefono) se disocia criptograficamente mediante SHA-256
+antes de salir del nodo del comerciante."
 
 PETER:
-"En conclusion, WebPos AI integra operacion de caja, cumplimiento SII,
-inventario predictivo, CRM e Inteligencia Artificial en una sola
-herramienta accesible para el comercio local. Muchas gracias por su
-atencion, quedamos atentos a sus preguntas."
+"En resumen, WebPos AI combina ingenieria de software moderna, base de
+datos ACID, analitica columnar, renderizado a 60 FPS e IA aplicada al
+comercio real. Muchas gracias por su atencion, quedamos atentos a sus
+preguntas."
+
 
 ========================================================================
-TIPS RAPIDOS PARA PETER Y JUAN:
-1. Practiquen el pase de palabra ("Como mencionaba Juan...", "Exacto, Peter...").
-2. En cada lamina, senalen con la mano el pantallazo que corresponde.
-3. Si van cortos de tiempo, acorten las laminas 4 y 6; mantengan intactas
-   la Lamina 2 (problema/ROI), Lamina 5 (Caja POS) y Lamina 9 (IA).
+ANEXO TECNICO INFORMATICO (RESPALDO PARA PREGUNTAS DEL JURADO)
+========================================================================
+
+1. REPOSITORIO Y CONTROL DE VERSIONES
+- Plataforma: GitHub
+- URL: https://github.com/vitrinazocl-cmd/webpos
+- Rama principal: main (sincronizada desde local master)
+- Estructura del proyecto:
+  * /backend   -> Microservicios NestJS (TypeScript)
+  * /frontend  -> Aplicacion Next.js + React (TypeScript)
+  * /database  -> Scripts SQL para PostgreSQL y ClickHouse
+  * /netlify   -> Funciones serverless (api.mts) y migraciones
+  * /netlify-deploy & index.html -> SPA/PWA autonoma lista para produccion
+
+2. LENGUAJES DE PROGRAMACION Y FRAMEWORKS
+- Backend Enterprise (/backend):
+  * Lenguaje: TypeScript 5.3.3 sobre Node.js (compilado con tsc)
+  * Framework: NestJS 10.3.0 (@nestjs/common, @nestjs/core, platform-express)
+  * Modulos: core (database, security, tenancy) + modules (pos, inventory,
+    datalake, ai-copilot, api)
+  * Seguridad y validacion: @nestjs/jwt 10.2, @nestjs/passport, argon2
+    (hashing de contrasenas), class-validator y class-transformer
+- Frontend Enterprise (/frontend):
+  * Lenguaje: TypeScript 5.4.5 + TSX
+  * Framework: Next.js 15.1.0 + React 19.0.0
+  * Estilos e iconos: Tailwind CSS 3.4.1, PostCSS 8.4, lucide-react
+- Aplicacion WebPOS Autonoma (index.html / netlify-deploy/index.html):
+  * Lenguajes: HTML5, CSS3 (Tailwind CSS CDN darkMode: 'class') y
+    JavaScript ES6+
+  * Librerias cliente: SheetJS (xlsx@0.18.5) para lectura/escritura de
+    archivos .xlsx/.csv e iconos Lucide
+  * Configuracion PWA: meta tags apple-mobile-web-app y viewport-fit=cover
+- Capa Serverless (/netlify):
+  * Lenguaje: TypeScript (.mts) empaquetado con esbuild
+  * SDKs: @netlify/functions 6.1.1 y @netlify/database 2.0.3
+
+3. ARQUITECTURA DE BASES DE DATOS (PERSISTENCIA POLIGLOTA)
+- PostgreSQL 16 Alpine (Base Operacional - webpos_operational):
+  * Driver Node: pg 8.11.3
+  * Caracteristicas: Integridad ACID, aislamiento multi-tenant mediante
+    Row-Level Security (RLS), triggers de auditoria (02_audit_and_triggers.sql)
+    y carga inicial de inventario real (04_seed_real_inventory_2026.sql).
+- Redis 7 Alpine (Cache & Control de Trafico):
+  * Driver Node: ioredis 5.3.2
+  * Uso: Cache en memoria de baja latencia, manejo de sesiones y Rate Limiting.
+- ClickHouse 24.3 Alpine (Data Lake Analitico - national_consumption_lake):
+  * Puertos: 8123 (HTTP API) y 9000 (TCP nativo)
+  * Uso: Almacenamiento columnar de alta compresion para telemetria sell-out
+    B2B y analisis masivo de codigos de barra EAN-13
+    (03_datalake_analytics.sql y 05_datalake_real_barcodes_2026.sql).
+- Persistencia Local Offline (Navegador):
+  * Cola Store-and-Forward en almacenamiento local para continuidad
+    operativa ante caidas de red.
+
+4. RENDERIZACION ESPECIFICA Y OPTIMIZACION GRAFICA
+- Monitor BI a 60 FPS:
+  * Graficos vectoriales SVG dinamicos con shape-rendering: geometricPrecision
+    para lineas, donas de cuota de mercado y barras animadas (Bar Race).
+- Studio Creativo IA:
+  * Renderizado en tiempo real sobre HTML5 Canvas 2D a resolucion HD
+    vertical 1080 x 1920 px (formato Story / WhatsApp 9:16), dibujando
+    fondos procedurales, tipografias, precios, insignias y codigos QR.
+- Optimizacion de Tablas y Tipografia:
+  * Virtualizacion CSS nativa en filas de inventario/CRM mediante
+    content-visibility: auto y contain-intrinsic-size: 48px.
+  * Nitidez de texto con -webkit-font-smoothing: antialiased,
+    text-rendering: optimizeLegibility y font-variant-numeric: tabular-nums
+    para cifras monetarias alineadas.
+
+5. INFRAESTRUCTURA, CONTENEDORES Y DESPLIEGUE
+- Contenedores locales/on-premise: Docker Compose v3.8 (docker-compose.yml)
+  orquestando postgres, redis, clickhouse y backend.
+- Produccion Cloud: Netlify (netlify.toml) publicando el directorio
+  netlify-deploy con enrutamiento SPA (status 200 a /index.html) y API
+  serverless en netlify/functions.
+- Seguridad y Privacidad (Chile):
+  * Cumplimiento tributario SII: Boletas, IVA 19%, ILA (alcoholes 20.5%-31.5%
+    y bebidas 10%-18%), Timbre TED y Libro de Ventas RCV F29.
+  * Leyes 19.628 y 21.096: Disociacion criptografica SHA-256 de datos
+    personales (RUT, nombre, telefono) antes de ingesta al Data Lake.
 ========================================================================
