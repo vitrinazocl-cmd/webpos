@@ -7,9 +7,9 @@ services:
     container_name: webpos-postgres
     restart: always
     environment:
-      POSTGRES_USER: webpos_admin
-      POSTGRES_PASSWORD: enterprise_secure_password_2026
-      POSTGRES_DB: webpos_operational
+      POSTGRES_USER: ${POSTGRES_USER:-webpos_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_postgres_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-webpos_operational}
     ports:
       - "5432:5432"
     volumes:
@@ -30,7 +30,7 @@ services:
     restart: always
     ports:
       - "6379:6379"
-    command: redis-server --requirepass enterprise_redis_password_2026
+    command: redis-server --requirepass ${REDIS_PASSWORD:-change_me_redis_dev}
     volumes:
       - redis_data:/data
 
@@ -43,9 +43,9 @@ services:
       - "8123:8123" # HTTP API
       - "9000:9000" # Native TCP client
     environment:
-      CLICKHOUSE_DB: national_consumption_lake
-      CLICKHOUSE_USER: datalake_admin
-      CLICKHOUSE_PASSWORD: lake_telemetry_secure_pwd
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-national_consumption_lake}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-datalake_admin}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-change_me_clickhouse_dev}
     volumes:
       - clickhouse_data:/var/lib/clickhouse
       - ./database/03_datalake_analytics.sql:/docker-entrypoint-initdb.d/03_datalake_analytics.sql
@@ -60,11 +60,12 @@ services:
     restart: always
     environment:
       PORT: 4000
-      DATABASE_URL: postgres://webpos_admin:enterprise_secure_password_2026@postgres:5432/webpos_operational
-      REDIS_URL: redis://:enterprise_redis_password_2026@redis:6379
+      DATABASE_URL: postgres://${POSTGRES_USER:-webpos_admin}:${POSTGRES_PASSWORD:-change_me_postgres_dev}@postgres:5432/${POSTGRES_DB:-webpos_operational}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-change_me_redis_dev}@redis:6379
       LAKE_CLICKHOUSE_HOST: clickhouse
-      JWT_SECRET: webpos_jwt_secret_key_unicorn_tier_latam
-      LAKE_PEPPER_SALT: webpos-chile-lake-pepper-secret-key-2026
+      JWT_SECRET: ${JWT_SECRET:-change_me_jwt_secret_dev}
+      LAKE_PEPPER_SALT: ${LAKE_PEPPER_SALT:-change_me_lake_pepper_dev}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
     ports:
       - "4000:4000"
     depends_on:

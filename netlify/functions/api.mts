@@ -7,29 +7,94 @@ const BASE_TRANSACTIONS_COUNT = 68;
 const BASE_TOTAL_SALES_CLP = 489500;
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQ = 120;
+const rateBucket = new Map<string, { count: number; resetAt: number }>();
 
 function resolveDb() {
   const conn = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
   return conn ? getDatabase({ connectionString: conn }) : getDatabase();
 }
 
-function getCorsHeaders(): Record<string, string> {
+function getAllowedOrigin(req?: Request): string {
+  const origin = req?.headers.get("origin") || "";
+  const configured = (process.env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (origin && configured.includes(origin)) return origin;
+  if (
+    origin &&
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)
+  ) {
+    return origin;
+  }
+  if (
+    origin &&
+    /^https:\/\/[a-z0-9-]+\.(netlify\.app|webprochile\.cl)$/i.test(origin)
+  ) {
+    return origin;
+  }
+  return configured[0] || "https://webprochile.cl";
+}
+
+function getCorsHeaders(req?: Request): Record<string, string> {
   return {
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": getAllowedOrigin(req),
+    "Vary": "Origin",
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, x-tenant-id, x-user-id, x-user-role",
-    "Cache-Control": "no-store",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, x-tenant-id, x-user-id, x-user-role",
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
   };
 }
 
-function jsonResponse(data: unknown, status = 200): Response {
+function jsonResponse(data: unknown, status = 200, req?: Request, extraHeaders?: Record<string, string>): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      ...getCorsHeaders(),
+      ...getCorsHeaders(req),
+      ...(extraHeaders || {}),
     },
   });
+}
+
+function checkRateLimit(req: Request, path: string): { allowed: boolean; retryAfter: number } {
+  const ip =
+    req.headers.get("x-nf-client-connection-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  const key = `${ip}:${path.startsWith("/api/sales") ? "sales" : "api"}`;
+  const now = Date.now();
+  const entry = rateBucket.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateBucket.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { allowed: true, retryAfter: 0 };
+  }
+  entry.count += 1;
+  if (entry.count > RATE_LIMIT_MAX_REQ) {
+    return { allowed: false, retryAfter: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+  return { allowed: true, retryAfter: 0 };
+}
+
+function sanitizeText(val: unknown, maxLen = 200): string {
+  return String(val ?? "")
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function escapeXml(val: string): string {
+  return String(val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
 function resolveTenantContext(req: Request) {
@@ -187,16 +252,27 @@ async function fetchBootstrapPayload(client: any, tenantId: string) {
 
 function buildDteXml(folio: number, totalClp: number, clientRut: string): string {
   const ts = new Date().toISOString();
-  return `<TED version="1.0"><DD><RE>76192834-5</RE><TD>39</TD><F>${folio}</F><FE>${ts.slice(0, 10)}</FE><RR>${clientRut}</RR><MNT>${Math.round(totalClp)}</MNT><TSTED>${ts}</TSTED></DD></TED>`;
+  const safeRut = escapeXml(sanitizeText(clientRut || "66666666-6", 20));
+  return `<TED version="1.0"><DD><RE>76192834-5</RE><TD>39</TD><F>${Math.round(folio)}</F><FE>${ts.slice(0, 10)}</FE><RR>${safeRut}</RR><MNT>${Math.round(totalClp)}</MNT><TSTED>${ts}</TSTED></DD></TED>`;
 }
 
 export default async function handler(req: Request, _context: Context): Promise<Response> {
   if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: getCorsHeaders() });
+    return new Response(null, { status: 204, headers: getCorsHeaders(req) });
   }
 
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/api";
+  const rl = checkRateLimit(req, path);
+  if (!rl.allowed) {
+    console.warn(JSON.stringify({ event: "RATE_LIMIT_EXCEEDED", path, ts: new Date().toISOString() }));
+    return jsonResponse(
+      { ok: false, error: "Demasiadas solicitudes. Intente nuevamente en unos segundos." },
+      429,
+      req,
+      { "Retry-After": String(rl.retryAfter) }
+    );
+  }
   const { tenantId, userId } = resolveTenantContext(req);
 
   try {
@@ -1108,16 +1184,28 @@ export default async function handler(req: Request, _context: Context): Promise<
       return jsonResponse({ ok: true, creative: creativeResult });
     }
 
-    return jsonResponse({ ok: false, error: `Ruta no encontrada: ${req.method} ${path}` }, 404);
+    return jsonResponse({ ok: false, error: "Ruta no encontrada." }, 404, req);
   } catch (err: any) {
-    console.error("[WebPos API Error]", err);
+    const requestId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    console.error(
+      JSON.stringify({
+        event: "API_INTERNAL_ERROR",
+        requestId,
+        path,
+        method: req.method,
+        message: err?.message,
+        code: err?.code,
+        ts: new Date().toISOString(),
+      })
+    );
     return jsonResponse(
       {
         ok: false,
-        error: err?.message || "Error interno del servidor.",
-        code: err?.code || "INTERNAL_ERROR",
+        error: "Error interno del servidor. Contacte a soporte con el código de referencia.",
+        requestId,
       },
-      500
+      500,
+      req
     );
   }
 }
