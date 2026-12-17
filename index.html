@@ -655,7 +655,91 @@
 
     <!-- ==================== 4. REPORTES & BUSINESS INTELLIGENCE TAB ==================== -->
     <section id="view-reports" class="tab-view hidden space-y-4 sm:space-y-6">
-      
+
+      <!-- ==================== 3 GRÁFICOS DINÁMICOS EN VIVO (ARRIBA DEL MONITOR) ==================== -->
+      <div class="bg-slate-900/90 p-4 sm:p-6 rounded-3xl border border-purple-500/30 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+          
+          <!-- CHART 1: LIVE REVENUE STREAM TIMELINE -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
+                  <span>1. Curva de Facturación en Vivo</span>
+                </h4>
+                <p class="text-[11px] text-slate-400">Evolución minuto a minuto ($ CLP)</p>
+              </div>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">STREAM</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
+              <canvas id="chart-sales-timeline" width="460" height="260" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Chart 1 Footer -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span id="chart1-peak-label">Pico: $148.000 CLP</span>
+              <span class="text-emerald-400 font-semibold flex items-center space-x-1">
+                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                <span>Tendencia Positiva</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- CHART 2: BRAND & CATEGORY ROTATING DONUT -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="pie-chart" class="w-4 h-4 text-purple-400"></i>
+                  <span>2. Cuota de Mercado por Marcas</span>
+                </h4>
+                <p class="text-[11px] text-slate-400">Distribución porcentual en facturación</p>
+              </div>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">ROTACIÓN</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
+              <canvas id="chart-brand-donut" width="460" height="260" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Chart 2 Footer Legend -->
+            <div id="chart2-legend" class="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-1.5 text-[10px]">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- CHART 3: FASTEST MOVING PRODUCTS BAR RACE -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
+                  <span>3. Top 5 Productos en Rotación</span>
+                </h4>
+                <p class="text-[11px] text-slate-400">Velocidad de venta y carrera de stock</p>
+              </div>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">BAR RACE</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
+              <canvas id="chart-top-products" width="460" height="260" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Chart 3 Footer -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span id="chart3-total-units">Unidades vendidas: 0</span>
+              <span class="text-amber-300 font-semibold">★ Ranking Dinámico</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <!-- Reports Header with Simulator controls -->
       <div class="bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 p-4 sm:p-6 rounded-2xl border border-purple-900/50 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -794,88 +878,6 @@
             <div id="hud-top-product" class="text-sm sm:text-base font-black text-amber-300 truncate">Cachantún 1.6L</div>
             <div id="hud-top-product-units" class="text-[10px] text-slate-400 truncate">124 unidades vendidas</div>
           </div>
-        </div>
-
-        <!-- 3 DYNAMIC CHARTS GRID -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-          
-          <!-- CHART 1: LIVE REVENUE STREAM TIMELINE -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
-            <div class="flex items-center justify-between">
-              <div>
-                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
-                  <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
-                  <span>1. Curva de Facturación en Vivo</span>
-                </h4>
-                <p class="text-[11px] text-slate-400">Evolución minuto a minuto ($ CLP)</p>
-              </div>
-              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">STREAM</span>
-            </div>
-
-            <!-- Canvas Container -->
-            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
-              <canvas id="chart-sales-timeline" width="460" height="260" class="w-full h-full object-contain"></canvas>
-            </div>
-
-            <!-- Chart 1 Footer -->
-            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-              <span id="chart1-peak-label">Pico: $148.000 CLP</span>
-              <span class="text-emerald-400 font-semibold flex items-center space-x-1">
-                <i data-lucide="trending-up" class="w-3 h-3"></i>
-                <span>Tendencia Positiva</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- CHART 2: BRAND & CATEGORY ROTATING DONUT -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
-            <div class="flex items-center justify-between">
-              <div>
-                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
-                  <i data-lucide="pie-chart" class="w-4 h-4 text-purple-400"></i>
-                  <span>2. Cuota de Mercado por Marcas</span>
-                </h4>
-                <p class="text-[11px] text-slate-400">Distribución porcentual en facturación</p>
-              </div>
-              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">ROTACIÓN</span>
-            </div>
-
-            <!-- Canvas Container -->
-            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
-              <canvas id="chart-brand-donut" width="460" height="260" class="w-full h-full object-contain"></canvas>
-            </div>
-
-            <!-- Chart 2 Footer Legend -->
-            <div id="chart2-legend" class="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-1.5 text-[10px]">
-              <!-- Dynamically populated -->
-            </div>
-          </div>
-
-          <!-- CHART 3: FASTEST MOVING PRODUCTS BAR RACE -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 relative overflow-hidden group">
-            <div class="flex items-center justify-between">
-              <div>
-                <h4 class="text-xs sm:text-sm font-bold text-white flex items-center space-x-1.5">
-                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
-                  <span>3. Top 5 Productos en Rotación</span>
-                </h4>
-                <p class="text-[11px] text-slate-400">Velocidad de venta y carrera de stock</p>
-              </div>
-              <span class="px-2 py-0.5 text-[9px] font-mono font-bold rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">BAR RACE</span>
-            </div>
-
-            <!-- Canvas Container -->
-            <div class="relative w-full aspect-[4/3] max-h-[260px] flex items-center justify-center">
-              <canvas id="chart-top-products" width="460" height="260" class="w-full h-full object-contain"></canvas>
-            </div>
-
-            <!-- Chart 3 Footer -->
-            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-              <span id="chart3-total-units">Unidades vendidas: 0</span>
-              <span class="text-amber-300 font-semibold">★ Ranking Dinámico</span>
-            </div>
-          </div>
-
         </div>
 
       </div>
