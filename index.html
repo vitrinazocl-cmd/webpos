@@ -6501,6 +6501,33 @@
       ctx.restore();
     }
 
+    function drawSimulatedQrCode(ctx, x, y, size) {
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x, y, size, size);
+      var cells = 7;
+      var pad = 4;
+      var cellSize = (size - pad * 2) / cells;
+      var pattern = [
+        [1,1,1,0,1,1,1],
+        [1,0,1,1,1,0,1],
+        [1,1,1,0,1,1,1],
+        [0,1,0,1,0,1,0],
+        [1,1,1,1,0,1,1],
+        [1,0,1,0,1,0,1],
+        [1,1,1,0,1,1,1]
+      ];
+      ctx.fillStyle = '#0f172a';
+      for (var r = 0; r < cells; r++) {
+        for (var c = 0; c < cells; c++) {
+          if (pattern[r][c]) {
+            ctx.fillRect(x + pad + c * cellSize, y + pad + r * cellSize, Math.ceil(cellSize), Math.ceil(cellSize));
+          }
+        }
+      }
+      ctx.restore();
+    }
+
     function drawPhotoCanvas(ctx, w, h, d) {
       var vs = (typeof VISUAL_STYLES_MAP !== 'undefined' && VISUAL_STYLES_MAP[d.style]) ? VISUAL_STYLES_MAP[d.style] : { photoBg: ['#ffffff', '#f1f5f9', '#94a3b8'], podium: ['rgba(15, 23, 42, 0.08)', 'rgba(15, 23, 42, 0.35)'] };
       // Backdrop Studio Lighting
