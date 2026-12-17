@@ -3315,6 +3315,18 @@
               simulatedTotalSalesClp = Number(res.metrics.totalSalesClp || simulatedTotalSalesClp);
             }
             setDbStatusIndicator(true, 'PostgreSQL Live');
+            var simCount = Number(res.simulatedCount || numSales);
+            for (var si = 0; si < Math.min(simCount, 50); si++) {
+              saveSaleRecord({
+                folio: Math.floor(100000 + Math.random() * 900000),
+                source: 'Simulación',
+                clientName: 'CONSUMIDOR FINAL',
+                clientRut: '66.666.666-6',
+                itemsSummary: 'Venta simulada (PostgreSQL)',
+                paymentMethod: (si % 2 === 0) ? 'DEBITO' : 'EFECTIVO',
+                total: Math.round((Number(res.metrics?.totalSalesClp || 7500) / Math.max(1, Number(res.metrics?.totalTransactions || 1))))
+              });
+            }
             renderAllViews();
             alert('¡Simulación persistida en PostgreSQL! Se registraron ' + (res.simulatedCount || numSales) + ' transacciones reales con descuento de stock y actualización de clientes.');
             return;
@@ -3357,8 +3369,8 @@
             source: 'Simulación',
             clientName: 'CONSUMIDOR FINAL',
             clientRut: '66.666.666-6',
-            itemsSummary: numItems + ' ítem(s) simulados',
-            paymentMethod: (i % 2 === 0) ? 'DEBITO' : 'EFECTIVO',
+            itemsSummary: itemCount + ' ítem(s) simulados',
+            paymentMethod: (s % 2 === 0) ? 'DEBITO' : 'EFECTIVO',
             total: saleTotal
           });
         }
