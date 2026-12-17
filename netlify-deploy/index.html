@@ -245,6 +245,13 @@
 
         <!-- Right Quick Actions -->
         <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <!-- Saved Sales History Button -->
+          <button type="button" id="btn-saved-sales" onclick="openSavedSalesModal()" class="px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 whitespace-nowrap" title="Guardar y ver todas las ventas generadas">
+            <i data-lucide="receipt" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+            <span class="hidden sm:inline">Ventas</span>
+            <span id="saved-sales-badge" class="px-1.5 py-0.5 rounded-md bg-emerald-500/30 text-emerald-200 text-[10px] font-mono leading-none">0</span>
+          </button>
+
           <!-- Simulation Trigger Button -->
           <button type="button" onclick="runSalesSimulation(25)" class="px-2 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center gap-1.5 transition-all active:scale-95 whitespace-nowrap" title="Generar flujo de ventas con clientes asignados">
             <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
@@ -2613,6 +2620,72 @@
     </div>
   </div>
 
+  <!-- ==================== SAVED SALES ONLY MODAL ==================== -->
+  <div id="saved-sales-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-emerald-500/30 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/60">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white">Registro de Ventas Generadas</h3>
+            <p class="text-xs text-slate-400">Historial persistente en tiempo real (solo ventas generadas)</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportSavedSalesExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Guardar Excel</span>
+          </button>
+          <button type="button" onclick="clearSavedSalesHistory()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold transition-all">
+            Limpiar
+          </button>
+          <button type="button" onclick="closeSavedSalesModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="Cerrar">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 border-b border-slate-800/80 bg-slate-950/30 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">Ventas Guardadas</div>
+          <div id="saved-sales-total-count" class="text-lg font-black text-white font-mono mt-0.5">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">Total Facturado</div>
+          <div id="saved-sales-total-amount" class="text-lg font-black text-emerald-400 font-mono mt-0.5">$0</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">Estado Persistencia</div>
+          <div class="text-xs font-bold text-cyan-400 mt-1 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Guardado Automático Activo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto p-4">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
+              <th class="py-2.5 px-2 font-semibold">Folio</th>
+              <th class="py-2.5 px-2 font-semibold">Fecha / Hora</th>
+              <th class="py-2.5 px-2 font-semibold">Origen</th>
+              <th class="py-2.5 px-2 font-semibold">Cliente / RUT</th>
+              <th class="py-2.5 px-2 font-semibold">Detalle</th>
+              <th class="py-2.5 px-2 font-semibold">Pago</th>
+              <th class="py-2.5 px-2 font-semibold text-right">Neto</th>
+              <th class="py-2.5 px-2 font-semibold text-right">IVA 19%</th>
+              <th class="py-2.5 px-2 font-semibold text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="saved-sales-tbody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     // =========================================================================
@@ -2637,6 +2710,142 @@
     // WEBPOS CORFO ENTERPRISE CAPABILITIES: AUDIO, OFFLINE QUEUE, DTE & RCV
     // =========================================================================
     var OFFLINE_QUEUE_KEY = 'webpos_offline_sales_queue';
+    var SAVED_SALES_KEY = 'webpos_saved_sales_history';
+
+    function getSavedSalesHistory() {
+      try {
+        var list = JSON.parse(localStorage.getItem(SAVED_SALES_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSavedSalesHistory(list) {
+      try {
+        localStorage.setItem(SAVED_SALES_KEY, JSON.stringify(list.slice(0, 500)));
+      } catch (e) {}
+      updateSavedSalesBadge();
+    }
+
+    function saveSaleRecord(rec) {
+      var list = getSavedSalesHistory();
+      var total = Math.round(Number(rec.total || 0));
+      var neto = Math.round(total / 1.19);
+      var iva = total - neto;
+      list.unshift({
+        folio: rec.folio || Math.floor(100000 + Math.random() * 900000),
+        timestamp: rec.timestamp || new Date().toISOString(),
+        source: rec.source || 'Caja POS',
+        clientName: rec.clientName || 'CONSUMIDOR FINAL',
+        clientRut: rec.clientRut || '66.666.666-6',
+        itemsSummary: rec.itemsSummary || 'Venta en Caja',
+        paymentMethod: rec.paymentMethod || 'DEBITO',
+        neto: neto,
+        iva: iva,
+        total: total
+      });
+      persistSavedSalesHistory(list);
+    }
+
+    function updateSavedSalesBadge() {
+      var list = getSavedSalesHistory();
+      var badge = document.getElementById('saved-sales-badge');
+      if (badge) badge.textContent = String(list.length);
+    }
+
+    function openSavedSalesModal() {
+      // Force-sync storage and render latest sales
+      var list = getSavedSalesHistory();
+      persistSavedSalesHistory(list);
+      renderSavedSalesModal();
+      var modal = document.getElementById('saved-sales-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
+    function closeSavedSalesModal() {
+      var modal = document.getElementById('saved-sales-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderSavedSalesModal() {
+      var list = getSavedSalesHistory();
+      var tbody = document.getElementById('saved-sales-tbody');
+      var countEl = document.getElementById('saved-sales-total-count');
+      var amountEl = document.getElementById('saved-sales-total-amount');
+
+      var sum = list.reduce(function(acc, s) { return acc + Number(s.total || 0); }, 0);
+      if (countEl) countEl.textContent = String(list.length);
+      if (amountEl) amountEl.textContent = '$' + Math.round(sum).toLocaleString('es-CL');
+
+      if (!tbody) return;
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="py-10 text-center text-slate-400 text-xs">Aún no hay ventas generadas en esta sesión. Realiza una venta en Caja POS o simula ventas para verlas guardadas aquí.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(function(s) {
+        var dt = new Date(s.timestamp);
+        var timeStr = isNaN(dt.getTime()) ? String(s.timestamp) : dt.toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' });
+        var srcBadge = s.source === 'Caja POS'
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Caja POS</span>'
+          : '<span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">' + escHtml(s.source) + '</span>';
+        return '<tr class="hover:bg-slate-800/40">' +
+          '<td class="py-2.5 px-2 font-mono font-bold text-cyan-400">#' + escHtml(String(s.folio)) + '</td>' +
+          '<td class="py-2.5 px-2 text-slate-300 whitespace-nowrap">' + escHtml(timeStr) + '</td>' +
+          '<td class="py-2.5 px-2 whitespace-nowrap">' + srcBadge + '</td>' +
+          '<td class="py-2.5 px-2"><div class="font-semibold text-white">' + escHtml(s.clientName) + '</div><div class="text-[10px] text-slate-400 font-mono">' + escHtml(s.clientRut) + '</div></td>' +
+          '<td class="py-2.5 px-2 text-slate-300 max-w-[220px] truncate">' + escHtml(s.itemsSummary) + '</td>' +
+          '<td class="py-2.5 px-2"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono text-[10px]">' + escHtml(s.paymentMethod) + '</span></td>' +
+          '<td class="py-2.5 px-2 text-right font-mono text-slate-300">$' + Number(s.neto || 0).toLocaleString('es-CL') + '</td>' +
+          '<td class="py-2.5 px-2 text-right font-mono text-slate-400">$' + Number(s.iva || 0).toLocaleString('es-CL') + '</td>' +
+          '<td class="py-2.5 px-2 text-right font-mono font-bold text-emerald-400">$' + Number(s.total || 0).toLocaleString('es-CL') + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function exportSavedSalesExcel() {
+      var list = getSavedSalesHistory();
+      if (list.length === 0) {
+        alert('No hay ventas guardadas para exportar.');
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        alert('Biblioteca de exportación cargando...');
+        return;
+      }
+      var rows = list.map(function(s) {
+        return {
+          'Folio': s.folio,
+          'Fecha Hora': s.timestamp,
+          'Origen': s.source,
+          'Cliente': s.clientName,
+          'RUT': s.clientRut,
+          'Detalle Productos': s.itemsSummary,
+          'Medio Pago': s.paymentMethod,
+          'Neto CLP': s.neto,
+          'IVA 19% CLP': s.iva,
+          'Total CLP': s.total
+        };
+      });
+      var ws = XLSX.utils.json_to_sheet(rows);
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Ventas_Generadas');
+      XLSX.writeFile(wb, 'WebPOS_Ventas_Generadas_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+      playPosBeep('success');
+    }
+
+    function clearSavedSalesHistory() {
+      persistSavedSalesHistory([]);
+      renderSavedSalesModal();
+    }
 
     function playPosBeep(type) {
       try {
@@ -3143,6 +3352,15 @@
 
           simulatedTransactionsCount++;
           simulatedTotalSalesClp += saleTotal;
+          saveSaleRecord({
+            folio: Math.floor(100000 + Math.random() * 900000),
+            source: 'Simulación',
+            clientName: 'CONSUMIDOR FINAL',
+            clientRut: '66.666.666-6',
+            itemsSummary: numItems + ' ítem(s) simulados',
+            paymentMethod: (i % 2 === 0) ? 'DEBITO' : 'EFECTIVO',
+            total: saleTotal
+          });
         }
 
         recordSaleEventInDynamicCharts(saleTotal, 'Simulación de Ventas');
@@ -4500,6 +4718,16 @@
         }
 
         recordSaleEventInDynamicCharts(total, (cart[0] ? cart[0].name : 'Venta en Caja POS'));
+
+        saveSaleRecord({
+          folio: folio,
+          source: 'Caja POS',
+          clientName: selectedClientForPos ? selectedClientForPos.name.toUpperCase() : 'CONSUMIDOR FINAL',
+          clientRut: selectedClientForPos ? selectedClientForPos.rut : '66.666.666-6',
+          itemsSummary: cart.map(function(i) { return i.qty + 'x ' + i.name; }).join(', '),
+          paymentMethod: selectedPaymentMethodType,
+          total: total
+        });
 
         if (selectedClientForPos) {
           clientNamePrint = escHtml(selectedClientForPos.name.toUpperCase());
@@ -8747,6 +8975,15 @@
       p.revenueClp = (p.revenueClp || 0) + amount;
       simulatedTransactionsCount = (simulatedTransactionsCount || 0) + 1;
       simulatedTotalSalesClp = (simulatedTotalSalesClp || 0) + amount;
+      saveSaleRecord({
+        folio: Math.floor(100000 + Math.random() * 900000),
+        source: 'Venta Rápida',
+        clientName: 'CONSUMIDOR FINAL',
+        clientRut: '66.666.666-6',
+        itemsSummary: qty + 'x ' + p.name,
+        paymentMethod: 'DEBITO',
+        total: amount
+      });
 
       recordSaleEventInDynamicCharts(amount, p.name);
       renderReportTable();
@@ -8798,6 +9035,7 @@
     }
 
     (function initHomeLoginState() {
+      updateSavedSalesBadge();
       try {
         if (sessionStorage.getItem('webpos_demo_entered') === '1') {
           var screen = document.getElementById('home-login-screen');
