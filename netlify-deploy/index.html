@@ -44,6 +44,22 @@
       padding-top: var(--sat);
       padding-bottom: var(--sab);
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    svg {
+      shape-rendering: geometricPrecision;
+    }
+    .font-mono, .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr {
+      content-visibility: auto;
+      contain-intrinsic-size: 48px;
+    }
+    .hd-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 12px 32px -12px rgba(2, 6, 23, 0.75);
     }
     .thermal-receipt {
       font-family: 'Courier New', Courier, monospace;
@@ -56,9 +72,10 @@
     }
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
     @media print {
       body * { visibility: hidden !important; }
       #receipt-modal, #receipt-modal * { visibility: visible !important; }
@@ -67,7 +84,7 @@
     }
 
     /* =========================================================================
-       ANIMATED MOVING CLOUDS BACKGROUND (ATMOSPHERIC NOCTURNAL CLOUDS)
+       GPU-LIGHTWEIGHT ATMOSPHERIC BACKGROUND (ZERO HEAVY BLUR FILTERS)
        ========================================================================= */
     .clouds-container {
       position: fixed;
@@ -77,104 +94,53 @@
       overflow: hidden;
       z-index: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 15%, #0c1a30 0%, #030712 65%, #010409 100%);
+      contain: strict;
+      background:
+        radial-gradient(ellipse 80% 55% at 18% 12%, rgba(6, 182, 212, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 50% at 85% 22%, rgba(139, 92, 246, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 55% at 50% 88%, rgba(16, 185, 129, 0.10) 0%, transparent 65%),
+        radial-gradient(ellipse at 50% 15%, #0c1a30 0%, #030712 65%, #010409 100%);
     }
 
     .cloud-layer {
       position: absolute;
-      width: 260vw;
-      height: 260vh;
-      top: -80vh;
-      left: -80vw;
-      filter: blur(65px);
-      will-change: transform;
-    }
-
-    .cloud-layer-1 {
-      opacity: 0.6;
-      background: 
-        radial-gradient(circle at 25% 28%, rgba(6, 182, 212, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 75% 65%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.25) 0%, transparent 42%);
-      animation: floatClouds1 42s ease-in-out infinite alternate;
-    }
-
-    .cloud-layer-2 {
-      opacity: 0.5;
-      background: 
-        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 60% 45%, rgba(56, 189, 248, 0.24) 0%, transparent 50%);
-      animation: floatClouds2 58s ease-in-out infinite alternate;
-    }
-
-    .cloud-layer-3 {
-      opacity: 0.4;
-      background: 
-        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.18) 0%, transparent 35%),
-        radial-gradient(circle at 70% 30%, rgba(147, 197, 253, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 30% 70%, rgba(129, 140, 248, 0.24) 0%, transparent 46%);
-      animation: floatClouds3 50s linear infinite;
-    }
-
-    .cloud-puff {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(50px);
+      inset: -12%;
       pointer-events: none;
       will-change: transform;
     }
 
-    .cloud-puff-1 {
-      width: 650px;
-      height: 320px;
-      top: 10%;
-      left: -320px;
-      background: radial-gradient(ellipse at center, rgba(224, 242, 254, 0.25) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 75%);
-      animation: driftCloudPuff 55s linear infinite;
+    .cloud-layer-1 {
+      opacity: 0.55;
+      background:
+        radial-gradient(circle at 25% 28%, rgba(6, 182, 212, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 75% 65%, rgba(99, 102, 241, 0.16) 0%, transparent 52%);
+      animation: floatClouds1 48s ease-in-out infinite alternate;
     }
 
-    .cloud-puff-2 {
-      width: 820px;
-      height: 400px;
-      top: 42%;
-      left: -420px;
-      background: radial-gradient(ellipse at center, rgba(165, 180, 252, 0.22) 0%, rgba(99, 102, 241, 0.12) 50%, transparent 75%);
-      animation: driftCloudPuff 80s linear infinite;
-      animation-delay: -30s;
+    .cloud-layer-2 {
+      opacity: 0.45;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.14) 0%, transparent 48%);
+      animation: floatClouds2 64s ease-in-out infinite alternate;
     }
 
-    .cloud-puff-3 {
-      width: 550px;
-      height: 280px;
-      top: 70%;
-      left: -300px;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2) 0%, rgba(14, 165, 233, 0.1) 45%, transparent 75%);
-      animation: driftCloudPuff 68s linear infinite;
-      animation-delay: -15s;
+    .cloud-layer-3, .cloud-puff {
+      display: none;
     }
 
     @keyframes floatClouds1 {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(6vw, 4vh) scale(1.1) rotate(2.5deg); }
-      100% { transform: translate(-5vw, -3vh) scale(0.96) rotate(-2deg); }
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(3vw, 2vh, 0) scale(1.04); }
     }
 
     @keyframes floatClouds2 {
-      0% { transform: translate(0, 0) scale(1.06) rotate(0deg); }
-      50% { transform: translate(-7vw, 5vh) scale(0.94) rotate(-3.5deg); }
-      100% { transform: translate(6vw, -4vh) scale(1.04) rotate(2.5deg); }
+      0% { transform: translate3d(0, 0, 0) scale(1.02); }
+      100% { transform: translate3d(-3vw, 2.5vh, 0) scale(0.98); }
     }
 
-    @keyframes floatClouds3 {
-      0% { transform: translate(-8vw, 0) scale(1); }
-      50% { transform: translate(6vw, -4vh) scale(1.08); }
-      100% { transform: translate(-8vw, 0) scale(1); }
-    }
-
-    @keyframes driftCloudPuff {
-      0% { transform: translateX(-20vw); }
-      100% { transform: translateX(125vw); }
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-layer { animation: none !important; }
     }
   </style>
 </head>
@@ -192,7 +158,7 @@
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+    <div class="max-w-7xl 2xl:max-w-[1536px] mx-auto px-2.5 sm:px-6 lg:px-8">
       <!-- Top Row: Brand, Store Pill & Quick Actions -->
       <div class="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
         
@@ -295,7 +261,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 relative z-10">
+  <main class="flex-1 max-w-7xl 2xl:max-w-[1536px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 relative z-10">
 
 
     <!-- ==================== 1. DASHBOARD TAB ==================== -->
@@ -333,58 +299,58 @@
       <!-- Live KPI Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         
-        <div class="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+        <div class="bg-slate-900/95 p-3.5 sm:p-5 rounded-2xl border border-emerald-500/25 hover:border-emerald-400/50 transition-colors hd-card">
           <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
-            <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider">Ventas Acumuladas</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-300">Ventas Acumuladas</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/15 ring-1 ring-emerald-500/30 flex items-center justify-center text-emerald-400">
               <i data-lucide="trending-up" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div id="dash-total-sales" class="text-lg sm:text-2xl font-black text-white">$489.500</div>
+          <div id="dash-total-sales" class="text-lg sm:text-2xl font-black text-white tabular-nums">$489.500</div>
           <div class="text-[10px] sm:text-xs text-emerald-400 font-semibold mt-0.5">+14.2% vs ayer</div>
         </div>
 
-        <div class="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+        <div class="bg-slate-900/95 p-3.5 sm:p-5 rounded-2xl border border-blue-500/25 hover:border-blue-400/50 transition-colors hd-card">
           <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
-            <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider">Boletas (SII)</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-300">Boletas (SII)</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/15 ring-1 ring-blue-500/30 flex items-center justify-center text-blue-400">
               <i data-lucide="receipt" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div id="dash-boletas-count" class="text-lg sm:text-2xl font-black text-white">68 Boletas</div>
-          <div class="text-[10px] text-slate-400 mt-0.5">100% transmitidas</div>
+          <div id="dash-boletas-count" class="text-lg sm:text-2xl font-black text-white tabular-nums">68 Boletas</div>
+          <div class="text-[10px] text-blue-300/90 mt-0.5">100% transmitidas</div>
         </div>
 
-        <div class="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+        <div class="bg-slate-900/95 p-3.5 sm:p-5 rounded-2xl border border-purple-500/25 hover:border-purple-400/50 transition-colors hd-card">
           <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
-            <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider">Ticket Promedio</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-300">Ticket Promedio</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-purple-500/15 ring-1 ring-purple-500/30 flex items-center justify-center text-purple-400">
               <i data-lucide="credit-card" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div id="dash-avg-ticket" class="text-lg sm:text-2xl font-black text-white">$7.198</div>
+          <div id="dash-avg-ticket" class="text-lg sm:text-2xl font-black text-white tabular-nums">$7.198</div>
           <div class="text-[10px] text-purple-400 font-semibold mt-0.5">2.8 ítems/venta</div>
         </div>
 
-        <div class="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+        <div class="bg-slate-900/95 p-3.5 sm:p-5 rounded-2xl border border-pink-500/25 hover:border-pink-400/50 transition-colors hd-card">
           <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
-            <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider">Clientes Activos</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400">
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-300">Clientes Activos</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-pink-500/15 ring-1 ring-pink-500/30 flex items-center justify-center text-pink-400">
               <i data-lucide="users" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div id="dash-clients-count" class="text-lg sm:text-2xl font-black text-white">150 Base</div>
+          <div id="dash-clients-count" class="text-lg sm:text-2xl font-black text-white tabular-nums">150 Base</div>
           <div class="text-[10px] text-pink-400 font-semibold mt-0.5">25 VIPs • 55 Frecuentes</div>
         </div>
 
-        <div class="col-span-2 sm:col-span-1 bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+        <div class="col-span-2 sm:col-span-1 bg-slate-900/95 p-3.5 sm:p-5 rounded-2xl border border-indigo-500/25 hover:border-indigo-400/50 transition-colors hd-card">
           <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
-            <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider">Data Lake Scans</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-300">Data Lake Scans</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-500/15 ring-1 ring-indigo-500/30 flex items-center justify-center text-indigo-400">
               <i data-lucide="database" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">1.4M /día</div>
+          <div class="text-lg sm:text-2xl font-black text-white tabular-nums">1.4M /día</div>
           <div class="text-[10px] text-emerald-400 font-semibold mt-0.5">Telemetría Sell-Out B2B</div>
         </div>
 
@@ -451,7 +417,7 @@
     <!-- ==================== 2. POS CASHIER TAB ==================== -->
     <section id="view-pos" class="tab-view hidden space-y-3 sm:space-y-4">
       
-      <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 lg:h-[calc(100vh-8.5rem)]">
+      <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 lg:h-[calc(100vh-10rem)]">
         
         <!-- LEFT: Catalog & Barcode Scanner -->
         <div class="flex-1 flex flex-col bg-slate-900 rounded-2xl border border-slate-800 p-3 sm:p-4 overflow-hidden">
@@ -2841,21 +2807,60 @@
       }
     }
 
+    // =========================================================================
+    // PERFORMANCE ENGINE: DEBOUNCE, SCOPED ICONS & LAZY TAB RENDERING
+    // =========================================================================
+    var _dirtyTabs = { pos: true, inventory: true, reports: true, customers: true };
+    var _showAllInventory = false;
+    var _showAllCustomers = false;
+
+    var ICON_EYE_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var ICON_CART_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
+    var ICON_PALETTE_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>';
+    var ICON_EDIT_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    var ICON_TRASH_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+
+    function debounce(fn, delay) {
+      var timer = null;
+      return function() {
+        var ctx = this;
+        var args = arguments;
+        clearTimeout(timer);
+        timer = setTimeout(function() { fn.apply(ctx, args); }, delay);
+      };
+    }
+
+    function refreshIcons(rootEl) {
+      if (!window.lucide || !lucide.createIcons) return;
+      var target = rootEl || document;
+      if (target !== document && target.querySelector && !target.querySelector('[data-lucide]')) return;
+      lucide.createIcons({ root: target });
+    }
+
     function renderAllViews() {
       updateDashboardCounters();
-      renderPosGrid();
-      renderInventoryTable();
-      renderReportTable();
-      renderCustomerBiRanking();
-      renderManufacturerReport();
-      renderCustomersTable();
       updatePosClientUI();
+      _dirtyTabs.pos = true;
+      _dirtyTabs.inventory = true;
+      _dirtyTabs.reports = true;
+      _dirtyTabs.customers = true;
+
+      if (currentActiveTab === 'pos') { renderPosGrid(); _dirtyTabs.pos = false; }
+      else if (currentActiveTab === 'inventory') { renderInventoryTable(); _dirtyTabs.inventory = false; }
+      else if (currentActiveTab === 'customers') { renderCustomersTable(); _dirtyTabs.customers = false; }
+      else if (currentActiveTab === 'reports') {
+        renderReportTable();
+        renderCustomerBiRanking();
+        renderManufacturerReport();
+        _dirtyTabs.reports = false;
+      }
+
       if (typeof updateBrandWedgesData === 'function') {
         updateBrandWedgesData();
         updateBarRaceData();
         updateHudPills();
       }
-      if (window.lucide && lucide.createIcons) lucide.createIcons();
+      refreshIcons(document.getElementById('view-' + currentActiveTab) || document);
     }
 
     async function bootstrapFromBackend() {
@@ -2978,20 +2983,23 @@
       currentActiveTab = tabId;
       updateMobileStickyBar();
 
-      if (tabId === 'pos') renderPosGrid();
-      if (tabId === 'inventory') renderInventoryTable();
+      if (tabId === 'pos' && _dirtyTabs.pos) { renderPosGrid(); _dirtyTabs.pos = false; }
+      if (tabId === 'inventory' && _dirtyTabs.inventory) { renderInventoryTable(); _dirtyTabs.inventory = false; }
       if (tabId === 'creative') initCreativeStudio();
       if (tabId === 'reports') {
-        renderReportTable();
-        renderCustomerBiRanking();
-        renderManufacturerReport();
+        if (_dirtyTabs.reports) {
+          renderReportTable();
+          renderCustomerBiRanking();
+          renderManufacturerReport();
+          _dirtyTabs.reports = false;
+        }
         startDynamicBiCharts();
       } else {
         stopDynamicBiCharts();
       }
-      if (tabId === 'customers') renderCustomersTable();
+      if (tabId === 'customers' && _dirtyTabs.customers) { renderCustomersTable(); _dirtyTabs.customers = false; }
 
-      lucide.createIcons();
+      refreshIcons(target || document);
       window.scrollTo(0, 0);
     }
 
@@ -3094,9 +3102,11 @@
     // =========================================================================
     // CRM CUSTOMERS MODULE (150 CLIENTS)
     // =========================================================================
+    var _debouncedRenderCustomers = debounce(renderCustomersTable, 110);
     function searchCustomers(val) {
       customerSearchQuery = (val || '').toLowerCase().trim();
-      renderCustomersTable();
+      _showAllCustomers = false;
+      _debouncedRenderCustomers();
     }
 
     function filterCustomerSegment(seg) {
@@ -3169,14 +3179,15 @@
               '<div class="text-right"><div class="text-[9px] text-slate-400 uppercase">Visita</div><div class="text-slate-300">' + lastVisitStr + '</div></div>' +
             '</div>' +
             '<div class="flex gap-2 pt-1">' +
-              '<button type="button" onclick="openClientProfileModal(\'' + escHtml(c.id) + '\')" class="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 font-bold text-[11px] flex items-center justify-center space-x-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i><span>Ficha 360°</span></button>' +
-              '<button type="button" onclick="selectClientForPos(\'' + escHtml(c.id) + '\'); switchTab(\'pos\')" class="flex-1 py-2 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 font-bold text-[11px] flex items-center justify-center space-x-1"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i><span>Vender POS</span></button>' +
+              '<button type="button" onclick="openClientProfileModal(\'' + escHtml(c.id) + '\')" class="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 font-bold text-[11px] flex items-center justify-center space-x-1">' + ICON_EYE_SVG + '<span>Ficha 360°</span></button>' +
+              '<button type="button" onclick="selectClientForPos(\'' + escHtml(c.id) + '\'); switchTab(\'pos\')" class="flex-1 py-2 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 font-bold text-[11px] flex items-center justify-center space-x-1">' + ICON_CART_SVG + '<span>Vender POS</span></button>' +
             '</div>' +
           '</div>';
         }).join('');
       }
 
-      tbody.innerHTML = filtered.map(function(c) {
+      var visibleCustomers = _showAllCustomers ? filtered : filtered.slice(0, 80);
+      var rowsHtml = visibleCustomers.map(function(c) {
         var segBadge = '';
         if (c.segment === 'VIP') segBadge = '<span class="px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">⭐ VIP</span>';
         else if (c.segment === 'Frecuente') segBadge = '<span class="px-2 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">🟢 Frecuente</span>';
@@ -3190,22 +3201,22 @@
           '<td class="py-3 pr-2">' +
             '<div class="flex items-center space-x-2">' +
               '<div class="w-7 h-7 rounded-lg bg-slate-800 text-pink-400 flex items-center justify-center font-bold text-xs flex-shrink-0">' +
-                c.name.charAt(0) +
+                escHtml(c.name.charAt(0)) +
               '</div>' +
               '<div>' +
-                '<div class="font-bold text-white text-xs">' + c.name + '</div>' +
-                '<div class="text-[10px] text-cyan-400 font-mono">' + c.rut + '</div>' +
+                '<div class="font-bold text-white text-xs">' + escHtml(c.name) + '</div>' +
+                '<div class="text-[10px] text-cyan-400 font-mono">' + escHtml(c.rut) + '</div>' +
               '</div>' +
             '</div>' +
           '</td>' +
           '<td class="py-3 text-slate-300 text-xs">' +
-            '<div>' + c.commune + '</div>' +
-            '<div class="text-[10px] text-slate-500 font-mono">' + c.phone + '</div>' +
+            '<div>' + escHtml(c.commune) + '</div>' +
+            '<div class="text-[10px] text-slate-500 font-mono">' + escHtml(c.phone) + '</div>' +
           '</td>' +
           '<td class="py-3 text-center text-xs">' + segBadge + '</td>' +
           '<td class="py-3 text-xs">' +
-            '<div class="text-white font-medium">' + c.favoriteCategory + '</div>' +
-            '<div class="text-[10px] text-indigo-400">' + c.favoriteBrand + '</div>' +
+            '<div class="text-white font-medium">' + escHtml(c.favoriteCategory) + '</div>' +
+            '<div class="text-[10px] text-indigo-400">' + escHtml(c.favoriteBrand) + '</div>' +
           '</td>' +
           '<td class="py-3 text-center font-mono text-white text-xs">' + c.purchasesCount + '</td>' +
           '<td class="py-3 text-right font-mono font-bold text-white text-xs">$' + c.totalSpent.toLocaleString('es-CL') + '</td>' +
@@ -3213,18 +3224,17 @@
           '<td class="py-3 text-center text-xs ' + lastVisitColor + '">' + lastVisitStr + '</td>' +
           '<td class="py-3 text-center">' +
             '<div class="flex items-center justify-center space-x-1">' +
-              '<button type="button" onclick="openClientProfileModal(\'' + c.id + '\')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs" title="Ver Ficha 360°">' +
-                '<i data-lucide="eye" class="w-3.5 h-3.5"></i>' +
-              '</button>' +
-              '<button type="button" onclick="selectClientForPos(\'' + c.id + '\'); switchTab(\'pos\')" class="p-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs" title="Asignar y Vender en POS">' +
-                '<i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>' +
-              '</button>' +
+              '<button type="button" onclick="openClientProfileModal(\'' + escHtml(c.id) + '\')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs" title="Ver Ficha 360°">' + ICON_EYE_SVG + '</button>' +
+              '<button type="button" onclick="selectClientForPos(\'' + escHtml(c.id) + '\'); switchTab(\'pos\')" class="p-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs" title="Asignar y Vender en POS">' + ICON_CART_SVG + '</button>' +
             '</div>' +
           '</td>' +
         '</tr>';
       }).join('');
 
-      lucide.createIcons();
+      if (!_showAllCustomers && filtered.length > 80) {
+        rowsHtml += '<tr><td colspan="9" class="py-3 text-center"><button type="button" onclick="_showAllCustomers=true; renderCustomersTable()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold border border-slate-700">Mostrar todos (' + filtered.length + ' clientes)</button></td></tr>';
+      }
+      tbody.innerHTML = rowsHtml;
     }
 
     function openClientProfileModal(clientId) {
@@ -3790,9 +3800,11 @@
     // =========================================================================
     // INVENTORY MANAGEMENT & CRUD
     // =========================================================================
+    var _debouncedRenderInventory = debounce(renderInventoryTable, 110);
     function searchInventory(val) {
       inventorySearchQuery = (val || '').toLowerCase().trim();
-      renderInventoryTable();
+      _showAllInventory = false;
+      _debouncedRenderInventory();
     }
 
     function renderInventoryTable() {
@@ -3822,9 +3834,9 @@
                 '<div class="text-[10px] text-cyan-400 font-mono truncate">' + escHtml(p.sku) + ' • ' + escHtml(p.brand) + '</div>' +
               '</div>' +
               '<div class="flex items-center space-x-1 flex-shrink-0">' +
-                '<button type="button" onclick="createMarketingForProduct(\'' + escHtml(p.id) + '\')" class="p-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30" title="Crear Publicidad / Flyer / Foto IA"><i data-lucide="palette" class="w-3.5 h-3.5"></i></button>' +
-                '<button type="button" onclick="openProductModal(\'' + escHtml(p.id) + '\')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400" title="Editar"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>' +
-                '<button type="button" onclick="deleteProduct(\'' + escHtml(p.id) + '\')" class="p-2 rounded-lg bg-slate-800 hover:bg-red-950/40 text-slate-400 hover:text-red-400" title="Eliminar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>' +
+                '<button type="button" onclick="createMarketingForProduct(\'' + escHtml(p.id) + '\')" class="p-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30" title="Crear Publicidad / Flyer / Foto IA">' + ICON_PALETTE_SVG + '</button>' +
+                '<button type="button" onclick="openProductModal(\'' + escHtml(p.id) + '\')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400" title="Editar">' + ICON_EDIT_SVG + '</button>' +
+                '<button type="button" onclick="deleteProduct(\'' + escHtml(p.id) + '\')" class="p-2 rounded-lg bg-slate-800 hover:bg-red-950/40 text-slate-400 hover:text-red-400" title="Eliminar">' + ICON_TRASH_SVG + '</button>' +
               '</div>' +
             '</div>' +
             '<div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-800/80 text-[11px]">' +
@@ -3837,7 +3849,8 @@
         }).join('');
       }
 
-      tbody.innerHTML = filtered.map(function(p) {
+      var visibleProducts = _showAllInventory ? filtered : filtered.slice(0, 80);
+      var invRowsHtml = visibleProducts.map(function(p) {
         var daysColor = p.days <= 3 ? 'text-red-400 font-bold' : (p.days <= 7 ? 'text-amber-400 font-semibold' : 'text-slate-400');
         var marginPct = p.cost ? Math.round(((p.price - p.cost) / p.cost) * 100) : 35;
 
@@ -3857,15 +3870,18 @@
           '<td class="hidden md:table-cell py-2.5 text-right font-mono text-emerald-400 text-xs">' + marginPct + '%</td>' +
           '<td class="py-2.5 text-center">' +
             '<div class="flex items-center justify-center space-x-1">' +
-              '<button type="button" onclick="createMarketingForProduct(\'' + escHtml(p.id) + '\')" class="p-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30" title="Crear Publicidad / Flyer / Foto IA"><i data-lucide="palette" class="w-3.5 h-3.5"></i></button>' +
-              '<button type="button" onclick="openProductModal(\'' + escHtml(p.id) + '\')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400" title="Editar"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>' +
-              '<button type="button" onclick="deleteProduct(\'' + escHtml(p.id) + '\')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-red-950/40 text-slate-500 hover:text-red-400" title="Eliminar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>' +
+              '<button type="button" onclick="createMarketingForProduct(\'' + escHtml(p.id) + '\')" class="p-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30" title="Crear Publicidad / Flyer / Foto IA">' + ICON_PALETTE_SVG + '</button>' +
+              '<button type="button" onclick="openProductModal(\'' + escHtml(p.id) + '\')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400" title="Editar">' + ICON_EDIT_SVG + '</button>' +
+              '<button type="button" onclick="deleteProduct(\'' + escHtml(p.id) + '\')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-red-950/40 text-slate-500 hover:text-red-400" title="Eliminar">' + ICON_TRASH_SVG + '</button>' +
             '</div>' +
           '</td>' +
         '</tr>';
       }).join('');
 
-      lucide.createIcons();
+      if (!_showAllInventory && filtered.length > 80) {
+        invRowsHtml += '<tr><td colspan="8" class="py-3 text-center"><button type="button" onclick="_showAllInventory=true; renderInventoryTable()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold border border-slate-700">Mostrar todos (' + filtered.length + ' productos)</button></td></tr>';
+      }
+      tbody.innerHTML = invRowsHtml;
     }
 
     function calcCrudMargin() {
@@ -4019,9 +4035,10 @@
       renderPosGrid();
     }
 
+    var _debouncedRenderPosGrid = debounce(renderPosGrid, 80);
     function searchPos(val) {
       posSearchQuery = (val || '').toLowerCase().trim();
-      renderPosGrid();
+      _debouncedRenderPosGrid();
     }
 
     function renderPosGrid() {
@@ -4216,7 +4233,9 @@
         }
       }
 
-      lucide.createIcons();
+      if (cart.length === 0 && itemsContainer) {
+        refreshIcons(itemsContainer);
+      }
     }
 
     function openMobileCartDrawer() {
