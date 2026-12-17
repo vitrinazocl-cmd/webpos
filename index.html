@@ -2612,6 +2612,10 @@
           <i data-lucide="printer" class="w-4 h-4"></i>
           <span>Imprimir Voucher</span>
         </button>
+        <button type="button" onclick="saveCurrentBoletaToFolder()" class="flex-1 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center justify-center space-x-1.5">
+          <i data-lucide="folder-down" class="w-4 h-4"></i>
+          <span>Guardar Boleta</span>
+        </button>
         <button type="button" onclick="closeReceiptModal()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
           Siguiente Venta
         </button>
@@ -2634,6 +2638,10 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-link-boletas-folder" onclick="linkBoletasFolder()" class="px-3 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold flex items-center gap-1.5 transition-all" title="Vincular carpeta local boletas/ para guardar cada boleta emitida">
+            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+            <span>Vincular Carpeta boletas/</span>
+          </button>
           <button type="button" onclick="exportSavedSalesExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Guardar Excel</span>
@@ -2845,6 +2853,71 @@
     function clearSavedSalesHistory() {
       persistSavedSalesHistory([]);
       renderSavedSalesModal();
+    }
+
+    var _boletasDirHandle = null;
+    var _lastReceiptFolio = null;
+
+    async function linkBoletasFolder() {
+      if (!window.showDirectoryPicker) {
+        alert('Tu navegador no soporta vinculación directa de carpetas locales. Al hacer clic en "Guardar Boleta" se descargará el archivo para guardarlo en boletas/.');
+        return;
+      }
+      try {
+        _boletasDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        var btn = document.getElementById('btn-link-boletas-folder');
+        if (btn) {
+          btn.innerHTML = '<i data-lucide="folder-check" class="w-3.5 h-3.5"></i><span>Carpeta Vinculada (' + escHtml(_boletasDirHandle.name) + ')</span>';
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+        alert('Carpeta "' + _boletasDirHandle.name + '" vinculada. Cada nueva boleta emitida se guardará automáticamente ahí.');
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          console.warn('[WebPos] No se pudo vincular carpeta:', err);
+        }
+      }
+    }
+
+    async function writeBoletaFile(folio, receiptHtml, allowDownloadFallback) {
+      var safeFolio = String(folio || Date.now()).replace(/[^a-zA-Z0-9_-]/g, '');
+      var fileName = 'Boleta_SII_' + safeFolio + '.html';
+      var fullHtml = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Boleta SII #' + safeFolio + '</title><style>body{font-family:Courier New,monospace;background:#f8fafc;padding:24px;display:flex;justify-content:center}.thermal-receipt{background:#fff;padding:20px;border:1px solid #cbd5e1;max-width:340px;width:100%;color:#0f172a}</style></head><body><div class="thermal-receipt">' + receiptHtml + '</div></body></html>';
+
+      if (_boletasDirHandle) {
+        try {
+          var fileHandle = await _boletasDirHandle.getFileHandle(fileName, { create: true });
+          var writable = await fileHandle.createWritable();
+          await writable.write(fullHtml);
+          await writable.close();
+          return true;
+        } catch (err) {
+          console.warn('[WebPos] Error guardando en carpeta boletas/:', err);
+        }
+      }
+
+      if (allowDownloadFallback) {
+        var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        return true;
+      }
+      return false;
+    }
+
+    async function saveCurrentBoletaToFolder() {
+      var el = document.getElementById('thermal-receipt-content');
+      if (!el || !el.innerHTML.trim()) return;
+      var saved = await writeBoletaFile(_lastReceiptFolio || Date.now(), el.innerHTML, true);
+      if (saved && _boletasDirHandle) {
+        playPosBeep('success');
+        alert('Boleta #' + (_lastReceiptFolio || '') + ' guardada en la carpeta "' + _boletasDirHandle.name + '".');
+      }
     }
 
     function playPosBeep(type) {
@@ -4753,6 +4826,7 @@
 
         // Render Thermal Receipt
         var receiptModal = document.getElementById('receipt-modal');
+        _lastReceiptFolio = folio;
         var content = document.getElementById('thermal-receipt-content');
         var now = new Date().toLocaleString('es-CL');
         var subNeto = Math.round(total / 1.19);
@@ -4818,6 +4892,10 @@
         receiptModal.classList.remove('hidden');
         receiptModal.classList.add('flex');
         lucide.createIcons();
+        if (_boletasDirHandle) {
+          var rcEl = document.getElementById('thermal-receipt-content');
+          if (rcEl) writeBoletaFile(folio, rcEl.innerHTML, false);
+        }
       } finally {
         isSubmittingSale = false;
       }
