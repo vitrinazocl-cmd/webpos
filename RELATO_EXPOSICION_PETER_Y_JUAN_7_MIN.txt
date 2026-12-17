@@ -1,0 +1,171 @@
+========================================================================
+RELATO DE EXPOSICION UNIVERSITARIA - WEBPOS AI (7 MINUTOS)
+Expositores: Peter y Juan
+Apoyo visual: PRESENTACION_WEBPOS_AI.pptx (10 laminas)
+Duracion total: 7 minutos exactos (420 segundos)
+========================================================================
+
+DISTRIBUCION DE TIEMPOS:
+- Lamina 1  (0:00 - 0:35 | 35 s) : Peter y Juan - Portada y presentacion
+- Lamina 2  (0:35 - 1:30 | 55 s) : Juan y Peter - Problema, beneficios y ROI
+- Lamina 3  (1:30 - 2:15 | 45 s) : Peter        - Arquitectura y funcionamiento
+- Lamina 4  (2:15 - 2:55 | 40 s) : Juan         - Dashboard Ejecutivo
+- Lamina 5  (2:55 - 3:45 | 50 s) : Peter        - Terminal Caja POS
+- Lamina 6  (3:45 - 4:25 | 40 s) : Juan         - Inventario Predictivo
+- Lamina 7  (4:25 - 5:05 | 40 s) : Peter        - Reportes & BI (60 FPS)
+- Lamina 8  (5:05 - 5:45 | 40 s) : Juan         - Clientes CRM & RFM
+- Lamina 9  (5:45 - 6:25 | 40 s) : Peter y Juan - Copiloto IA & Studio Creativo
+- Lamina 10 (6:25 - 7:00 | 35 s) : Juan y Peter - Data Lake, Ley 19.628 y cierre
+
+------------------------------------------------------------------------
+LAMINA 1: PORTADA EJECUTIVA (0:00 - 0:35 | 35 s)
+------------------------------------------------------------------------
+PETER:
+"Muy buenos dias profesores y companeros. Junto a mi companero Juan, hoy
+les vamos a presentar nuestro proyecto WebPos AI: una plataforma SaaS de
+Caja Inteligente e Inteligencia de Negocios, creada para resolver una
+brecha real en el comercio minorista chileno."
+
+JUAN:
+"Asi es. Nuestro enfoque es la democratizacion tecnologica: entregarle a
+un almacen de barrio, botilleria o minimarket las mismas herramientas de
+control, analitica e Inteligencia Artificial que hoy solo tienen las
+grandes cadenas de retail, pero de forma simple y por $20.000 pesos al mes."
+
+------------------------------------------------------------------------
+LAMINA 2: PROBLEMA, BENEFICIOS Y ROI (0:35 - 1:30 | 55 s)
+------------------------------------------------------------------------
+JUAN:
+"Para entender el por que de esta solucion, hoy mas del 80% de los
+comercios tradicionales sigue trabajando con cuadernos, calculadoras o
+sistemas antiguos. Eso provoca cuatro problemas criticos: no conocen su
+margen real por producto, pierden mercaderia por robo hormiga y
+vencimientos, tienen dificultades al calcular IVA e impuestos ILA ante el
+SII, y los proveedores de software tradicionales los dejan sin soporte."
+
+PETER:
+"WebPos AI ataca esos cuatro puntos de raiz. Calcula el margen neto real
+en cada venta, alerta cuantos dias de stock quedan por producto,
+automatiza toda la parte tributaria del SII y entrega acompanamiento
+humano directo. En terminos de retorno de inversion, $20.000 al mes son
+$666 pesos diarios: evitando que se venzan tres productos o reactivando
+dos clientes al mes, el sistema se financia solo."
+
+------------------------------------------------------------------------
+LAMINA 3: COMO FUNCIONA - ARQUITECTURA (1:30 - 2:15 | 45 s)
+------------------------------------------------------------------------
+PETER:
+"Desde el punto de vista tecnico, la aplicacion funciona en cuatro capas:
+Primero, el Terminal POS en navegador para PC, tablet o movil, que
+incorpora Modo Offline Store-and-Forward: si se cae internet, la caja
+sigue vendiendo y sincroniza al reconectarse.
+Segundo, un motor transaccional PostgreSQL Live con integridad ACID que
+descuenta stock en milisegundos y soporta carga masiva por Excel de mas
+de 10.000 productos.
+Tercero, el motor tributario SII para IVA 19%, impuestos ILA, boleta con
+timbre TED y Libro de Ventas RCV F29.
+Y cuarto, nuestro ecosistema de IA y Data Lake. Todo esto con una puesta
+en marcha en menos de 24 horas."
+
+------------------------------------------------------------------------
+LAMINA 4: MODULO 1 - DASHBOARD EJECUTIVO (2:15 - 2:55 | 40 s)
+------------------------------------------------------------------------
+JUAN:
+"Ya dentro del sistema en vivo, lo primero que vemos es el Dashboard
+Ejecutivo. En una sola pantalla el dueno monitorea cinco indicadores
+criticos: ventas acumuladas frente al dia anterior, boletas transmitidas
+al SII, ticket promedio, base de 150 clientes activos y telemetria del
+Data Lake.
+Ademas, incluimos un Flujo de Simulacion Dinamico con 277 productos
+reales para capacitar cajeros sin alterar datos reales, y accesos en un
+clic a la Caja POS, al CRM y a la carga de planillas Excel."
+
+------------------------------------------------------------------------
+LAMINA 5: MODULO 2 - TERMINAL CAJA POS (2:55 - 3:45 | 50 s)
+------------------------------------------------------------------------
+PETER:
+"Aqui vemos el corazon operativo: la Terminal Caja POS, pensada para
+atender rapido en hora punta. El cajero busca por nombre, SKU o codigo
+de barras EAN-13, o filtra por categorias como gaseosas, aguas,
+energeticas, licores y abarrotes.
+A la derecha, el Ticket de Venta desglosa en tiempo real el Subtotal
+Neto, el IVA del 19%, los impuestos ILA especificos y el total. Permite
+asociar al cliente por RUT, usar atajos de billetes para calcular el
+vuelto exacto, emitir la boleta termica con timbre electronico TED y
+respaldar cada operacion offline si falla la red."
+
+------------------------------------------------------------------------
+LAMINA 6: MODULO 3 - INVENTARIO PREDICTIVO (3:45 - 4:25 | 40 s)
+------------------------------------------------------------------------
+JUAN:
+"Cada venta en caja actualiza al instante el Inventario Centralizado.
+Lo innovador aqui no es solo contar unidades, sino nuestra columna de
+Autonomia en Dias: un algoritmo calcula cuantos dias de stock quedan
+segun la velocidad de salida de cada SKU, anticipando quiebres de stock.
+Tambien muestra el margen comercial neto real —por ejemplo 47% ya
+descontando costos e impuestos—, segmenta por proveedor y permite enviar
+un producto directo al modulo de marketing para liquidar sobrestock."
+
+------------------------------------------------------------------------
+LAMINA 7: MODULO 4 - REPORTES & BI EN VIVO (4:25 - 5:05 | 40 s)
+------------------------------------------------------------------------
+PETER:
+"En Business Intelligence y Reportes incorporamos telemetria en vivo a
+60 cuadros por segundo con tres graficos reactivos: la curva de
+facturacion minuto a minuto para detectar horas punta, la cuota de
+mercado por marcas para ver cuanto pesa cada fabricante, y un Top 5 de
+rotacion tipo bar race para optimizar gondolas.
+Ademas, arriba a la derecha se exporta en un clic el Libro de Ventas RCV
+para el formulario F29 del SII y toda la analitica en Excel."
+
+------------------------------------------------------------------------
+LAMINA 8: MODULO 5 - CLIENTES CRM & RFM (5:05 - 5:45 | 40 s)
+------------------------------------------------------------------------
+JUAN:
+"El quinto modulo es el CRM con segmentacion RFM automatizada, es decir,
+clasifica a los clientes segun Recencia, Frecuencia y Valor Monetario.
+Sobre una base verificada por RUT, identifica automaticamente a los
+clientes VIP, a los clientes Frecuentes y levanta una alerta critica de
+clientes En Riesgo de Fuga cuando llevan mas de 45 dias sin comprar.
+Desde la misma tabla podemos ver su marca favorita y asignarlo directo
+a la Caja POS con un clic."
+
+------------------------------------------------------------------------
+LAMINA 9: COPILOTO IA & STUDIO CREATIVO IA (5:45 - 6:25 | 40 s)
+------------------------------------------------------------------------
+PETER:
+"En esta lamina vemos el valor diferencial de la Inteligencia Artificial.
+A la izquierda, el Copiloto WebPos AI permite consultar la base
+PostgreSQL en lenguaje natural: el comerciante pregunta cual es su
+producto mas vendido o que tiene riesgo de quiebre y obtiene la
+respuesta exacta en menos de un segundo."
+
+JUAN:
+"Y a la derecha, el Studio Creativo IA toma los productos y precios del
+inventario para generar en segundos flyers en alta definicion 1080x1920,
+fotos, videos y logos en 35 estilos visuales, con codigo QR listo para
+publicar ofertas por WhatsApp."
+
+------------------------------------------------------------------------
+LAMINA 10: DATA LAKE B2B, LEY 19.628 Y CIERRE (6:25 - 7:00 | 35 s)
+------------------------------------------------------------------------
+JUAN:
+"Finalmente, el modulo Data Lake Nacional permite generar telemetria
+sell-out B2B para marcas de consumo masivo, cumpliendo estrictamente las
+Leyes chilenas 19.628 y 21.096 de proteccion de datos: todo dato
+personal como RUT, nombre y telefono se anonimiza criptograficamente con
+SHA-256, bonificando al comerciante."
+
+PETER:
+"En conclusion, WebPos AI integra operacion de caja, cumplimiento SII,
+inventario predictivo, CRM e Inteligencia Artificial en una sola
+herramienta accesible para el comercio local. Muchas gracias por su
+atencion, quedamos atentos a sus preguntas."
+
+========================================================================
+TIPS RAPIDOS PARA PETER Y JUAN:
+1. Practiquen el pase de palabra ("Como mencionaba Juan...", "Exacto, Peter...").
+2. En cada lamina, senalen con la mano el pantallazo que corresponde.
+3. Si van cortos de tiempo, acorten las laminas 4 y 6; mantengan intactas
+   la Lamina 2 (problema/ROI), Lamina 5 (Caja POS) y Lamina 9 (IA).
+========================================================================
